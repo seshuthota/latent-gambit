@@ -360,7 +360,7 @@ class H(BaseHTTPRequestHandler):
             if path == "/morning":
                 return self.send(200, md_file_page(newest_file("MORNING_*.md"), "Agent summary", "/"))
             if path == "/report":
-                return self.send(200, md_file_page(D1 / "report" / "REPORT.md", "Report (Exps 1–7)", "/"))
+                return self.send(200, md_file_page(D1 / "REPORT_direction1.md", "Report (Exps 1–31)", "/"))
             if path.startswith("/fig/"):
                 return self.static(FIGS, path[5:])
             if path.startswith("/raw/"):
