@@ -1,0 +1,16 @@
+Using device: cuda
+{'level': 1100, 'solve1': 0.18125000596046448, 'nF': 9825, 'nS': 2175, 'attr_share_top4': 0.44634637236595154, 'set': 'top', 'k': 2, 'F_recovered': 0.13616934418678284, 'S_broken': 0.328125}
+{'level': 1100, 'solve1': 0.18125000596046448, 'nF': 9825, 'nS': 2175, 'attr_share_top4': 0.44634637236595154, 'set': 'top', 'k': 4, 'F_recovered': 0.1660899668931961, 'S_broken': 0.3069852888584137}
+{'level': 1100, 'solve1': 0.18125000596046448, 'nF': 9825, 'nS': 2175, 'attr_share_top4': 0.44634637236595154, 'set': 'top', 'k': 8, 'F_recovered': 0.2072053700685501, 'S_broken': 0.28952205181121826}
+{'level': 1100, 'rho_brakeT_rating': np.float64(-0.00015881429702782485), 'p': np.float64(0.9861211610011402), 'rho_lpT_rating': np.float64(-0.2536357117297053), 'p_lp': np.float64(1.658662420251105e-175), 'mean_brakeT': np.float32(-0.23562716)}
+Using device: cuda
+{'level': 1500, 'solve1': 0.15016666054725647, 'nF': 10198, 'nS': 1802, 'attr_share_top4': 0.3462165296077728, 'set': 'top', 'k': 2, 'F_recovered': 0.08354579657316208, 'S_broken': 0.24195338785648346}
+{'level': 1500, 'solve1': 0.15016666054725647, 'nF': 10198, 'nS': 1802, 'attr_share_top4': 0.3462165296077728, 'set': 'top', 'k': 4, 'F_recovered': 0.1033535972237587, 'S_broken': 0.28079912066459656}
+{'level': 1500, 'solve1': 0.15016666054725647, 'nF': 10198, 'nS': 1802, 'attr_share_top4': 0.3462165296077728, 'set': 'top', 'k': 8, 'F_recovered': 0.1688566356897354, 'S_broken': 0.306326299905777}
+{'level': 1500, 'rho_brakeT_rating': np.float64(0.029682342010042346), 'p': np.float64(0.001146301376358387), 'rho_lpT_rating': np.float64(-0.2361599555255046), 'p_lp': np.float64(9.463316563619912e-152), 'mean_brakeT': np.float32(0.08288858)}
+Using device: cuda
+{'level': 1900, 'solve1': 0.11758333444595337, 'nF': 10589, 'nS': 1411, 'attr_share_top4': 0.2894146740436554, 'set': 'top', 'k': 2, 'F_recovered': 0.0593012273311615, 'S_broken': 0.17847025394439697}
+{'level': 1900, 'solve1': 0.11758333444595337, 'nF': 10589, 'nS': 1411, 'attr_share_top4': 0.2894146740436554, 'set': 'top', 'k': 4, 'F_recovered': 0.09575071185827255, 'S_broken': 0.20538243651390076}
+{'level': 1900, 'solve1': 0.11758333444595337, 'nF': 10589, 'nS': 1411, 'attr_share_top4': 0.2894146740436554, 'set': 'top', 'k': 8, 'F_recovered': 0.14239849150180817, 'S_broken': 0.29320111870765686}
+{'level': 1900, 'rho_brakeT_rating': np.float64(0.03910659640217708), 'p': np.float64(1.8265223581692384e-05), 'rho_lpT_rating': np.float64(-0.1717721017378991), 'p_lp': np.float64(3.956430556543374e-80), 'mean_brakeT': np.float32(-0.0020662388)}
+done 5.1 min

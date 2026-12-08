@@ -82,10 +82,11 @@ def install_hooks_d4(model, arch, ablate_from, n_layers):
 
 
 E.install_hooks = install_hooks_d4
+_load_d1 = E.load  # keep the original: callers may monkeypatch E.load
 
 
 def load(onnx_path):
     """run_exp30.load plus the LN-bias table the D4 lens hooks need."""
-    m, arch, L, mod, hid = E.load(onnx_path)
+    m, arch, L, mod, hid = _load_d1(onnx_path)
     m._model._d4_ln_betas = _ln_betas(onnx_path)
     return m, arch, L, mod, hid

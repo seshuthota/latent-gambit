@@ -1,0 +1,39 @@
+50 universal clusters (r>=0.6 in all 4)
+features done (6.9 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+lc0-original: causal done (19.0 min)
+Using device: cuda
+BT3-768x15x24h: causal done (39.2 min)
+Using device: cuda
+t3-512x15x16h: causal done (51.5 min)
+Using device: cuda
+t1-512x15x8h: causal done (61.6 min)
+Using device: cuda
+t1-256x10: causal done (66.7 min)
+   net  brake_univ_median  all_univ_median  brake_pct_median  brake_in_top_decile  brake_univ_rot_median
+   T82              0.328            0.376             0.384                    1                  0.210
+   BT3              0.372            0.339             0.582                    4                  0.226
+    T3              0.344            0.348             0.489                    2                  0.250
+T1-512              0.379            0.380             0.496                    3                  0.283
+T1-256              0.394            0.351             0.588                    3                  0.335
+   net  rho_univ_attr   p  rho_meanbest_attr  p2    n
+   T82          0.249 0.0              0.217 0.0 1024
+   BT3          0.155 0.0              0.149 0.0 1024
+    T3          0.189 0.0              0.157 0.0 1024
+T1-512          0.331 0.0              0.312 0.0 1024
+T1-256          0.434 0.0              0.434 0.0 1024
+                  kl_ccrl  top1_change_ccrl  dsolve_puzzle
+kind      net                                             
+random    BT3      0.0001            0.0038        -0.0000
+          T1-256   0.0005            0.0071         0.0007
+          T1-512   0.0003            0.0043         0.0000
+          T3       0.0001            0.0038        -0.0003
+          T82      0.0001            0.0023         0.0007
+universal BT3      0.0005            0.0120         0.0002
+          T1-256   0.0030            0.0188         0.0005
+          T1-512   0.0018            0.0121         0.0003
+          T3       0.0006            0.0131        -0.0003
+          T82      0.0005            0.0074         0.0009
+done 66.8 min

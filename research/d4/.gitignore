@@ -4,3 +4,4 @@ nets/
 *.pb.gz
 *.npy
 *.pt
+results/listing_pages/

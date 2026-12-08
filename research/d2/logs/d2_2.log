@@ -1,0 +1,106 @@
+Rating ridge done (1.0 min)
+Rating gbt done (2.6 min)
+logNbPlays ridge done (2.8 min)
+logNbPlays gbt done (3.1 min)
+Popularity ridge done (3.3 min)
+Popularity gbt done (3.5 min)
+    target model             set  n_feat  R2_eval  R2_eval_unweighted  RMSE_eval
+    Rating ridge              M0      53   0.3726              0.4095   358.9340
+    Rating ridge              M1      58   0.4144              0.4512   346.0244
+    Rating ridge              M2      67   0.4798              0.5131   325.9293
+    Rating ridge              M3      69   0.4840              0.5172   324.5597
+    Rating ridge              M4      71   0.4954              0.5282   320.8188
+    Rating ridge         M2+rand      69   0.4814              0.5146   325.4198
+    Rating ridge       M2+brakeR      68   0.4802              0.5134   325.8129
+    Rating ridge          M2+d24      69   0.4853              0.5183   324.1715
+    Rating ridge M2+brake_T_only      68   0.4832              0.5165   324.7826
+    Rating   gbt              M0      53   0.4695              0.5013   329.8451
+    Rating   gbt              M1      58   0.4973              0.5286   320.6885
+    Rating   gbt              M2      67   0.5487              0.5775   303.6199
+    Rating   gbt              M3      69   0.5509              0.5794   302.9389
+    Rating   gbt              M4      71   0.5554              0.5838   301.3279
+    Rating   gbt         M2+rand      69   0.5471              0.5754   304.3491
+    Rating   gbt       M2+brakeR      68   0.5479              0.5765   303.9556
+    Rating   gbt          M2+d24      69   0.5536              0.5818   302.0684
+    Rating   gbt M2+brake_T_only      68   0.5509              0.5798   302.7935
+logNbPlays ridge              M2      67   0.0859              0.0859     1.8824
+logNbPlays ridge              M3      69   0.0861              0.0861     1.8821
+logNbPlays ridge         M2+rand      69   0.0860              0.0860     1.8823
+logNbPlays   gbt              M2      67   0.0839              0.0839     1.8845
+logNbPlays   gbt              M3      69   0.0813              0.0813     1.8871
+logNbPlays   gbt         M2+rand      69   0.0830              0.0830     1.8854
+Popularity ridge              M2      67   0.0107              0.0107    17.9092
+Popularity ridge              M3      69   0.0109              0.0109    17.9072
+Popularity ridge         M2+rand      69   0.0108              0.0108    17.9081
+Popularity   gbt              M2      67   0.0076              0.0076    17.9370
+Popularity   gbt              M3      69   0.0068              0.0068    17.9437
+Popularity   gbt         M2+rand      69   0.0070              0.0070    17.9420
+    target model from              to     dR2      lo      hi
+    Rating ridge   M2              M3  0.0041  0.0027  0.0054
+    Rating ridge   M2 M2+brake_T_only  0.0034  0.0021  0.0046
+    Rating ridge   M3              M4  0.0115  0.0099  0.0132
+    Rating ridge   M2         M2+rand  0.0016  0.0009  0.0023
+    Rating ridge   M2       M2+brakeR  0.0004  0.0000  0.0007
+    Rating ridge   M2          M2+d24  0.0055  0.0041  0.0069
+    Rating ridge   M0              M1  0.0418  0.0377  0.0461
+    Rating ridge   M1              M2  0.0654  0.0608  0.0701
+    Rating   gbt   M2              M3  0.0022  0.0003  0.0042
+    Rating   gbt   M2 M2+brake_T_only  0.0023  0.0003  0.0041
+    Rating   gbt   M3              M4  0.0045  0.0021  0.0071
+    Rating   gbt   M2         M2+rand -0.0015 -0.0034  0.0003
+    Rating   gbt   M2       M2+brakeR -0.0008 -0.0023  0.0005
+    Rating   gbt   M2          M2+d24  0.0050  0.0025  0.0073
+    Rating   gbt   M0              M1  0.0278  0.0230  0.0325
+    Rating   gbt   M1              M2  0.0514  0.0454  0.0570
+logNbPlays ridge   M2              M3  0.0003 -0.0002  0.0007
+logNbPlays ridge   M2         M2+rand  0.0002 -0.0001  0.0004
+logNbPlays   gbt   M2              M3 -0.0026 -0.0041 -0.0007
+logNbPlays   gbt   M2         M2+rand -0.0009 -0.0025  0.0006
+Popularity ridge   M2              M3  0.0002 -0.0001  0.0005
+Popularity ridge   M2         M2+rand  0.0001 -0.0001  0.0003
+Popularity   gbt   M2              M3 -0.0007 -0.0027  0.0013
+Popularity   gbt   M2         M2+rand -0.0006 -0.0027  0.0015
+model from        to         theme  n_eval  R2_from     dR2      lo      hi
+ridge   M2        M3           all   22013   0.4798  0.0041  0.0029  0.0056
+ridge   M2        M3     sacrifice   11827   0.5323  0.0033  0.0010  0.0055
+ridge   M2        M3          mate    8971   0.4711  0.0037  0.0011  0.0065
+ridge   M2        M3          fork    3401   0.3279  0.0066  0.0019  0.0108
+ridge   M2        M3       endgame    9168   0.4771  0.0044  0.0026  0.0063
+ridge   M2        M3         quiet     319   0.1728  0.0128  0.0027  0.0238
+ridge   M2        M3 non-sacrifice   10186   0.4219  0.0051  0.0032  0.0065
+ridge   M2   M2+rand           all   22013   0.4798  0.0016  0.0009  0.0023
+ridge   M2   M2+rand     sacrifice   11827   0.5323  0.0010 -0.0000  0.0020
+ridge   M2   M2+rand          mate    8971   0.4711  0.0019  0.0006  0.0033
+ridge   M2   M2+rand          fork    3401   0.3279  0.0023  0.0002  0.0042
+ridge   M2   M2+rand       endgame    9168   0.4771  0.0020  0.0011  0.0031
+ridge   M2   M2+rand         quiet     319   0.1728  0.0041 -0.0037  0.0115
+ridge   M2   M2+rand non-sacrifice   10186   0.4219  0.0022  0.0013  0.0031
+ridge   M2 M2+brakeR           all   22013   0.4798  0.0004  0.0000  0.0007
+ridge   M2 M2+brakeR     sacrifice   11827   0.5323  0.0003 -0.0001  0.0007
+ridge   M2 M2+brakeR          mate    8971   0.4711  0.0002 -0.0003  0.0007
+ridge   M2 M2+brakeR          fork    3401   0.3279 -0.0003 -0.0012  0.0006
+ridge   M2 M2+brakeR       endgame    9168   0.4771  0.0006  0.0001  0.0011
+ridge   M2 M2+brakeR         quiet     319   0.1728  0.0012 -0.0015  0.0041
+ridge   M2 M2+brakeR non-sacrifice   10186   0.4219  0.0005 -0.0000  0.0009
+  gbt   M2        M3           all   22013   0.5487  0.0022  0.0004  0.0043
+  gbt   M2        M3     sacrifice   11827   0.6065  0.0024  0.0002  0.0048
+  gbt   M2        M3          mate    8971   0.5619  0.0012 -0.0016  0.0040
+  gbt   M2        M3          fork    3401   0.4281  0.0043 -0.0028  0.0113
+  gbt   M2        M3       endgame    9168   0.5454  0.0010 -0.0021  0.0041
+  gbt   M2        M3         quiet     319   0.2385 -0.0031 -0.0292  0.0239
+  gbt   M2        M3 non-sacrifice   10186   0.4850  0.0020 -0.0010  0.0050
+  gbt   M2   M2+rand           all   22013   0.5487 -0.0015 -0.0037  0.0004
+  gbt   M2   M2+rand     sacrifice   11827   0.6065 -0.0015 -0.0037  0.0006
+  gbt   M2   M2+rand          mate    8971   0.5619 -0.0007 -0.0037  0.0024
+  gbt   M2   M2+rand          fork    3401   0.4281 -0.0013 -0.0089  0.0061
+  gbt   M2   M2+rand       endgame    9168   0.5454 -0.0036 -0.0069 -0.0004
+  gbt   M2   M2+rand         quiet     319   0.2385 -0.0156 -0.0422  0.0089
+  gbt   M2   M2+rand non-sacrifice   10186   0.4850 -0.0016 -0.0050  0.0013
+  gbt   M2 M2+brakeR           all   22013   0.5487 -0.0008 -0.0023  0.0006
+  gbt   M2 M2+brakeR     sacrifice   11827   0.6065 -0.0013 -0.0031  0.0006
+  gbt   M2 M2+brakeR          mate    8971   0.5619 -0.0006 -0.0027  0.0014
+  gbt   M2 M2+brakeR          fork    3401   0.4281  0.0019 -0.0037  0.0071
+  gbt   M2 M2+brakeR       endgame    9168   0.5454 -0.0024 -0.0047  0.0000
+  gbt   M2 M2+brakeR         quiet     319   0.2385 -0.0308 -0.0556 -0.0082
+  gbt   M2 M2+brakeR non-sacrifice   10186   0.4850 -0.0002 -0.0027  0.0025
+done 3.5 min

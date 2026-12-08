@@ -1,0 +1,13 @@
+20000 positions (1.7 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+lc0-original: encoder14/ffn/dense1/sqrrelu/sqr done (2.8 min)
+Using device: cuda
+BT3-768x15x24h: encoder14/ffn/dense1/mish done (3.7 min)
+Using device: cuda
+t3-512x15x16h: encoder14/ffn/dense1/mish done (4.6 min)
+Using device: cuda
+t1-512x15x8h: encoder14/ffn/dense1/sqrrelu/sqr done (5.7 min)
+Using device: cuda
+t1-256x10: encoder9/ffn/dense1/sqrrelu/sqr done (6.5 min)

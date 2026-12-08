@@ -1,0 +1,8 @@
+run1_811972: cached
+Using device: cuda
+run1_813279.onnx: arch=alpha L=15 hidden=encoder14/ffn/dense1/mish
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+{'net': 'run1_813279.onnx', 'arch': 'alpha', 'L': 15, 'hidden': 'encoder14/ffn/dense1/mish', 'n_hidden': None, 'solve1_full': 0.6640833616256714, 'solve1_pen': 0.656583309173584, 'nA': 919, 'nC': 7969}
+{'set': 'top', 'k': 10, 'A_flip': 0.2956521809101105, 'C_break': 0.004000000189989805, 'D_changed': 0.014999999664723873}
+{'set': 'top', 'k': 30, 'A_flip': 0.5782608985900879, 'C_break': 0.004000000189989805, 'D_changed': 0.02199999988079071}

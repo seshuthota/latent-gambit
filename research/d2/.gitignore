@@ -1,0 +1,5 @@
+nets/
+*.onnx
+*.pb.gz
+results/*.pkl
+results/debug/
