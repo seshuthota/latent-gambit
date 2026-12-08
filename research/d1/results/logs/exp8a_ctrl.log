@@ -1,0 +1,19 @@
+Using device: cpu
+random control neurons: [31, 73, 101, 134, 135, 225, 293, 307, 324, 358, 367, 398, 482, 567, 593, 622, 673, 694, 695, 778, 781, 785, 821, 829, 879, 918, 929, 940, 985, 1009]
+w_ctrl: mean 0.000014  min -0.001742  max 0.000926
+control attribution done (84s)
+brake vs random-neuron attribution: r=-0.838  spearman=-0.274
+component kind  layer  head  dM_pred_ctrl  dM_pred_ctrl_sd  dM_pred_brake   absb
+   ATTN14 attn     14    -1       -0.0423           0.0686         1.1107 1.1107
+    FFN13  ffn     13    -1        0.0237           0.0614        -0.4944 0.4944
+    FFN11  ffn     11    -1        0.0225           0.0814        -0.4724 0.4724
+    FFN12  ffn     12    -1        0.0072           0.0878        -0.2883 0.2883
+    L14H4 head     14     4       -0.0060           0.0140         0.1649 0.1649
+    L12H4 head     12     4        0.0015           0.0165        -0.1050 0.1050
+    L14H7 head     14     7        0.0051           0.0125         0.0891 0.0891
+   L12H12 head     12    12       -0.0037           0.0228         0.0875 0.0875
+   L13H16 head     13    16        0.0000           0.0116        -0.0864 0.0864
+   L14H13 head     14    13       -0.0058           0.0149         0.0770 0.0770
+    L13H1 head     13     1        0.0038           0.0111        -0.0763 0.0763
+   L14H11 head     14    11        0.0021           0.0120         0.0760 0.0760
+done in 2.6 min

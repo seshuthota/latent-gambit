@@ -1,0 +1,70 @@
+Using device: cuda
+pairs 1077  clean eff A +1.2010 C +0.5413
+[A_to_C] L14H1                  dgap +0.219 [+0.199,+0.240]  d_brake -0.155 [-0.169,-0.141]  closed +0.24  flips 0.218
+[A_to_C] L14H3                  dgap -0.098 [-0.111,-0.085]  d_brake -0.136 [-0.147,-0.126]  closed +0.21  flips 0.045
+[A_to_C] H1+H3                  dgap +0.054 [+0.029,+0.077]  d_brake -0.267 [-0.286,-0.249]  closed +0.40  flips 0.162
+[A_to_C] random_0_H19H16        dgap +0.033 [+0.018,+0.048]  d_brake +0.006 [-0.002,+0.015]  closed -0.01  flips 0.089
+[A_to_C] random_1_H11H13        dgap +0.102 [+0.074,+0.128]  d_brake -0.033 [-0.047,-0.018]  closed +0.05  flips 0.172
+[A_to_C] random_2_H7H19         dgap -0.031 [-0.049,-0.014]  d_brake +0.006 [-0.003,+0.016]  closed -0.01  flips 0.075
+[C_to_A] L14H1                  dgap -0.180 [-0.196,-0.166]  d_brake +0.146 [+0.135,+0.158]  closed +0.22  flips 0.006
+[C_to_A] L14H3                  dgap +0.103 [+0.093,+0.113]  d_brake -0.002 [-0.007,+0.003]  closed -0.00  flips 0.000
+[C_to_A] H1+H3                  dgap -0.065 [-0.081,-0.048]  d_brake +0.141 [+0.130,+0.153]  closed +0.21  flips 0.006
+[C_to_A] random_0_H19H16        dgap -0.070 [-0.080,-0.060]  d_brake +0.023 [+0.018,+0.028]  closed +0.03  flips 0.004
+[C_to_A] random_1_H11H13        dgap -0.183 [-0.200,-0.165]  d_brake +0.081 [+0.070,+0.090]  closed +0.12  flips 0.008
+[C_to_A] random_2_H7H19         dgap -0.099 [-0.110,-0.088]  d_brake +0.023 [+0.018,+0.029]  closed +0.04  flips 0.004
+[A_to_C] L14H1_pattern          dgap -0.007 [-0.023,+0.009]  d_brake -0.021 [-0.030,-0.011]  closed +0.03  flips 0.086
+[A_to_C] L14H1_values           dgap -0.200 [-0.218,-0.182]  d_brake +0.054 [+0.045,+0.063]  closed -0.08  flips 0.025
+[A_to_C] L14H1_full             dgap +0.219 [+0.199,+0.240]  d_brake -0.155 [-0.169,-0.141]  closed +0.24  flips 0.218
+[A_to_C] L14H3_pattern          dgap -0.038 [-0.050,-0.026]  d_brake -0.026 [-0.033,-0.018]  closed +0.04  flips 0.057
+[A_to_C] L14H3_values           dgap +0.033 [+0.020,+0.048]  d_brake +0.031 [+0.024,+0.038]  closed -0.05  flips 0.093
+[A_to_C] L14H3_full             dgap -0.098 [-0.111,-0.085]  d_brake -0.136 [-0.147,-0.126]  closed +0.21  flips 0.045
+[A_to_C] H1+H3_pattern          dgap -0.059 [-0.075,-0.041]  d_brake -0.027 [-0.039,-0.016]  closed +0.04  flips 0.071
+[A_to_C] H1+H3_values           dgap -0.157 [-0.182,-0.132]  d_brake +0.085 [+0.073,+0.097]  closed -0.13  flips 0.059
+[A_to_C] H1+H3_full             dgap +0.054 [+0.029,+0.077]  d_brake -0.267 [-0.286,-0.249]  closed +0.40  flips 0.162
+[C_to_A] L14H1_pattern          dgap -0.313 [-0.333,-0.294]  d_brake +0.200 [+0.186,+0.214]  closed +0.30  flips 0.013
+[C_to_A] L14H1_values           dgap -0.294 [-0.318,-0.269]  d_brake +0.113 [+0.101,+0.124]  closed +0.17  flips 0.016
+[C_to_A] L14H1_full             dgap -0.180 [-0.196,-0.166]  d_brake +0.146 [+0.135,+0.158]  closed +0.22  flips 0.006
+[C_to_A] L14H3_pattern          dgap +0.069 [+0.060,+0.078]  d_brake -0.010 [-0.015,-0.004]  closed -0.01  flips 0.000
+[C_to_A] L14H3_values           dgap -0.671 [-0.707,-0.632]  d_brake -0.032 [-0.044,-0.020]  closed -0.05  flips 0.007
+[C_to_A] L14H3_full             dgap +0.103 [+0.093,+0.113]  d_brake -0.002 [-0.007,+0.003]  closed -0.00  flips 0.000
+[C_to_A] H1+H3_pattern          dgap -0.252 [-0.274,-0.231]  d_brake +0.207 [+0.189,+0.224]  closed +0.31  flips 0.016
+[C_to_A] H1+H3_values           dgap -0.952 [-0.996,-0.910]  d_brake +0.068 [+0.050,+0.083]  closed +0.10  flips 0.047
+[C_to_A] H1+H3_full             dgap -0.065 [-0.081,-0.048]  d_brake +0.141 [+0.130,+0.153]  closed +0.21  flips 0.006
+smolgen separation: |qk+smol-softmax_in| 0.00e+00  |softmax(in)-probs| 0.00e+00
+[A_to_C] L14H1_smolgen          dgap -0.000 [-0.002,+0.001]  d_brake -0.000 [-0.001,+0.001]  closed +0.00  flips 0.006
+[A_to_C] L14H1_qk               dgap -0.008 [-0.024,+0.007]  d_brake -0.019 [-0.029,-0.010]  closed +0.03  flips 0.083
+[A_to_C] L14H3_smolgen          dgap +0.000 [-0.000,+0.001]  d_brake +0.000 [-0.000,+0.001]  closed -0.00  flips 0.005
+[A_to_C] L14H3_qk               dgap -0.039 [-0.051,-0.028]  d_brake -0.028 [-0.034,-0.020]  closed +0.04  flips 0.054
+[A_to_C] H1+H3_smolgen          dgap +0.000 [-0.002,+0.001]  d_brake +0.000 [-0.001,+0.001]  closed -0.00  flips 0.007
+[A_to_C] H1+H3_qk               dgap -0.060 [-0.076,-0.042]  d_brake -0.029 [-0.040,-0.018]  closed +0.04  flips 0.069
+[C_to_A] L14H1_smolgen          dgap -0.001 [-0.002,+0.000]  d_brake +0.001 [-0.000,+0.001]  closed +0.00  flips 0.000
+[C_to_A] L14H1_qk               dgap -0.314 [-0.333,-0.295]  d_brake +0.200 [+0.186,+0.214]  closed +0.30  flips 0.013
+[C_to_A] L14H3_smolgen          dgap -0.001 [-0.002,-0.000]  d_brake +0.000 [+0.000,+0.001]  closed +0.00  flips 0.000
+[C_to_A] L14H3_qk               dgap +0.069 [+0.060,+0.078]  d_brake -0.010 [-0.015,-0.005]  closed -0.01  flips 0.000
+[C_to_A] H1+H3_smolgen          dgap -0.002 [-0.003,-0.000]  d_brake +0.001 [+0.000,+0.002]  closed +0.00  flips 0.000
+[C_to_A] H1+H3_qk               dgap -0.252 [-0.274,-0.231]  d_brake +0.207 [+0.190,+0.224]  closed +0.31  flips 0.016
+[19d C] C_zero_H1_oppk               dgap -0.092  d_brake +0.061  closed +0.09  edge_w 0.000
+[19d C] C_zero_H3_t1                 dgap +0.074  d_brake -0.023  closed -0.03  edge_w 0.000
+[19d C] C_zero_both                  dgap -0.008  d_brake +0.038  closed +0.06  edge_w 0.000
+[19d A] A_H1_oppk_b1                 dgap +0.071  d_brake -0.040  closed +0.06  edge_w 0.153
+[19d A] A_H3_self_b1                 dgap -0.069  d_brake -0.036  closed +0.05  edge_w 0.207
+[19d A] A_both_b1                    dgap -0.006  d_brake -0.069  closed +0.10  edge_w 0.153
+[19d A] A_H1_oppk_b2                 dgap +0.194  d_brake -0.113  closed +0.17  edge_w 0.298
+[19d A] A_H3_self_b2                 dgap -0.148  d_brake -0.122  closed +0.18  edge_w 0.397
+[19d A] A_both_b2                    dgap -0.017  d_brake -0.196  closed +0.30  edge_w 0.298
+[19d A] A_H1_oppk_b4                 dgap +0.508  d_brake -0.307  closed +0.47  edge_w 0.690
+[19d A] A_H3_self_b4                 dgap -0.235  d_brake -0.389  closed +0.59  edge_w 0.804
+[19d A] A_both_b4                    dgap -0.143  d_brake -0.532  closed +0.81  edge_w 0.690
+[19d A] A_ctrl_H1_b2_s0              dgap -0.005  d_brake +0.002  closed -0.00  edge_w 0.096
+[19d A] A_ctrl_H3_b2_s0              dgap +0.008  d_brake +0.001  closed -0.00  edge_w 0.082
+[19d A] A_ctrl_H1_b2_s1              dgap -0.004  d_brake +0.001  closed -0.00  edge_w 0.095
+[19d A] A_ctrl_H3_b2_s1              dgap +0.008  d_brake +0.000  closed -0.00  edge_w 0.080
+[19d A] A_ctrl_H1_b2_s2              dgap -0.006  d_brake +0.001  closed -0.00  edge_w 0.099
+[19d A] A_ctrl_H3_b2_s2              dgap +0.008  d_brake +0.000  closed -0.00  edge_w 0.085
+[19d C] C_ctrl_H1_b2_s0              dgap -0.007  d_brake +0.005  closed +0.01  edge_w 0.071
+[19d C] C_ctrl_H3_b2_s0              dgap +0.008  d_brake -0.000  closed -0.00  edge_w 0.064
+[19d C] C_ctrl_H1_b2_s1              dgap -0.009  d_brake +0.006  closed +0.01  edge_w 0.072
+[19d C] C_ctrl_H3_b2_s1              dgap +0.010  d_brake -0.001  closed -0.00  edge_w 0.064
+[19d C] C_ctrl_H1_b2_s2              dgap -0.008  d_brake +0.006  closed +0.01  edge_w 0.073
+[19d C] C_ctrl_H3_b2_s2              dgap +0.010  d_brake -0.000  closed -0.00  edge_w 0.067
+done in 8.7 min

@@ -1,0 +1,86 @@
+{
+ "lc0-original.onnx": {
+  "arch": "bt3",
+  "n_layers": 15,
+  "last_ffn_modules": [
+   "encoder14/ffn/dense1/w",
+   "encoder14/ffn/dense1/b",
+   "encoder14/ffn/dense1/sqrrelu/relu",
+   "encoder14/ffn/dense1/sqrrelu/sqr",
+   "encoder14/ffn/dense2/w",
+   "encoder14/ffn/dense2/b",
+   "encoder14/ffn/skip"
+  ],
+  "smolgen": true,
+  "n_modules": 803
+ },
+ "BT3-768x15x24h.onnx": {
+  "arch": "alpha",
+  "n_layers": 15,
+  "last_ffn_modules": [
+   "encoder14/ffn/dense1/w",
+   "encoder14/ffn/dense1/b",
+   "encoder14/ffn/dense1/mish/softplus",
+   "encoder14/ffn/dense1/mish/tanh",
+   "encoder14/ffn/dense1/mish",
+   "encoder14/ffn/dense2/w",
+   "encoder14/ffn/dense2/b",
+   "encoder14/ffn/alpha",
+   "encoder14/ffn/skip"
+  ],
+  "smolgen": true,
+  "n_modules": 767
+ },
+ "t3-512x15x16h.onnx": {
+  "arch": "alpha",
+  "n_layers": 15,
+  "last_ffn_modules": [
+   "encoder14/ffn/dense1/w",
+   "encoder14/ffn/dense1/b",
+   "encoder14/ffn/dense1/mish/softplus",
+   "encoder14/ffn/dense1/mish/tanh",
+   "encoder14/ffn/dense1/mish",
+   "encoder14/ffn/dense2/w",
+   "encoder14/ffn/dense2/b",
+   "encoder14/ffn/alpha",
+   "encoder14/ffn/skip"
+  ],
+  "smolgen": true,
+  "n_modules": 827
+ },
+ "t1-512x15x8h.onnx": {
+  "arch": "alpha",
+  "n_layers": 15,
+  "last_ffn_modules": [
+   "encoder14/ffn/dense1/w",
+   "encoder14/ffn/dense1/b",
+   "encoder14/ffn/dense1/sqrrelu/relu",
+   "encoder14/ffn/dense1/sqrrelu/sqr",
+   "encoder14/ffn/dense2/w",
+   "encoder14/ffn/dense2/b",
+   "encoder14/ffn/alpha",
+   "encoder14/ffn/skip"
+  ],
+  "smolgen": true,
+  "n_modules": 800
+ },
+ "t1-256x10.onnx": {
+  "arch": "alpha",
+  "n_layers": 10,
+  "last_ffn_modules": [
+   "encoder9/ffn/dense1/w",
+   "encoder9/ffn/dense1/b",
+   "encoder9/ffn/dense1/sqrrelu/relu",
+   "encoder9/ffn/dense1/sqrrelu/sqr",
+   "encoder9/ffn/dense2/w",
+   "encoder9/ffn/dense2/b",
+   "encoder9/ffn/alpha",
+   "encoder9/ffn/skip"
+  ],
+  "smolgen": true,
+  "n_modules": 560
+ },
+ "LD2.onnx": {
+  "error": "ValueError('unsupported network architecture: neither the alpha-style nor the BT3-style encoder modules')"
+ }
+}

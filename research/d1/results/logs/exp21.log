@@ -1,0 +1,76 @@
+Using device: cuda
+pairs 1077 diff0 +0.6597
+[A] captures done (50s)
+[C] captures done (69s)
+drivers 30 pure supporters 20 rest 974
+[A_to_C] x12@t1                     dgap +0.291 [+0.186,+0.408]  d_brake -0.362  closed +0.55  flips 0.420
+[A_to_C] ffn12@t1                   dgap +0.433 [+0.378,+0.489]  d_brake -0.172  closed +0.26  flips 0.370
+[A_to_C] attn13@t1                  dgap +0.175 [+0.111,+0.240]  d_brake -0.131  closed +0.20  flips 0.311
+[A_to_C] L13H0@t1                   dgap -0.004 [-0.009,+0.002]  d_brake -0.003  closed +0.01  flips 0.020
+[A_to_C] L13H1@t1                   dgap +0.075 [+0.059,+0.092]  d_brake -0.028  closed +0.04  flips 0.115
+[A_to_C] L13H2@t1                   dgap +0.036 [+0.023,+0.049]  d_brake -0.021  closed +0.03  flips 0.062
+[A_to_C] L13H3@t1                   dgap -0.172 [-0.209,-0.137]  d_brake +0.019  closed -0.03  flips 0.081
+[A_to_C] L13H4@t1                   dgap -0.015 [-0.027,-0.003]  d_brake -0.014  closed +0.02  flips 0.035
+[A_to_C] L13H5@t1                   dgap -0.046 [-0.064,-0.031]  d_brake -0.005  closed +0.01  flips 0.014
+[A_to_C] L13H6@t1                   dgap +0.017 [+0.011,+0.024]  d_brake -0.001  closed +0.00  flips 0.033
+[A_to_C] L13H7@t1                   dgap -0.010 [-0.017,-0.003]  d_brake -0.008  closed +0.01  flips 0.032
+[A_to_C] L13H8@t1                   dgap -0.001 [-0.008,+0.006]  d_brake -0.001  closed +0.00  flips 0.034
+[A_to_C] L13H9@t1                   dgap +0.015 [+0.006,+0.030]  d_brake +0.004  closed -0.01  flips 0.036
+[A_to_C] L13H10@t1                  dgap +0.005 [-0.003,+0.013]  d_brake -0.023  closed +0.03  flips 0.046
+[A_to_C] L13H11@t1                  dgap +0.029 [+0.019,+0.042]  d_brake -0.001  closed +0.00  flips 0.039
+[A_to_C] L13H12@t1                  dgap +0.084 [+0.060,+0.112]  d_brake -0.043  closed +0.06  flips 0.165
+[A_to_C] L13H13@t1                  dgap -0.013 [-0.021,-0.005]  d_brake -0.000  closed +0.00  flips 0.027
+[A_to_C] L13H14@t1                  dgap +0.010 [+0.005,+0.015]  d_brake -0.005  closed +0.01  flips 0.025
+[A_to_C] L13H15@t1                  dgap +0.008 [+0.002,+0.013]  d_brake -0.003  closed +0.00  flips 0.032
+[A_to_C] L13H16@t1                  dgap +0.002 [-0.004,+0.009]  d_brake -0.003  closed +0.00  flips 0.042
+[A_to_C] L13H17@t1                  dgap +0.014 [+0.004,+0.024]  d_brake -0.003  closed +0.00  flips 0.060
+[A_to_C] L13H18@t1                  dgap -0.008 [-0.018,+0.002]  d_brake -0.018  closed +0.03  flips 0.032
+[A_to_C] L13H19@t1                  dgap +0.005 [-0.002,+0.012]  d_brake -0.013  closed +0.02  flips 0.048
+[A_to_C] L13H20@t1                  dgap +0.003 [-0.003,+0.010]  d_brake +0.003  closed -0.00  flips 0.036
+[A_to_C] L13H21@t1                  dgap +0.022 [+0.017,+0.028]  d_brake -0.011  closed +0.02  flips 0.046
+[A_to_C] L13H22@t1                  dgap -0.016 [-0.025,-0.007]  d_brake +0.005  closed -0.01  flips 0.036
+[A_to_C] L13H23@t1                  dgap +0.003 [+0.000,+0.007]  d_brake +0.000  closed -0.00  flips 0.021
+[A_to_C] ffn13_drivers30@t1         dgap +0.100 [+0.070,+0.132]  d_brake -0.013  closed +0.02  flips 0.200
+[A_to_C] ffn13_supporters20@t1      dgap +0.156 [+0.125,+0.184]  d_brake -0.136  closed +0.21  flips 0.199
+[A_to_C] ffn13_rest974@t1           dgap +0.544 [+0.497,+0.591]  d_brake -0.160  closed +0.24  flips 0.439
+[A_to_C] ffn13_all+attn13@t1        dgap +0.918 [+0.842,+0.997]  d_brake -0.413  closed +0.63  flips 0.577
+[C_to_A] x12@t1                     dgap -2.735 [-2.852,-2.618]  d_brake +0.362  closed +0.55  flips 0.535
+[C_to_A] ffn12@t1                   dgap -0.804 [-0.857,-0.753]  d_brake +0.128  closed +0.19  flips 0.087
+[C_to_A] attn13@t1                  dgap -0.807 [-0.858,-0.760]  d_brake +0.114  closed +0.17  flips 0.084
+[C_to_A] L13H0@t1                   dgap -0.035 [-0.048,-0.024]  d_brake -0.005  closed -0.01  flips 0.002
+[C_to_A] L13H1@t1                   dgap +0.006 [-0.013,+0.023]  d_brake +0.006  closed +0.01  flips 0.002
+[C_to_A] L13H2@t1                   dgap -0.091 [-0.106,-0.077]  d_brake +0.008  closed +0.01  flips 0.000
+[C_to_A] L13H3@t1                   dgap -0.179 [-0.201,-0.158]  d_brake +0.050  closed +0.08  flips 0.013
+[C_to_A] L13H4@t1                   dgap -0.112 [-0.136,-0.091]  d_brake -0.009  closed -0.01  flips 0.011
+[C_to_A] L13H5@t1                   dgap -0.024 [-0.035,-0.014]  d_brake +0.002  closed +0.00  flips 0.000
+[C_to_A] L13H6@t1                   dgap -0.005 [-0.013,+0.003]  d_brake +0.002  closed +0.00  flips 0.000
+[C_to_A] L13H7@t1                   dgap -0.045 [-0.056,-0.035]  d_brake +0.006  closed +0.01  flips 0.001
+[C_to_A] L13H8@t1                   dgap -0.038 [-0.046,-0.029]  d_brake -0.005  closed -0.01  flips 0.000
+[C_to_A] L13H9@t1                   dgap +0.005 [-0.000,+0.010]  d_brake +0.001  closed +0.00  flips 0.000
+[C_to_A] L13H10@t1                  dgap -0.018 [-0.026,-0.010]  d_brake -0.001  closed -0.00  flips 0.000
+[C_to_A] L13H11@t1                  dgap -0.013 [-0.021,-0.005]  d_brake -0.000  closed -0.00  flips 0.001
+[C_to_A] L13H12@t1                  dgap -0.236 [-0.261,-0.213]  d_brake +0.055  closed +0.08  flips 0.007
+[C_to_A] L13H13@t1                  dgap -0.025 [-0.032,-0.019]  d_brake +0.003  closed +0.00  flips 0.001
+[C_to_A] L13H14@t1                  dgap -0.003 [-0.009,+0.003]  d_brake +0.001  closed +0.00  flips 0.000
+[C_to_A] L13H15@t1                  dgap -0.006 [-0.011,-0.001]  d_brake +0.000  closed +0.00  flips 0.000
+[C_to_A] L13H16@t1                  dgap -0.004 [-0.010,+0.004]  d_brake -0.002  closed -0.00  flips 0.000
+[C_to_A] L13H17@t1                  dgap -0.016 [-0.025,-0.007]  d_brake +0.006  closed +0.01  flips 0.000
+[C_to_A] L13H18@t1                  dgap -0.174 [-0.208,-0.145]  d_brake -0.014  closed -0.02  flips 0.017
+[C_to_A] L13H19@t1                  dgap +0.006 [-0.001,+0.012]  d_brake -0.011  closed -0.02  flips 0.000
+[C_to_A] L13H20@t1                  dgap +0.005 [-0.001,+0.011]  d_brake -0.002  closed -0.00  flips 0.000
+[C_to_A] L13H21@t1                  dgap -0.021 [-0.027,-0.015]  d_brake +0.003  closed +0.00  flips 0.000
+[C_to_A] L13H22@t1                  dgap -0.022 [-0.029,-0.015]  d_brake +0.002  closed +0.00  flips 0.000
+[C_to_A] L13H23@t1                  dgap +0.000 [-0.003,+0.004]  d_brake -0.001  closed -0.00  flips 0.000
+[C_to_A] ffn13_drivers30@t1         dgap -0.267 [-0.298,-0.240]  d_brake +0.032  closed +0.05  flips 0.022
+[C_to_A] ffn13_supporters20@t1      dgap -0.175 [-0.207,-0.144]  d_brake +0.133  closed +0.20  flips 0.024
+[C_to_A] ffn13_rest974@t1           dgap -0.768 [-0.811,-0.727]  d_brake +0.090  closed +0.14  flips 0.060
+[C_to_A] ffn13_all+attn13@t1        dgap -1.519 [-1.579,-1.463]  d_brake +0.274  closed +0.41  flips 0.233
+[A_to_C] x13@t1                     dgap +0.906 [+0.798,+1.025]  d_brake -0.548  closed +0.83  flips 0.596
+[A_to_C] attn14@t1                  dgap +0.277 [+0.232,+0.323]  d_brake -0.341  closed +0.52  flips 0.312
+[A_to_C] both@t1                    dgap +1.124 [+1.010,+1.245]  d_brake -0.653  closed +0.99  flips 0.674
+[A_to_C] x13_all_hold_attn14@t1     dgap +4.389 [+4.292,+4.480]  d_brake -0.797  closed +1.21  flips 0.981
+[C_to_A] x13@t1                     dgap -2.658 [-2.758,-2.566]  d_brake +0.355  closed +0.54  flips 0.521
+[C_to_A] attn14@t1                  dgap -0.580 [-0.615,-0.547]  d_brake +0.312  closed +0.47  flips 0.067
+[C_to_A] both@t1                    dgap -3.004 [-3.096,-2.913]  d_brake +0.465  closed +0.71  flips 0.634
+[C_to_A] x13_all_hold_attn14@t1     dgap +0.578 [+0.447,+0.696]  d_brake -0.045  closed -0.07  flips 0.053
+done in 6.2 min

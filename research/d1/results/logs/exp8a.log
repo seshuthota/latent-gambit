@@ -1,0 +1,24 @@
+Using device: cpu
+prepared A 1680  C 1457 (8s)
+[w] computed (124s). w: mean 0.000632, min -0.000659, max 0.001356, all>0 False
+[w] corr(w_A, w_C) = 0.663; cos = 0.887
+[M] A: mean M 0.927; r(M, dgap from brake off) 0.758 (slope 1.250); raw activation r 0.670
+[attr] A done (87s)
+[attr] C done (134s)
+[check] ATTN14   dM pred +1.111 real +2.770  dgap -0.157  flip 0.136
+[check] FFN13    dM pred -0.494 real -0.624  dgap +0.478  flip 0.311
+[check] FFN11    dM pred -0.472 real -0.740  dgap +1.158  flip 0.511
+[check] FFN12    dM pred -0.288 real -0.779  dgap +1.294  flip 0.518
+[check] L14H4    dM pred +0.165 real +0.173  dgap +0.003  flip 0.049
+[check] L12H4    dM pred -0.105 real -0.136  dgap +0.066  flip 0.180
+[check] L14H7    dM pred +0.089 real +0.081  dgap +0.015  flip 0.054
+[check] L12H12   dM pred +0.087 real +0.023  dgap -0.775  flip 0.028
+[check] L13H16   dM pred -0.086 real -0.110  dgap -0.008  flip 0.071
+[check] L14H13   dM pred +0.077 real +0.064  dgap -0.045  flip 0.061
+[check] L13H1    dM pred -0.076 real -0.098  dgap +0.227  flip 0.220
+[check] L14H11   dM pred +0.076 real +0.078  dgap -0.122  flip 0.026
+[check] L11H12   dM pred -0.011 real -0.011  dgap +0.010  flip 0.087
+[check] L13H10   dM pred +0.001 real -0.039  dgap -0.084  flip 0.040
+[check] L11H2    dM pred -0.035 real -0.037  dgap -0.065  flip 0.081
+[check] attribution vs real dM: r=0.971  spearman=0.961  (1097s)
+done in 27.3 min

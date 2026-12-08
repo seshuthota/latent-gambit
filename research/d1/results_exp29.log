@@ -1,0 +1,27 @@
+Using device: cuda
+fresh pool 43809, sample 5000, median rating 1593.0
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+    margin  -inf: solve rate 0.8942 (170s)
+P0_value_top3: 0.8942 (4.0 min)
+    margin  -inf: solve rate 0.9278 (276s)
+value_top4: 0.9278 (9.2 min)
+    margin  -inf: solve rate 0.9418 (180s)
+value_top5: 0.9418 (12.7 min)
+    margin  -inf: solve rate 0.9304 (169s)
+P4_off_top3: 0.9304 (15.7 min)
+    margin  -inf: solve rate 0.9464 (423s)
+P4_off_top4: 0.9464 (23.0 min)
+    margin  -inf: solve rate 0.9540 (368s)
+P4_off_top5: 0.9540 (29.5 min)
+    margin  -inf: solve rate 0.7012 (68s)
+clean_policy: 0.7012 (31.6 min)
+          a             b  a_rate  b_rate  a_only  b_only  p_exact
+P4_off_top3 P0_value_top3  0.9304  0.8942     182       1   0.0000
+P4_off_top3    value_top4  0.9304  0.9278      63      50   0.2589
+P4_off_top3    value_top5  0.9304  0.9418      28      85   0.0000
+ value_top4 P0_value_top3  0.9278  0.8942     171       3   0.0000
+ value_top5 P0_value_top3  0.9418  0.8942     244       6   0.0000
+P4_off_top4    value_top4  0.9464  0.9278      95       2   0.0000
+P4_off_top5    value_top5  0.9540  0.9418      62       1   0.0000
+done in 31.6 min

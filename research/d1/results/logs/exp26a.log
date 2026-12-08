@@ -1,0 +1,59 @@
+Using device: cuda
+random heads: [20, 12, 20]
+[A] ctrl_s0_H20_oppk_b4: flips 0.060  T top1 0.034  d_brake +0.004
+[A] ctrl_s0_H20_self_b4: flips 0.054  T top1 0.034  d_brake +0.050
+[A] ctrl_s1_H12_oppk_b4: flips 0.042  T top1 0.027  d_brake -0.003
+[A] ctrl_s1_H12_self_b4: flips 0.174  T top1 0.130  d_brake -0.088
+[A] ctrl_s2_H20_oppk_b4: flips 0.060  T top1 0.034  d_brake +0.004
+[A] ctrl_s2_H20_self_b4: flips 0.054  T top1 0.034  d_brake +0.050
+[C] ctrl_s0_H20_oppk_b4: flips 0.001  T top1 0.999  d_brake +0.002
+[C] ctrl_s0_H20_self_b4: flips 0.000  T top1 1.000  d_brake -0.000
+[C] ctrl_s1_H12_oppk_b4: flips 0.001  T top1 0.999  d_brake -0.006
+[C] ctrl_s1_H12_self_b4: flips 0.006  T top1 0.994  d_brake -0.077
+[C] ctrl_s2_H20_oppk_b4: flips 0.001  T top1 0.999  d_brake +0.002
+[C] ctrl_s2_H20_self_b4: flips 0.000  T top1 1.000  d_brake -0.000
+[B] ctrl_s0_H20_oppk_b4: flips 0.040  T top1 0.010  d_brake +0.005
+[B] ctrl_s0_H20_self_b4: flips 0.032  T top1 0.009  d_brake +0.069
+[B] ctrl_s1_H12_oppk_b4: flips 0.035  T top1 0.008  d_brake +0.007
+[B] ctrl_s1_H12_self_b4: flips 0.086  T top1 0.027  d_brake -0.026
+[B] ctrl_s2_H20_oppk_b4: flips 0.040  T top1 0.010  d_brake +0.005
+[B] ctrl_s2_H20_self_b4: flips 0.032  T top1 0.009  d_brake +0.069
+    margin  -inf: solve rate 0.8857 (89s)
+    margin   0.0: solve rate 0.8884 (1s)
+[solve] ctrl_s0_H20_oppk_b4      ungated   0.8857
+[solve] ctrl_s0_H20_oppk_b4      gated_m0  0.8884
+    margin  -inf: solve rate 0.8848 (89s)
+    margin   0.0: solve rate 0.8887 (1s)
+[solve] ctrl_s0_H20_self_b4      ungated   0.8848
+[solve] ctrl_s0_H20_self_b4      gated_m0  0.8887
+    margin  -inf: solve rate 0.8842 (90s)
+    margin   0.0: solve rate 0.8867 (1s)
+[solve] ctrl_s1_H12_oppk_b4      ungated   0.8842
+[solve] ctrl_s1_H12_oppk_b4      gated_m0  0.8867
+    margin  -inf: solve rate 0.8829 (90s)
+    margin   0.0: solve rate 0.8933 (1s)
+[solve] ctrl_s1_H12_self_b4      ungated   0.8829
+[solve] ctrl_s1_H12_self_b4      gated_m0  0.8933
+    margin  -inf: solve rate 0.8857 (90s)
+    margin   0.0: solve rate 0.8884 (1s)
+[solve] ctrl_s2_H20_oppk_b4      ungated   0.8857
+[solve] ctrl_s2_H20_oppk_b4      gated_m0  0.8884
+    margin  -inf: solve rate 0.8848 (90s)
+    margin   0.0: solve rate 0.8887 (1s)
+[solve] ctrl_s2_H20_self_b4      ungated   0.8848
+[solve] ctrl_s2_H20_self_b4      gated_m0  0.8887
+[D] ctrl_s0_H20_oppk_b4: changed 203 / 6000
+[D] ctrl_s0_H20_self_b4: changed 192 / 6000
+[D] ctrl_s1_H12_oppk_b4: changed 159 / 6000
+[D] ctrl_s1_H12_self_b4: changed 464 / 6000
+[D] ctrl_s2_H20_oppk_b4: changed 203 / 6000
+[D] ctrl_s2_H20_self_b4: changed 192 / 6000
+    stockfish: 2161 evals in 108s
+          condition  cp_per_position  changed_frac
+ctrl_s0_H20_oppk_b4           -0.206         0.034
+ctrl_s0_H20_self_b4           -0.006         0.032
+ctrl_s1_H12_oppk_b4            0.066         0.026
+ctrl_s1_H12_self_b4           -0.775         0.077
+ctrl_s2_H20_oppk_b4           -0.206         0.034
+ctrl_s2_H20_self_b4           -0.006         0.032
+done in 18.5 min

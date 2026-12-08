@@ -1,0 +1,13 @@
+condition,gate,solve_rate,gained,lost
+clean,ungated,0.8855,0,0
+clean,gated_m0,0.8855,0,0
+L14H1_oppk_b4,ungated,0.8904,80,31
+L14H1_oppk_b4,gated_m0,0.8931,77,1
+L14H3_self_b4,ungated,0.8727,80,208
+L14H3_self_b4,gated_m0,0.8924,76,7
+both_b4,ungated,0.8748,93,200
+both_b4,gated_m0,0.8939,90,6
+H1H3_meanswap_Csel,ungated,0.8938,150,67
+H1H3_meanswap_Csel,gated_m0,0.899,141,6
+ctrl_head_H20_b2,ungated,0.8858,22,19
+ctrl_head_H20_b2,gated_m0,0.8875,21,1

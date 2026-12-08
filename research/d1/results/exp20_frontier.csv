@@ -1,0 +1,22 @@
+condition,gate,solve_rate,gained,lost,cp_per_position,source,changed_frac
+clean,ungated,0.8855,0.0,0.0,,Exp 20,
+clean,gated_m0,0.8855,0.0,0.0,,Exp 20,
+L14H1_oppk_b4,ungated,0.8904,80.0,31.0,0.1678333333333333,Exp 20,
+L14H1_oppk_b4,gated_m0,0.8931,77.0,1.0,0.2845,Exp 20,
+L14H3_self_b4,ungated,0.8727,80.0,208.0,0.2051666666666666,Exp 20,
+L14H3_self_b4,gated_m0,0.8924,76.0,7.0,0.8388333333333333,Exp 20,
+both_b4,ungated,0.8748,93.0,200.0,0.0976666666666666,Exp 20,
+both_b4,gated_m0,0.8939,90.0,6.0,0.6943333333333334,Exp 20,
+H1H3_meanswap_Csel,ungated,0.8938,150.0,67.0,0.4861666666666667,Exp 20,
+H1H3_meanswap_Csel,gated_m0,0.899,141.0,6.0,0.709,Exp 20,
+ctrl_head_H20_b2,ungated,0.8858,22.0,19.0,,Exp 20,
+ctrl_head_H20_b2,gated_m0,0.8875,21.0,1.0,,Exp 20,
+clean,ungated,0.8855,0.0,0.0,0.0,Exp 17,
+clean,gated_m0,0.8855,0.0,0.0,,Exp 17,
+ffn13_top10,ungated,0.8895,78.0,38.0,-0.1133333333333333,Exp 17,0.0176666666666666
+ffn13_top10,gated_m0,0.8925,74.0,4.0,0.1498333333333333,Exp 17,0.0088333333333333
+ffn13_top30,ungated,0.8869,86.0,72.0,0.0911666666666666,Exp 17,0.0308333333333333
+ffn13_top30,gated_m0,0.8936,84.0,3.0,0.3528333333333333,Exp 17,0.015
+ffn14_brake_top10,ungated,0.9037,201.0,19.0,-1.0955,Exp 17,
+ffn14_brake_top10,gated_m0,0.9049,195.0,1.0,-0.0425,Exp 17,
+value-best-of-top-3,gated_m0,0.9522,,,0.77,Exp 17,

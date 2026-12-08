@@ -1,0 +1,25 @@
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+eval pairs 539; diff0 +0.6597
+captures (309s)
+pairs with identical t1 token: 1.000
+[A_to_C] input@t1     dgap +0.674  d_brake -0.239 [-0.283,-0.198]  closed +0.36  flips 0.271
+[A_to_C] emb@t1       dgap +0.674  d_brake -0.239 [-0.283,-0.198]  closed +0.36  flips 0.271
+[A_to_C] x0@t1        dgap +0.645  d_brake -0.230 [-0.273,-0.190]  closed +0.35  flips 0.262
+[A_to_C] x1@t1        dgap +0.584  d_brake -0.229 [-0.272,-0.188]  closed +0.35  flips 0.289
+[A_to_C] x2@t1        dgap +0.566  d_brake -0.223 [-0.267,-0.182]  closed +0.34  flips 0.288
+[A_to_C] x5@t1        dgap +0.338  d_brake -0.197 [-0.241,-0.153]  closed +0.30  flips 0.336
+[A_to_C] x7@t1        dgap -0.335  d_brake -0.187 [-0.239,-0.138]  closed +0.28  flips 0.262
+[A_to_C] x9@t1        dgap -0.770  d_brake -0.249 [-0.301,-0.196]  closed +0.38  flips 0.221
+[A_to_C] x12@t1       dgap +0.343  d_brake -0.352 [-0.407,-0.300]  closed +0.53  flips 0.434
+[C_to_A] input@t1     dgap -0.279  d_brake -0.061 [-0.086,-0.032]  closed -0.09  flips 0.106
+[C_to_A] emb@t1       dgap -0.279  d_brake -0.061 [-0.086,-0.032]  closed -0.09  flips 0.106
+[C_to_A] x0@t1        dgap -0.291  d_brake -0.057 [-0.082,-0.028]  closed -0.09  flips 0.104
+[C_to_A] x1@t1        dgap -0.362  d_brake -0.042 [-0.069,-0.013]  closed -0.06  flips 0.115
+[C_to_A] x2@t1        dgap -0.344  d_brake -0.050 [-0.073,-0.023]  closed -0.08  flips 0.108
+[C_to_A] x5@t1        dgap -1.044  d_brake +0.069 [+0.032,+0.108]  closed +0.11  flips 0.195
+[C_to_A] x7@t1        dgap -1.732  d_brake +0.123 [+0.080,+0.167]  closed +0.19  flips 0.317
+[C_to_A] x9@t1        dgap -2.330  d_brake +0.180 [+0.132,+0.226]  closed +0.27  flips 0.419
+[C_to_A] x12@t1       dgap -2.707  d_brake +0.337 [+0.289,+0.389]  closed +0.51  flips 0.538
+done in 7.9 min

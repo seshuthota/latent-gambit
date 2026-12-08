@@ -1,0 +1,27 @@
+Using device: cuda
+pairs sel 538 eval 539 diff0 +0.6597
+attribution done (30s)
+[A_to_C] top10            n= 10 dgap +0.127  d_brake -0.087  closed +0.13  flips 0.124
+[A_to_C] top30            n= 30 dgap +0.135  d_brake -0.146  closed +0.22  flips 0.134
+[A_to_C] top100           n=100 dgap +0.061  d_brake -0.212  closed +0.32  flips 0.143
+[A_to_C] random30_s0      n= 30 dgap -0.039  d_brake -0.001  closed +0.00  flips 0.020
+[A_to_C] random30_s1      n= 30 dgap -0.028  d_brake -0.120  closed +0.18  flips 0.054
+[A_to_C] random30_s2      n= 30 dgap +0.013  d_brake +0.016  closed -0.02  flips 0.046
+[C_to_A] top10            n= 10 dgap -0.034  d_brake -0.024  closed -0.04  flips 0.000
+[C_to_A] top30            n= 30 dgap -0.056  d_brake -0.055  closed -0.08  flips 0.000
+[C_to_A] top100           n=100 dgap -0.311  d_brake -0.046  closed -0.07  flips 0.009
+[C_to_A] random30_s0      n= 30 dgap -0.057  d_brake +0.004  closed +0.01  flips 0.006
+[C_to_A] random30_s1      n= 30 dgap -0.063  d_brake -0.094  closed -0.14  flips 0.002
+[C_to_A] random30_s2      n= 30 dgap -0.004  d_brake -0.011  closed -0.02  flips 0.000
+ neuron  score  score_A_to_C  score_C_to_A  a_A_sel  a_C_sel  delta_mean  rank
+    963 0.0121        0.0232        0.0010   0.0169   0.0065     -0.0104     1
+    854 0.0113        0.0100        0.0126   0.0121   0.0419      0.0298     2
+    311 0.0084        0.0099        0.0068   0.0272   0.0301      0.0029     3
+    433 0.0048        0.0082        0.0014   0.0100   0.0111      0.0010     4
+    396 0.0043        0.0012        0.0074   0.0043   0.0089      0.0046     5
+    844 0.0039        0.0102       -0.0024   0.0052   0.0103      0.0051     6
+    816 0.0038        0.0057        0.0019   0.0045   0.0097      0.0052     7
+    648 0.0037       -0.0028        0.0101   0.0354   0.0576      0.0222     8
+    385 0.0035       -0.0010        0.0080   0.0192   0.0430      0.0238     9
+    998 0.0033        0.0044        0.0022   0.0107   0.0261      0.0154    10
+done in 1.1 min

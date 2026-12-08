@@ -1,0 +1,22 @@
+Using device: cuda
+[D] top10: changed 106 / 6000 top moves
+[D] top30: changed 185 / 6000 top moves
+[D] random30_s0: changed 170 / 6000 top moves
+[D] random30_s1: changed 196 / 6000 top moves
+[D] random30_s2: changed 271 / 6000 top moves
+[A] top10: flips 0.282  solve 0.267
+[A] top30: flips 0.310  solve 0.291
+[A] random30_s0: flips 0.052  solve 0.040
+[A] random30_s1: flips 0.040  solve 0.029
+[A] random30_s2: flips 0.031  solve 0.017
+[C] top10: flips 0.000  solve 1.000
+[C] top30: flips 0.005  solve 0.995
+[C] random30_s0: flips 0.001  solve 0.999
+[C] random30_s1: flips 0.001  solve 0.999
+[C] random30_s2: flips 0.001  solve 0.999
+[B] top10: flips 0.121  solve 0.097
+[B] top30: flips 0.122  solve 0.086
+[B] random30_s0: flips 0.039  solve 0.015
+[B] random30_s1: flips 0.031  solve 0.008
+[B] random30_s2: flips 0.038  solve 0.008
+done in 3.2 min

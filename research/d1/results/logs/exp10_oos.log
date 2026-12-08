@@ -1,0 +1,12 @@
+Using device: cuda
+A selection n=1690
+top-10 brake overlap with in-sample ranking: 9
+top-30 brake overlap with in-sample ranking: 29
+[A] top10_brake    dgap +0.292  brake +0.365  direct -0.073  flip 0.265
+[A] top30_brake    dgap +0.269  brake +0.568  direct -0.299  flip 0.287
+[A] top30_support  dgap -1.045  brake +0.140  direct -1.185  flip 0.002
+[A] random30       dgap +0.026  brake +0.120  direct -0.093  flip 0.064
+[C] top10_brake    dgap +0.096  brake +0.223  direct -0.128  flip 0.001
+[C] top30_brake    dgap -0.114  brake +0.321  direct -0.435  flip 0.008
+[C] top30_support  dgap -0.969  brake -0.024  direct -0.945  flip 0.144
+[C] random30       dgap +0.013  brake +0.079  direct -0.066  flip 0.000

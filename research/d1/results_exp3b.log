@@ -1,0 +1,27 @@
+Using device: cuda
+[3b] steering   changed 1231 / 6000 top moves
+[3b] top10      changed 116 / 6000 top moves
+[3b] top30      changed 408 / 6000 top moves
+[3b] top100     changed 1110 / 6000 top moves
+[3b] random30   changed 272 / 6000 top moves
+[3b] random100  changed 497 / 6000 top moves
+[3b] 500/5672 evaluations (32s)
+[3b] 1000/5672 evaluations (60s)
+[3b] 1500/5672 evaluations (92s)
+[3b] 2000/5672 evaluations (112s)
+[3b] 2500/5672 evaluations (135s)
+[3b] 3000/5672 evaluations (158s)
+[3b] 3500/5672 evaluations (174s)
+[3b] 4000/5672 evaluations (191s)
+[3b] 4500/5672 evaluations (213s)
+[3b] 5000/5672 evaluations (245s)
+[3b] 5500/5672 evaluations (275s)
+[3b] 5672 Stockfish evaluations in 283s
+           changed  delta_mean  delta_median  worse_100cp  better_100cp  clean_loss_mean  new_loss_mean  changed_frac  cp_per_position
+condition                                                                                                                             
+random100      497       2.209           0.0        0.050         0.050           23.356         21.147         0.083            0.183
+random30       272      -5.540           0.0        0.074         0.048           20.158         25.699         0.045           -0.251
+steering      1231     -43.885          -6.0        0.175         0.041           20.916         64.801         0.205           -9.004
+top10          116     -56.664          -9.0        0.284         0.069           29.466         86.129         0.019           -1.096
+top100        1110     -53.823         -10.0        0.192         0.032           20.052         73.875         0.185           -9.957
+top30          408     -43.650          -3.0        0.174         0.032           20.505         64.154         0.068           -2.968

@@ -1,0 +1,26 @@
+Using device: cuda
+    margin  -inf: solve rate 0.8855 (63s)
+    margin   0.0: solve rate 0.8855 (2s)
+[solve] clean                    ungated   0.8855  gained 0 lost 0
+[solve] clean                    gated_m0  0.8855  gained 0 lost 0
+    margin  -inf: solve rate 0.8904 (115s)
+    margin   0.0: solve rate 0.8931 (6s)
+[solve] L14H1_oppk_b4            ungated   0.8904  gained 80 lost 31
+[solve] L14H1_oppk_b4            gated_m0  0.8931  gained 77 lost 1
+    margin  -inf: solve rate 0.8727 (102s)
+    margin   0.0: solve rate 0.8924 (2s)
+[solve] L14H3_self_b4            ungated   0.8727  gained 80 lost 208
+[solve] L14H3_self_b4            gated_m0  0.8924  gained 76 lost 7
+    margin  -inf: solve rate 0.8748 (90s)
+    margin   0.0: solve rate 0.8939 (2s)
+[solve] both_b4                  ungated   0.8748  gained 93 lost 200
+[solve] both_b4                  gated_m0  0.8939  gained 90 lost 6
+    margin  -inf: solve rate 0.8938 (90s)
+    margin   0.0: solve rate 0.8990 (1s)
+[solve] H1H3_meanswap_Csel       ungated   0.8938  gained 150 lost 67
+[solve] H1H3_meanswap_Csel       gated_m0  0.8990  gained 141 lost 6
+    margin  -inf: solve rate 0.8858 (90s)
+    margin   0.0: solve rate 0.8875 (1s)
+[solve] ctrl_head_H20_b2         ungated   0.8858  gained 22 lost 19
+[solve] ctrl_head_H20_b2         gated_m0  0.8875  gained 21 lost 1
+done in 10.3 min

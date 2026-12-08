@@ -1,0 +1,468 @@
+### neuron 259 (driver)
+|--- capture_to <= 0.50
+|   |--- check_to <= 0.50
+|   |   |--- contested_target <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- contested_target >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- check_to >  0.50
+|   |   |--- min_att_us <= 4.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_us >  4.00
+|   |   |   |--- value: [0.01]
+|--- capture_to >  0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- min_att_us <= 7.00
+|   |   |   |--- value: [0.02]
+|   |   |--- min_att_us >  7.00
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppP >  0.50
+|   |   |--- min_att_us <= 4.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_us >  4.00
+|   |   |   |--- value: [0.00]
+
+### neuron 319 (driver)
+|--- occ_oppN <= 0.50
+|   |--- occ_oppB <= 0.50
+|   |   |--- contested_target <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- contested_target >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- occ_oppB >  0.50
+|   |   |--- min_mover_val <= 4.00
+|   |   |   |--- value: [0.00]
+|   |   |--- min_mover_val >  4.00
+|   |   |   |--- value: [0.01]
+|--- occ_oppN >  0.50
+|   |--- min_mover_val <= 4.00
+|   |   |--- min_att_them <= 0.50
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_them >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_mover_val >  4.00
+|   |   |--- value: [0.01]
+
+### neuron 696 (driver)
+|--- min_mover_val <= 2.00
+|   |--- dist_ok <= 4.50
+|   |   |--- occ_oppN <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppN >  0.50
+|   |   |   |--- value: [0.01]
+|   |--- dist_ok >  4.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|--- min_mover_val >  2.00
+|   |--- min_att_them <= 2.00
+|   |   |--- dist_ek <= 4.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ek >  4.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  2.00
+|   |   |--- dist_ok <= 1.50
+|   |   |   |--- value: [0.01]
+|   |   |--- dist_ok >  1.50
+|   |   |   |--- value: [0.00]
+
+### neuron 888 (driver)
+|--- capture_to <= 0.50
+|   |--- check_to <= 0.50
+|   |   |--- n_moves_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- n_moves_to >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- check_to >  0.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.01]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|--- capture_to >  0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- min_att_us <= 7.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_us >  7.00
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppP >  0.50
+|   |   |--- att_us <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  1.50
+|   |   |   |--- value: [0.01]
+
+### neuron 953 (driver)
+|--- dist_ek <= 1.50
+|   |--- contested_target <= 0.50
+|   |   |--- dist_ok <= 5.50
+|   |   |   |--- value: [0.01]
+|   |   |--- dist_ok >  5.50
+|   |   |   |--- value: [0.00]
+|   |--- contested_target >  0.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.02]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.01]
+|--- dist_ek >  1.50
+|   |--- dist_ek <= 2.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- dist_ek >  2.50
+|   |   |--- capture_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- capture_to >  0.50
+|   |   |   |--- value: [0.00]
+
+### neuron 1017 (driver)
+|--- contested_target <= 0.50
+|   |--- min_att_them <= 0.50
+|   |   |--- att_us <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  0.50
+|   |   |--- dist_ok <= 5.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ok >  5.50
+|   |   |   |--- value: [0.00]
+|--- contested_target >  0.50
+|   |--- capture_to <= 0.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.00]
+|   |--- capture_to >  0.50
+|   |   |--- min_mover_val <= 7.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_mover_val >  7.00
+|   |   |   |--- value: [0.00]
+
+### neuron 760 (driver)
+|--- att_them <= 1.50
+|   |--- min_att_them <= 0.50
+|   |   |--- occ_ownK <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_ownK >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  0.50
+|   |   |--- capture_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- capture_to >  0.50
+|   |   |   |--- value: [0.00]
+|--- att_them >  1.50
+|   |--- n_moves_to <= 0.50
+|   |   |--- occ_oppP <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppP >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- n_moves_to >  0.50
+|   |   |--- check_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- check_to >  0.50
+|   |   |   |--- value: [0.00]
+
+### neuron 881 (driver)
+|--- min_mover_val <= 7.00
+|   |--- n_moves_to <= 1.50
+|   |   |--- occ_ownQ <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_ownQ >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- n_moves_to >  1.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|--- min_mover_val >  7.00
+|   |--- min_mover_val <= 14.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.02]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_mover_val >  14.50
+|   |   |--- att_us <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  1.50
+|   |   |   |--- value: [0.00]
+
+### neuron 604 (driver)
+|--- capture_to <= 0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- occ_oppB <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppB >  0.50
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppP >  0.50
+|   |   |--- dist_ok <= 5.50
+|   |   |   |--- value: [0.01]
+|   |   |--- dist_ok >  5.50
+|   |   |   |--- value: [0.00]
+|--- capture_to >  0.50
+|   |--- min_att_them <= 0.50
+|   |   |--- min_mover_val <= 4.00
+|   |   |   |--- value: [0.00]
+|   |   |--- min_mover_val >  4.00
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  0.50
+|   |   |--- occ_oppP <= 0.50
+|   |   |   |--- value: [0.02]
+|   |   |--- occ_oppP >  0.50
+|   |   |   |--- value: [0.02]
+
+### neuron 780 (driver)
+|--- occ_oppR <= 0.50
+|   |--- occ_oppN <= 0.50
+|   |   |--- occ_oppB <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppB >  0.50
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppN >  0.50
+|   |   |--- min_mover_val <= 4.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_mover_val >  4.00
+|   |   |   |--- value: [0.02]
+|--- occ_oppR >  0.50
+|   |--- min_att_us <= 4.00
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.01]
+|   |--- min_att_us >  4.00
+|   |   |--- value: [0.04]
+
+### neuron 905 (supporter)
+|--- capture_to <= 0.50
+|   |--- rel_rank <= 2.50
+|   |   |--- dist_ek <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ek >  1.50
+|   |   |   |--- value: [0.00]
+|   |--- rel_rank >  2.50
+|   |   |--- occ_oppN <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppN >  0.50
+|   |   |   |--- value: [0.00]
+|--- capture_to >  0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppP >  0.50
+|   |   |--- dist_ek <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ek >  1.50
+|   |   |   |--- value: [0.00]
+
+### neuron 884 (supporter)
+|--- min_att_them <= 0.50
+|   |--- min_att_us <= 0.50
+|   |   |--- rel_rank <= 3.50
+|   |   |   |--- value: [0.00]
+|   |   |--- rel_rank >  3.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_us >  0.50
+|   |   |--- min_mover_val <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- min_mover_val >  0.50
+|   |   |   |--- value: [0.00]
+|--- min_att_them >  0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- dist_ok <= 6.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ok >  6.50
+|   |   |   |--- value: [0.00]
+|   |--- occ_oppP >  0.50
+|   |   |--- att_us <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  0.50
+|   |   |   |--- value: [0.00]
+
+### neuron 333 (supporter)
+|--- check_to <= 0.50
+|   |--- min_att_us <= 14.50
+|   |   |--- occ_oppN <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppN >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_us >  14.50
+|   |   |--- dist_ek <= 3.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ek >  3.50
+|   |   |   |--- value: [0.00]
+|--- check_to >  0.50
+|   |--- contested_target <= 0.50
+|   |   |--- dist_ok <= 5.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ok >  5.50
+|   |   |   |--- value: [0.00]
+|   |--- contested_target >  0.50
+|   |   |--- min_att_them <= 14.50
+|   |   |   |--- value: [0.00]
+|   |   |--- min_att_them >  14.50
+|   |   |   |--- value: [0.00]
+
+### neuron 735 (supporter)
+|--- att_them <= 0.50
+|   |--- att_us <= 0.50
+|   |   |--- occ_oppP <= 0.50
+|   |   |   |--- value: [0.03]
+|   |   |--- occ_oppP >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- att_us >  0.50
+|   |   |--- min_att_us <= 2.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_us >  2.00
+|   |   |   |--- value: [0.00]
+|--- att_them >  0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- occ_ownP <= 0.50
+|   |   |   |--- value: [0.04]
+|   |   |--- occ_ownP >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- occ_oppP >  0.50
+|   |   |--- check_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- check_to >  0.50
+|   |   |   |--- value: [0.00]
+
+### neuron 511 (supporter)
+|--- contested_target <= 0.50
+|   |--- occ_ownP <= 0.50
+|   |   |--- occ_oppP <= 0.50
+|   |   |   |--- value: [0.02]
+|   |   |--- occ_oppP >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- occ_ownP >  0.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.00]
+|--- contested_target >  0.50
+|   |--- capture_to <= 0.50
+|   |   |--- min_att_them <= 4.00
+|   |   |   |--- value: [0.04]
+|   |   |--- min_att_them >  4.00
+|   |   |   |--- value: [0.02]
+|   |--- capture_to >  0.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.00]
+
+### neuron 255 (supporter)
+|--- occ_oppN <= 0.50
+|   |--- occ_oppB <= 0.50
+|   |   |--- occ_ownP <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_ownP >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- occ_oppB >  0.50
+|   |   |--- min_att_them <= 0.50
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_them >  0.50
+|   |   |   |--- value: [0.00]
+|--- occ_oppN >  0.50
+|   |--- min_att_us <= 4.00
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.01]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_us >  4.00
+|   |   |--- value: [0.01]
+
+### neuron 460 (supporter)
+|--- dist_ok <= 0.50
+|   |--- min_att_them <= 0.50
+|   |   |--- dist_ek <= 6.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ek >  6.50
+|   |   |   |--- value: [0.01]
+|   |--- min_att_them >  0.50
+|   |   |--- value: [0.06]
+|--- dist_ok >  0.50
+|   |--- capture_to <= 0.50
+|   |   |--- occ_oppN <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppN >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- capture_to >  0.50
+|   |   |--- occ_oppP <= 0.50
+|   |   |   |--- value: [0.01]
+|   |   |--- occ_oppP >  0.50
+|   |   |   |--- value: [0.00]
+
+### neuron 425 (supporter)
+|--- contested_target <= 0.50
+|   |--- min_att_us <= 0.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_us >  0.50
+|   |   |--- min_att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- min_att_them >  0.50
+|   |   |   |--- value: [0.00]
+|--- contested_target >  0.50
+|   |--- capture_to <= 0.50
+|   |   |--- att_us <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  1.50
+|   |   |   |--- value: [0.00]
+|   |--- capture_to >  0.50
+|   |   |--- min_mover_val <= 7.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_mover_val >  7.00
+|   |   |   |--- value: [0.00]
+
+### neuron 689 (supporter)
+|--- contested_target <= 0.50
+|   |--- min_att_them <= 0.50
+|   |   |--- occ_oppQ <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppQ >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  0.50
+|   |   |--- min_att_them <= 14.50
+|   |   |   |--- value: [0.00]
+|   |   |--- min_att_them >  14.50
+|   |   |   |--- value: [0.00]
+|--- contested_target >  0.50
+|   |--- dist_ek <= 2.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.01]
+|   |--- dist_ek >  2.50
+|   |   |--- capture_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- capture_to >  0.50
+|   |   |   |--- value: [0.00]
+
+### neuron 808 (supporter)
+|--- min_mover_val <= 0.50
+|   |--- occ_ownR <= 0.50
+|   |   |--- min_att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- min_att_them >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- occ_ownR >  0.50
+|   |   |--- dist_ok <= 3.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ok >  3.50
+|   |   |   |--- value: [0.00]
+|--- min_mover_val >  0.50
+|   |--- att_them <= 0.50
+|   |   |--- capture_to <= 0.50
+|   |   |   |--- value: [0.01]
+|   |   |--- capture_to >  0.50
+|   |   |   |--- value: [0.04]
+|   |--- att_them >  0.50
+|   |   |--- att_us <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  1.50
+|   |   |   |--- value: [0.01]
+

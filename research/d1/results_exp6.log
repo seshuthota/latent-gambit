@@ -1,0 +1,101 @@
+Using device: cuda
+CCRL: 6000 positions, features done
+A: 1891 positions, features done
+C: 1891 positions, features done
+
+1. Spearman rho, override index vs feature
+ set                     CCRL    A+C      A      C
+feature                                          
+sf_opp_king_danger     0.341  0.119  0.175  0.081
+sf_own_king_danger     0.271  0.085  0.079  0.086
+opp_king_zone_attacks  0.248  0.124  0.174  0.099
+sf_own_mobility        0.245  0.229  0.183  0.279
+checks_available       0.197  0.108  0.100  0.101
+sf_opp_mobility        0.168  0.136  0.137  0.135
+own_king_zone_attacks  0.162  0.016  0.021  0.011
+sf_total               0.117  0.060  0.056  0.081
+own_hanging_value     -0.096 -0.050 -0.050 -0.067
+sf_space               0.087 -0.003 -0.014  0.001
+sf_material            0.075  0.062  0.034  0.094
+captures_available     0.054 -0.035  0.045 -0.100
+material_balance       0.054  0.044  0.020  0.071
+opp_attacked_value     0.051 -0.050  0.008 -0.104
+in_check              -0.046 -0.065 -0.060 -0.070
+sf_opp_threats        -0.041 -0.095 -0.073 -0.126
+sf_own_threats        -0.034 -0.135 -0.136 -0.139
+own_attacked_value     0.006 -0.107 -0.131 -0.108
+
+2. OLS on CCRL (standardized), R^2 = 0.204
+ sf_own_threats          -0.195
+sf_opp_king_danger       0.189
+material_balance        -0.164
+captures_available       0.154
+sf_own_mobility          0.128
+sf_material              0.123
+own_king_zone_attacks    0.111
+own_hanging_value       -0.095
+opp_king_zone_attacks    0.092
+sf_total                 0.092
+sf_own_king_danger       0.079
+sf_opp_mobility          0.077
+in_check                -0.077
+sf_opp_threats          -0.063
+checks_available        -0.037
+sf_space                 0.029
+opp_attacked_value       0.016
+own_attacked_value       0.006
+
+   per-neuron rho on CCRL (top-10 neurons)
+                         n18  n680  n419  n331  n300  n548  n554  n426  n804  n588
+sf_opp_threats         0.13 -0.03 -0.13 -0.05 -0.01  0.13  0.07  0.17  0.09  0.04
+sf_own_threats         0.10 -0.03 -0.16 -0.05 -0.03  0.07  0.11  0.15  0.10  0.07
+sf_own_king_danger     0.35  0.16 -0.44 -0.11 -0.17 -0.04  0.39 -0.22  0.04  0.26
+sf_opp_king_danger     0.43  0.16 -0.46 -0.05 -0.22 -0.05  0.46 -0.20  0.06  0.26
+sf_own_mobility        0.39  0.11  0.02  0.23  0.13  0.13  0.22  0.21  0.22  0.27
+sf_opp_mobility        0.29  0.07  0.05  0.13  0.21  0.13  0.21  0.11  0.24  0.24
+sf_material            0.06  0.13 -0.05  0.15 -0.09 -0.07  0.00  0.10 -0.08  0.09
+sf_space               0.07  0.01 -0.04 -0.01 -0.01  0.04  0.06  0.01  0.00  0.07
+sf_total               0.10  0.13 -0.08  0.19 -0.14 -0.10  0.01  0.12 -0.08  0.11
+in_check              -0.03 -0.02 -0.22 -0.21 -0.09 -0.06  0.10 -0.07 -0.11  0.04
+checks_available       0.29  0.11 -0.20  0.11 -0.10  0.03  0.27 -0.05  0.09  0.13
+captures_available     0.14  0.04  0.34  0.26  0.22  0.23 -0.07  0.49  0.37  0.09
+own_attacked_value     0.16  0.03  0.18  0.10  0.16  0.24 -0.06  0.39  0.28  0.09
+own_hanging_value      0.09 -0.06 -0.16 -0.10 -0.05  0.10  0.06  0.10  0.04 -0.04
+opp_attacked_value     0.16  0.04  0.20  0.13  0.17  0.22  0.02  0.45  0.34  0.12
+own_king_zone_attacks  0.20  0.07 -0.39 -0.16 -0.14 -0.04  0.32 -0.25 -0.03  0.18
+opp_king_zone_attacks  0.30  0.11 -0.38 -0.04 -0.22 -0.07  0.33 -0.20  0.01  0.16
+material_balance       0.02  0.14 -0.02  0.16 -0.09 -0.09 -0.05  0.08 -0.12  0.07
+
+3. activation enrichment by square category (1 = proportional to area)
+  set           category  squares_frac   n18  n680  n419  n331  n300  n548  n554  n426  n804  n588
+CCRL      own_king_zone          0.11  0.67  0.96  0.11  0.42  0.37  0.77  0.73  0.44  0.69  0.46
+CCRL      opp_king_zone          0.11  1.55  0.60  3.68  1.74  2.90  0.90  1.13  2.09  1.90  1.38
+CCRL own_piece_attacked          0.03  0.05  0.58  0.04  0.21  0.50  0.23  0.34  0.30  1.34  0.06
+CCRL opp_piece_attacked          0.03  7.16  4.86  6.93  9.46  3.86  4.70  1.60  9.65  7.70  3.19
+CCRL          own_piece          0.14  0.04  0.51  0.01  0.11  0.28  0.28  0.27  0.18  1.10  0.02
+CCRL          opp_piece          0.15  2.53  1.25  6.56  2.55  4.34  2.16  0.61  4.35  3.29  1.38
+CCRL              empty          0.71  0.77  0.73  0.06  0.62  0.24  0.79  1.23  0.42  0.44  1.12
+   A      own_king_zone          0.10  0.40  0.28  0.08  0.21  0.23  1.12  0.42  0.27  0.32  0.35
+   A      opp_king_zone          0.10  3.08  4.73  4.29  4.82  4.00  1.05  1.80  4.52  4.16  1.72
+   A own_piece_attacked          0.04  0.06  0.11  0.05  0.11  0.20  0.54  0.22  0.22  0.71  0.05
+   A opp_piece_attacked          0.04  8.71 15.80  8.52 12.12  5.87  3.11  2.07 12.93  9.98  3.29
+   A          own_piece          0.15  0.04  0.09  0.02  0.03  0.10  0.60  0.13  0.11  0.26  0.02
+   A          opp_piece          0.16  3.02  4.09  6.13  3.63  4.13  1.23  0.86  4.82  4.43  1.73
+   A              empty          0.70  0.75  0.47  0.05  0.56  0.45  1.03  1.21  0.32  0.38  1.04
+   A             T_from          0.02  0.09  0.26  0.07  0.11  0.30  1.08  0.15  0.16  0.61  0.02
+   A               T_to          0.02 21.39 50.25  8.12 31.92 12.52  6.14  3.27 23.93 18.50  3.00
+   A             Q_from          0.02  0.05  0.08  0.08  0.00  0.26  1.18  0.14  0.18  0.70  0.03
+   A               Q_to          0.02  1.65  5.00  0.25  2.12  3.67  1.29  1.29  1.18  0.81  0.87
+   C      own_king_zone          0.10  0.27  0.17  0.06  0.08  0.08  1.31  0.42  0.31  0.43  0.38
+   C      opp_king_zone          0.10  3.02  3.43  4.22  4.57  3.26  0.55  1.97  4.11  3.16  1.68
+   C own_piece_attacked          0.04  0.03  0.05  0.04  0.03  0.12  0.63  0.27  0.34  0.98  0.06
+   C opp_piece_attacked          0.04  6.88 10.75  8.86  9.49  5.77  2.40  2.08 11.52  6.56  3.47
+   C          own_piece          0.15  0.02  0.05  0.02  0.01  0.06  0.60  0.15  0.17  0.41  0.02
+   C          opp_piece          0.16  2.62  2.72  6.00  3.06  3.26  0.79  0.87  4.19  3.81  1.83
+   C              empty          0.70  0.82  0.65  0.07  0.69  0.51  1.09  1.21  0.41  0.48  1.02
+   C             T_from          0.02  0.06  0.15  0.08  0.07  0.25  1.35  0.08  0.29  0.55  0.06
+   C               T_to          0.02 19.89 52.52  4.53 38.36 18.24  2.34  6.47 15.20  7.34  0.56
+   C             Q_from          0.02  0.03  0.10  0.10  0.06  0.16  1.05  0.15  0.27  0.85  0.04
+   C               Q_to          0.02  2.59  1.82  1.62  2.48  1.20  1.83  1.19  2.65  2.62  1.66
+
+mean override index: CCRL 0 by construction; A 0.523  C 0.628

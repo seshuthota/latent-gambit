@@ -1,0 +1,7 @@
+policy,split,solve_rate,gained_vs_P0,lost_vs_P0
+P0_value_top3,eval,0.952,0,0
+P1_plus_m13,eval,0.9528,7,3
+P2_plus_m13_brake,eval,0.9528,4,0
+P3_value_top4,eval,0.9532,18,12
+P3_value_top5,eval,0.9548,30,16
+P4_P0_on_brakeoff,eval,0.9544,15,3

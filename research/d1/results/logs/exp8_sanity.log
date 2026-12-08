@@ -1,0 +1,6 @@
+Using device: cpu
+prepared A eval n=1680 (5s)
+clean_brake_t1               got  1517.224   ref  1517.200   diff +0.024
+cut_both_dgap                got    -1.038   ref    -1.038   diff +0.000
+cut_both_held_clean_dgap     got    -0.952   ref    -0.952   diff +0.000
+done in 209s

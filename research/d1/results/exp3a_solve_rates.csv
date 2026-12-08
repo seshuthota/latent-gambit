@@ -1,0 +1,8 @@
+condition,solve_rate,gained,lost
+clean,0.8856,0,0
+steering,0.9246,519,129
+top10,0.9038,201,19
+top30,0.9137,334,53
+top100,0.9192,498,162
+random30,0.8829,34,61
+random100,0.8796,63,123

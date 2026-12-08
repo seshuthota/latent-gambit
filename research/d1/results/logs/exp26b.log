@@ -1,0 +1,9 @@
+Using device: cuda
+positions 9000 (6000 D + 3000 puzzle); demotions 3187
+clean argmax agrees with stored mF on 1.0000
+   set       subset    n  frac_of_demotions  right  wrong  equal  mean_brake_eff
+     D brake_caused  145              0.057  0.428  0.179  0.393           0.463
+     D        other 2401              0.943  0.464  0.078  0.459           0.168
+puzzle brake_caused   78              0.122  0.179  0.795  0.026           0.802
+puzzle        other  563              0.878  0.860  0.101  0.039           0.098
+done in 1.0 min

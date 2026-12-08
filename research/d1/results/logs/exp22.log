@@ -1,0 +1,31 @@
+Using device: cuda
+positions D 6000 puzzle 3000
+lens/clean logits done (59s)
+features done, demotion rate 0.354 (112s)
+Stockfish: 6358 evals on 3187 demotions
+    stockfish: 6358 evals in 323s
+   set    n  demotion_rate  n_demotions  frac_right  frac_wrong  frac_equal  auc_brake_wrong  auc_lo  auc_hi
+     D 6000          0.424         2546       0.462       0.084       0.455            0.494   0.455   0.532
+puzzle 3000          0.214          641       0.777       0.186       0.037            0.822   0.786   0.867
+   set  q   n  right  wrong  brake_eff
+     D  0 492  0.240  0.087     -0.101
+     D  1 539  0.323  0.063     -0.014
+     D  2 501  0.477  0.118      0.070
+     D  3 504  0.583  0.081      0.258
+     D  4 510  0.686  0.071      0.712
+puzzle  0 146  0.945  0.034     -0.185
+puzzle  1  98  0.888  0.061     -0.014
+puzzle  2 136  0.860  0.096      0.072
+puzzle  3 133  0.714  0.226      0.260
+puzzle  4 128  0.477  0.508      0.795
+[D] wrong-vs-not AUC 0.595 [0.533,0.646] on held-out demotions
+[puzzle] wrong-vs-not AUC 0.858 [0.798,0.906] on held-out demotions
+                m13_T_val  m13_T_capture  m13_T_check  m13_T_land_attacked  m13_T_face_loss  brake_eff    brake_act
+set    outcome                                                                                                     
+D      equal        5.796          0.193        0.098                0.450            0.317      0.083   637.741028
+       right        3.688          0.353        0.069                0.701            0.529      0.290   792.406006
+       wrong        5.582          0.305        0.099                0.526            0.390      0.158   777.012024
+puzzle equal        6.417          0.458        0.333                0.667            0.417      0.135   735.971985
+       right        4.189          0.472        0.183                0.687            0.396      0.088   772.208984
+       wrong        5.126          0.479        0.420                0.731            0.571      0.594  1204.928955
+done in 7.3 min

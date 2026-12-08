@@ -1,0 +1,39 @@
+Using device: cuda
+selection 5000 eval 5000
+    margin  -inf: solve rate 0.9522 (184s)
+P0 full 10k solve 0.9522 (expected 0.9522)
+    margin  -inf: solve rate 0.9524 (93s)
+    margin  -inf: solve rate 0.9520 (93s)
+P0 selection 0.9524 eval 0.9520
+    margin  -inf: solve rate 0.9538 (139s)
+P2 tau 0.0: selection 0.9538
+    margin  -inf: solve rate 0.9538 (139s)
+P2 tau 0.2: selection 0.9538
+    margin  -inf: solve rate 0.9540 (139s)
+P2 tau 0.4: selection 0.9540
+    margin  -inf: solve rate 0.9542 (138s)
+P2 tau 0.6: selection 0.9542
+    margin  -inf: solve rate 0.9542 (138s)
+P2 tau 0.8: selection 0.9542
+chosen tau 0.8
+    margin  -inf: solve rate 0.9528 (117s)
+P1_plus_m13: eval 0.9528 gained 7 lost 3
+    margin  -inf: solve rate 0.9528 (139s)
+P2_plus_m13_brake: eval 0.9528 gained 4 lost 0
+    margin  -inf: solve rate 0.9532 (116s)
+P3_value_top4: eval 0.9532 gained 18 lost 12
+    margin  -inf: solve rate 0.9548 (138s)
+P3_value_top5: eval 0.9548 gained 30 lost 16
+    margin  -inf: solve rate 0.9544 (93s)
+P4_P0_on_brakeoff: eval 0.9544 gained 15 lost 3
+P0 first failures: 240 / 5000
+failures: correct==m13 0.350, correct in clean top3 0.738, brake eff mean +0.244
+Cost: 6678 Stockfish evals
+    stockfish: 6678 evals in 307s
+           policy  changed_frac  cp_per_position  delta_mean_when_changed
+    P0_value_top3         0.332           -0.354                   -1.065
+      P1_plus_m13         0.337           -1.267                   -3.759
+P2_plus_m13_brake         0.334           -0.766                   -2.296
+    P3_value_top4         0.355           -0.874                   -2.459
+P4_P0_on_brakeoff         0.332           -0.644                   -1.938
+done in 42.7 min

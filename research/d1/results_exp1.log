@@ -1,0 +1,45 @@
+Using device: cuda
+means from 3000 CCRL positions (7s)
+clean                    A flip 0.000  B flip 0.000  C break 0.000  D agree 1.000  D KL 0.000   (32s)
+attn11:mean              A flip 0.125  B flip 0.044  C break 0.134  D agree 0.796  D KL 0.070   (32s)
+ffn11:mean               A flip 0.084  B flip 0.029  C break 0.279  D agree 0.817  D KL 0.056   (32s)
+attn12:mean              A flip 0.062  B flip 0.023  C break 0.334  D agree 0.792  D KL 0.078   (32s)
+ffn12:mean               A flip 0.131  B flip 0.046  C break 0.140  D agree 0.817  D KL 0.059   (32s)
+attn13:mean              A flip 0.111  B flip 0.023  C break 0.185  D agree 0.776  D KL 0.098   (32s)
+ffn13:mean               A flip 0.132  B flip 0.033  C break 0.179  D agree 0.796  D KL 0.104   (32s)
+attn14:mean              A flip 0.249  B flip 0.057  C break 0.077  D agree 0.806  D KL 0.116   (32s)
+ffn14:mean               A flip 0.009  B flip 0.003  C break 0.994  D agree 0.067  D KL 1.549   (32s)
+attn11:zero              A flip 0.072  B flip 0.026  C break 0.676  D agree 0.495  D KL 0.544   (32s)
+ffn11:zero               A flip 0.488  B flip 0.324  C break 0.391  D agree 0.428  D KL 0.847   (32s)
+attn12:zero              A flip 0.075  B flip 0.030  C break 0.638  D agree 0.418  D KL 0.637   (32s)
+ffn12:zero               A flip 0.504  B flip 0.358  C break 0.458  D agree 0.432  D KL 0.834   (32s)
+attn13:zero              A flip 0.077  B flip 0.030  C break 0.520  D agree 0.481  D KL 0.476   (32s)
+ffn13:zero               A flip 0.308  B flip 0.159  C break 0.370  D agree 0.623  D KL 0.301   (32s)
+attn14:zero              A flip 0.140  B flip 0.029  C break 0.177  D agree 0.767  D KL 0.143   (32s)
+ffn14:zero               A flip 0.834  B flip 0.477  C break 0.061  D agree 0.612  D KL 0.892   (32s)
+ffn13+ffn14:mean         A flip 0.009  B flip 0.003  C break 0.994  D agree 0.066  D KL 1.553   (32s)
+attn13+attn14:mean       A flip 0.168  B flip 0.028  C break 0.347  D agree 0.665  D KL 0.272   (32s)
+attn14+ffn14:mean        A flip 0.009  B flip 0.003  C break 0.994  D agree 0.067  D KL 1.548   (32s)
+ffn12+ffn13+ffn14:mean   A flip 0.009  B flip 0.003  C break 0.994  D agree 0.065  D KL 1.555   (32s)
+                 condition  A_dgap_mean  A_dgap_median  A_flip  B_dgap_mean  B_dgap_median  B_flip  C_dgap_mean  C_dgap_median  C_break  D_top1_agree  D_KL_mean  D_KL_median
+0                    clean        0.000          0.000   0.000        0.000          0.000   0.000        0.000          0.000    0.000         1.000      0.000        0.000
+1              attn11:mean       -0.502         -0.397   0.125       -0.714         -0.628   0.044       -0.716         -0.559    0.134         0.796      0.070        0.042
+2               ffn11:mean       -0.539         -0.397   0.084       -0.737         -0.628   0.029       -1.626         -1.513    0.279         0.817      0.056        0.038
+3              attn12:mean       -0.970         -0.768   0.062       -1.133         -1.036   0.023       -1.708         -1.221    0.334         0.792      0.078        0.050
+4               ffn12:mean       -0.141         -0.107   0.131       -0.206         -0.196   0.046       -1.224         -1.186    0.140         0.817      0.059        0.040
+5              attn13:mean       -0.449         -0.400   0.111       -0.836         -0.771   0.023       -1.252         -1.220    0.185         0.776      0.098        0.066
+6               ffn13:mean       -0.001         -0.016   0.132       -0.008         -0.025   0.033       -1.545         -1.464    0.179         0.796      0.104        0.088
+7              attn14:mean        0.029          0.085   0.249       -0.541         -0.494   0.057       -0.739         -0.672    0.077         0.806      0.116        0.084
+8               ffn14:mean        0.281          0.197   0.009        1.093          0.844   0.003       -3.142         -2.945    0.994         0.067      1.549        1.535
+9              attn11:zero       -0.737         -0.761   0.072       -0.648         -0.722   0.026       -2.915         -2.817    0.676         0.495      0.544        0.470
+10              ffn11:zero        1.116          1.070   0.488        1.610          1.462   0.324       -1.951         -1.848    0.391         0.428      0.847        0.825
+11             attn12:zero       -0.567         -0.614   0.075       -0.443         -0.504   0.030       -2.658         -2.546    0.638         0.418      0.637        0.574
+12              ffn12:zero        1.269          1.228   0.504        1.740          1.641   0.358       -1.933         -1.835    0.458         0.432      0.834        0.803
+13             attn13:zero       -0.548         -0.550   0.077       -0.639         -0.704   0.030       -2.311         -2.221    0.520         0.481      0.476        0.412
+14              ffn13:zero        0.494          0.468   0.308        0.845          0.755   0.159       -1.961         -1.880    0.370         0.623      0.301        0.259
+15             attn14:zero       -0.147         -0.081   0.140       -0.523         -0.461   0.029       -1.498         -1.406    0.177         0.767      0.143        0.105
+16              ffn14:zero        1.131          1.013   0.834        1.650          1.401   0.477       -1.734         -1.507    0.061         0.612      0.892        0.955
+17        ffn13+ffn14:mean        0.283          0.198   0.009        1.096          0.845   0.003       -3.141         -2.945    0.994         0.066      1.553        1.539
+18      attn13+attn14:mean       -0.437         -0.414   0.168       -1.211         -1.223   0.028       -1.586         -1.514    0.347         0.665      0.272        0.214
+19       attn14+ffn14:mean        0.279          0.196   0.009        1.090          0.841   0.003       -3.144         -2.946    0.994         0.067      1.548        1.533
+20  ffn12+ffn13+ffn14:mean        0.285          0.199   0.009        1.099          0.846   0.003       -3.141         -2.945    0.994         0.065      1.555        1.540

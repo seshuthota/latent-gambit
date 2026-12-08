@@ -1,0 +1,82 @@
+[
+ {
+  "id": "ANklq",
+  "group": "A: forgotten in final block",
+  "rating": 1664,
+  "themes": "attraction mate mateIn2 middlegame sacrifice short",
+  "T": "h3f1",
+  "Q": "h3c8"
+ },
+ {
+  "id": "62FeU",
+  "group": "C: solved",
+  "rating": 1358,
+  "themes": "mate mateIn2 middlegame sacrifice short",
+  "T": "f5g3",
+  "Q": "e6e8"
+ },
+ {
+  "id": "4V8kf",
+  "group": "A: forgotten in final block",
+  "rating": 1465,
+  "themes": "advantage endgame master short",
+  "T": "h5e2",
+  "Q": "c8f8"
+ },
+ {
+  "id": "8a83w",
+  "group": "A: forgotten in final block",
+  "rating": 2320,
+  "themes": "advantage middlegame sacrifice veryLong",
+  "T": "e2b2",
+  "Q": "b1d2"
+ },
+ {
+  "id": "EAWXx",
+  "group": "A: forgotten in final block",
+  "rating": 1591,
+  "themes": "crushing endgame fork sacrifice veryLong",
+  "T": "c2d1",
+  "Q": "a5a4"
+ },
+ {
+  "id": "AkqJh",
+  "group": "A: forgotten in final block",
+  "rating": 2204,
+  "themes": "advantage attraction discoveredAttack exposedKing long middlegame sacrifice",
+  "T": "e3e2",
+  "Q": "c6e5"
+ },
+ {
+  "id": "0HX32",
+  "group": "B: forgotten earlier",
+  "rating": 1514,
+  "themes": "attraction endgame mate mateIn4 sacrifice veryLong",
+  "T": "h5h7",
+  "Q": "h5h3"
+ },
+ {
+  "id": "34NV4",
+  "group": "B: forgotten earlier",
+  "rating": 1516,
+  "themes": "clearance discoveredAttack kingsideAttack mate mateIn2 middlegame sacrifice short",
+  "T": "h7g8",
+  "Q": "h5g5"
+ },
+ {
+  "id": "AcdQy",
+  "group": "C: solved",
+  "rating": 768,
+  "themes": "endgame kingsideAttack mate mateIn2 sacrifice short",
+  "T": "e5e8",
+  "Q": "f3f4"
+ },
+ {
+  "id": "Eypen",
+  "group": "C: solved",
+  "rating": 1617,
+  "themes": "advantage endgame short",
+  "T": "c7b8",
+  "Q": "f4f5"
+ }
+]

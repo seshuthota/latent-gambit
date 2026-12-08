@@ -1,0 +1,47 @@
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Exception parsing pv from info: 'depth 1 seldepth 3 multipv 1 score cp 519 nodes 3079 nps 3079000 hashfull 0 tbhits 0 time 1 pv b3d3', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 2 seldepth 4 multipv 1 score cp 519 nodes 3430 nps 3430000 hashfull 0 tbhits 0 time 1 pv b3d3 b2b3', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 3 seldepth 4 multipv 1 score cp 634 nodes 3633 nps 3633000 hashfull 0 tbhits 0 time 1 pv b3d3 h2h3', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 4 seldepth 8 multipv 1 score cp 612 nodes 4482 nps 4482000 hashfull 0 tbhits 0 time 1 pv b3d3 g3e2', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 5 seldepth 9 multipv 1 score cp 543 nodes 6148 nps 6148000 hashfull 0 tbhits 0 time 1 pv b3d3 g3e2 e7f6 e2c3 d4c3 f2a7 f6e7', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 6 seldepth 9 multipv 1 score cp 543 nodes 6490 nps 6490000 hashfull 0 tbhits 0 time 1 pv b3d3 g3e2 e7f6 e2c3 d4c3 f2a7 f6e7', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 7 seldepth 9 multipv 1 score cp 544 nodes 7163 nps 7163000 hashfull 0 tbhits 0 time 1 pv b3d3 g3e2 e7f6 e2c3 d4c3 f2a7 f6e7', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 8 seldepth 12 multipv 1 score cp 533 nodes 8982 nps 8982000 hashfull 0 tbhits 0 time 1 pv b3d3 g3e2 e7f6 e2c1 d3b1 c1d3 b1d3', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 9 seldepth 16 multipv 1 score cp 519 nodes 22161 nps 7387000 hashfull 0 tbhits 0 time 3 pv b3d3 f2e2 d3e2 g3e2 d4d3 e2c3 e7c5 g1f1 c8d8 c3b5 d3d2', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 10 seldepth 14 multipv 1 score cp 494 nodes 23325 nps 5831250 hashfull 0 tbhits 0 time 4 pv b3d3 g3e2 c8c2 f2d4 d3d2 d4d2 c2d2 b2b4 a7a6', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 11 seldepth 18 multipv 1 score cp 545 nodes 32255 nps 6451000 hashfull 0 tbhits 0 time 5 pv b3d3 f2e2 d3e3 e2e3 d4e3 e1e3 c8c2 b2b4 c2c1 g1g2', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 12 seldepth 14 multipv 1 score cp 523 nodes 40832 nps 6805333 hashfull 0 tbhits 0 time 6 pv b3d3 f2e2 d3e3 e2e3 d4e3 g3e2 c8c2 e2d4 c2b2 e1e3', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 13 seldepth 20 multipv 1 score cp 516 nodes 114106 nps 7131625 hashfull 0 tbhits 0 time 16 pv b3d3 g3e2 c8c2 e2c1 d3c4 f2f1 c4f1 g1f1 c2h2 c1d3 h2h1 f1e2 h1e1 d3e1 f7f6 e1d3 a7a6', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 14 seldepth 27 multipv 1 score cp 577 nodes 276162 nps 6904050 hashfull 1 tbhits 0 time 40 pv b3d3 e1e2 d3c4 e2d2 h7h5 g3e2 d4d3 e2c3 a7a6 g1g2', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 15 seldepth 24 multipv 1 score cp 558 nodes 342499 nps 6849980 hashfull 1 tbhits 0 time 50 pv b3d3 f2e2 d3c4 e1d1 c8d8 d1d3 c4c7 e2e5 c7e5 f4e5 e7g5 g3e2 g5e3 g1g2', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+Exception parsing pv from info: 'depth 16 seldepth 22 multipv 1 score cp 554 nodes 564347 nps 6718416 hashfull 2 tbhits 0 time 84 pv b3d3 f2f1 d3d2 e1e2 d2c1 e2e1 c1c5 f1h3 d4d3 g1f1 h7h5 g3h5 c5d5 h5f6 e7f6', position at root: 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+UciAnalysisCommand failed after returning preliminary result (<Future finished result=<chess.engine...x743b7f406bd0>>)
+protocol: <UciProtocol (pid=3135529)>
+transport: <_UnixSubprocessTransport pid=3135529 running stdin=<_UnixWritePipeTransport fd=42 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=43 polling> stderr=<_UnixReadPipeTransport fd=45 polling>>
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1841, in _parse_uci_bestmove
+    move = board.push_uci(tokens[0].lower())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/__init__.py", line 3144, in push_uci
+    move = self.parse_uci(uci)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/__init__.py", line 3127, in parse_uci
+    raise IllegalMoveError(f"illegal uci: {uci!r} in {self.fen()}")
+chess.IllegalMoveError: illegal uci: 'b3d3' in 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1266, in _line_received
+    self.line_received(engine, line)
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1681, in line_received
+    self._bestmove(engine, remaining)
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1704, in _bestmove
+    best = _parse_uci_bestmove(engine.board, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1843, in _parse_uci_bestmove
+    raise EngineError(err)
+chess.engine.EngineError: illegal uci: 'b3d3' in 2r5/p3bk1p/4p1p1/1p3p2/3p1P2/Pq1B2N1/1P2Q2P/4R1K1 w - - 0 47

@@ -1,0 +1,39 @@
+Using device: cuda
+A: selection n=1690  eval n=1680
+C: selection n=1459  eval n=1457
+drivers 30, pure supporters 20: [905, 333, 884, 735, 255, 511, 425, 460, 689, 808, 212, 667, 97, 350, 199, 414, 131, 535, 1010, 349]
+[A] clean gap -0.743  brake effect +1.201
+[A->C] drivers30            dgap +0.158  brake route -0.024  direct +0.182  flips 0.187
+[A->C] supporters_pure20    dgap +0.109  brake route +0.105  direct +0.004  flips 0.146
+[A->C] rest                 dgap +0.630  brake route +0.083  direct +0.548  flips 0.467
+[A->C] all1024              dgap +1.191  brake route +0.258  direct +0.933  flips 0.774
+[A->C] random30_s0          dgap +0.083  brake route +0.017  direct +0.066  flips 0.096
+[A->C] random30_s1          dgap +0.028  brake route -0.001  direct +0.029  flips 0.041
+[A->C] random30_s2          dgap +0.011  brake route +0.012  direct -0.001  flips 0.018
+[A] attribution of the all-1024 swap: total +0.877  brake route +0.088; top brake-route neurons [808, 319, 552, 947, 953, 333, 398, 395, 34, 639] (78s)
+[C] clean gap +2.566  brake effect +0.541
+[C->A] drivers30            dgap -0.220  brake route -0.014  direct -0.206  flips 0.010
+[C->A] supporters_pure20    dgap -0.163  brake route -0.144  direct -0.019  flips 0.025
+[C->A] rest                 dgap -0.673  brake route -0.113  direct -0.560  flips 0.027
+[C->A] all1024              dgap -1.062  brake route -0.290  direct -0.772  flips 0.084
+[C->A] random30_s0          dgap -0.125  brake route -0.016  direct -0.109  flips 0.000
+[C->A] random30_s1          dgap -0.033  brake route -0.000  direct -0.033  flips 0.000
+[C->A] random30_s2          dgap +0.006  brake route -0.003  direct +0.009  flips 0.000
+[C] attribution of the all-1024 swap: total -0.454  brake route -0.286; top brake-route neurons [333, 808, 395, 168, 319, 552, 674, 958, 516, 696] (128s)
+group               set  pred_total  pred_direct  pred_brake
+    A         drivers30       0.226        0.229      -0.003
+    A supporters_pure20       0.123        0.027       0.096
+    A              rest       0.528        0.533      -0.005
+    A           all1024       0.877        0.789       0.088
+    C         drivers30      -0.093       -0.068      -0.025
+    C supporters_pure20      -0.042        0.084      -0.126
+    C              rest      -0.319       -0.184      -0.135
+    C           all1024      -0.454       -0.168      -0.286
+[A] brake at t1: act 1517.2  attr +1.044  off_t1 +1.094  off_all +1.201  swap->C mean +0.745 (flips 0.553)  swap->own mean +0.118
+[C] brake at t1: act 931.0  attr +0.428  off_t1 +0.334  off_all +0.541  swap->A mean -0.512 (flips 0.019)  swap->own mean +0.040
+
+-g.a with mean a and mean g per neuron:  A(a,g) +0.927  C(a,g) +0.353  A-act/C-grad +0.827  C-act/A-grad +0.338
+group    n    gap  brake_act_t1  grad_mean  attr_t1  eff_off_t1  eff_off_all  swap_to_other_dgap  swap_to_other_flips  swap_to_own_mean_dgap
+    A 1680 -0.743      1517.224     -0.001    1.044       1.094        1.201               0.745                0.553                  0.118
+    C 1457  2.566       931.000     -0.000    0.428       0.334        0.541              -0.512                0.019                  0.040
+done in 2.9 min

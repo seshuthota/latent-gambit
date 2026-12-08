@@ -1,0 +1,20 @@
+condition,gate,solve_rate,gained,lost,cp_per_position,changed_frac,source
+clean,ungated,0.8855,0.0,0.0,0.0,,Exp 17
+clean,gated_m0,0.8855,0.0,0.0,,,Exp 17
+ffn13_top10,ungated,0.8895,78.0,38.0,-0.11333333333333333,0.017666666666666667,Exp 17
+ffn13_top10,gated_m0,0.8925,74.0,4.0,0.14983333333333335,0.008833333333333334,Exp 17
+ffn13_top30,ungated,0.8869,86.0,72.0,0.09116666666666666,0.030833333333333334,Exp 17
+ffn13_top30,gated_m0,0.8936,84.0,3.0,0.35283333333333333,0.015,Exp 17
+ffn13_random30_s0,ungated,0.8851,39.0,43.0,-0.313,0.028333333333333332,Exp 17
+ffn13_random30_s0,gated_m0,0.889,36.0,1.0,0.197,0.0145,Exp 17
+ffn14_brake_top10,ungated,0.9037,201.0,19.0,-1.0955,,Exp 17
+ffn14_brake_top10,gated_m0,0.9049,195.0,1.0,-0.0425,,Exp 17
+Exp3 brake top-10 off,ungated,0.9038,,,-1.0955,,Exp 3
+Exp3 brake top-10 off,gated_m0,0.9049,,,-0.0425,,Exp 3/4
+Exp3 brake top-30 off,ungated,0.9137,,,-2.968166666666667,,Exp 3
+Exp3 brake top-30 off,gated_m0,0.9173,,,-0.2571666666666666,,Exp 3/4
+Exp3 brake top-100 off,ungated,0.9192,,,-9.957166666666666,,Exp 3
+Exp3 brake top-100 off,gated_m0,0.932,,,-1.1805,,Exp 3/4
+Exp3 steering,ungated,0.9246,,,-9.003833333333333,,Exp 3
+Exp3 steering,gated_m0,0.9321,,,-0.8958333333333334,,Exp 3/4
+value-best-of-top-3,gated_m0,0.9522,,,0.77,,Exp 4 (cp from Exp 4 text)

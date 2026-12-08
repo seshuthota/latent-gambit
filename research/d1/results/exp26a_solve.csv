@@ -1,0 +1,13 @@
+condition,gate,solve_rate
+ctrl_s0_H20_oppk_b4,ungated,0.8857
+ctrl_s0_H20_oppk_b4,gated_m0,0.8884
+ctrl_s0_H20_self_b4,ungated,0.8848
+ctrl_s0_H20_self_b4,gated_m0,0.8887
+ctrl_s1_H12_oppk_b4,ungated,0.8842
+ctrl_s1_H12_oppk_b4,gated_m0,0.8867
+ctrl_s1_H12_self_b4,ungated,0.8829
+ctrl_s1_H12_self_b4,gated_m0,0.8933
+ctrl_s2_H20_oppk_b4,ungated,0.8857
+ctrl_s2_H20_oppk_b4,gated_m0,0.8884
+ctrl_s2_H20_self_b4,ungated,0.8848
+ctrl_s2_H20_self_b4,gated_m0,0.8887

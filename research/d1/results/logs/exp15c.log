@@ -1,0 +1,16 @@
+Using device: cuda
+pairs: 1077 / 1680 A  exact 643 relaxed 434
+paired clean brake effect A +1.2411 C +0.5563; full-set diff +0.6597
+[A_to_C] x13      t1         n=1077  dgap +0.906 [+0.798,+1.025]  d_brake -0.548  closed +0.83  flips 0.596
+[C_to_A] x13      t1         n=1077  dgap -2.658 [-2.758,-2.566]  d_brake +0.355  closed +0.54  flips 0.521
+[A_to_C] x13      all_but_t1 n=1077  dgap +3.892 [+3.790,+3.989]  d_brake -0.561  closed +0.85  flips 0.953
+[C_to_A] x13      all_but_t1 n=1077  dgap +1.026 [+0.906,+1.135]  d_brake -0.247  closed -0.37  flips 0.035
+[A_to_C] attn14   t1         n=1077  dgap +0.277 [+0.232,+0.323]  d_brake -0.341  closed +0.52  flips 0.312
+[C_to_A] attn14   t1         n=1077  dgap -0.580 [-0.615,-0.547]  d_brake +0.312  closed +0.47  flips 0.067
+[A_to_C] skip14   t1         n=1077  dgap +0.469 [+0.357,+0.585]  d_brake -0.833  closed +1.26  flips 0.604
+[C_to_A] skip14   t1         n=1077  dgap -2.250 [-2.324,-2.173]  d_brake +0.580  closed +0.88  flips 0.440
+[A_to_C] attn13   t1         n=1077  dgap +0.175 [+0.111,+0.240]  d_brake -0.131  closed +0.20  flips 0.311
+[C_to_A] attn13   t1         n=1077  dgap -0.807 [-0.858,-0.760]  d_brake +0.114  closed +0.17  flips 0.084
+[A_to_C] ffn13    t1         n=1077  dgap +0.896 [+0.837,+0.960]  d_brake -0.372  closed +0.56  flips 0.583
+[C_to_A] ffn13    t1         n=1077  dgap -1.156 [-1.211,-1.104]  d_brake +0.248  closed +0.38  flips 0.142
+done in 2.0 min

@@ -1,0 +1,21 @@
+Using device: cuda
+B n=4492 after Exp 7 filter
+[B] gap -1.6001  act 1485.3  eff_t1 +1.2315  eff_all +1.2461
+[B] top10_drivers D_means: dgap +0.303  brake route +0.300  flips 0.100
+[B] top10_drivers PZ_noB_mean: dgap +0.272  brake route +0.271  flips 0.091
+[B] top30_drivers D_means: dgap +0.070  brake route +0.530  flips 0.089
+[B] top30_drivers PZ_noB_mean: dgap +0.083  brake route +0.485  flips 0.088
+[B] brake->C sel mean: dgap +0.892  flips 0.312
+[B] look-ahead cut both: gap change -1.229  brake -7.7%
+group                       condition    n     value  d_brake  brake_route  direct  flips  brake_change_pct
+    B                           clean 4492   -1.6001      NaN          NaN     NaN    NaN               NaN
+    B                    brake_act_t1 4492 1485.3234      NaN          NaN     NaN    NaN               NaN
+    B                brake_eff_off_t1 4492    1.2315      NaN          NaN     NaN    NaN               NaN
+    B               brake_eff_off_all 4492    1.2461      NaN          NaN     NaN    NaN               NaN
+    B     FFN13_top10_drivers@D_means 4492    0.3031  -0.2999       0.2999  0.0032 0.1004               NaN
+    B FFN13_top10_drivers@PZ_noB_mean 4492    0.2722  -0.2713       0.2713  0.0010 0.0908               NaN
+    B     FFN13_top30_drivers@D_means 4492    0.0703  -0.5298       0.5298 -0.4596 0.0895               NaN
+    B FFN13_top30_drivers@PZ_noB_mean 4492    0.0827  -0.4850       0.4850 -0.4023 0.0879               NaN
+    B            brake@t1:=C_sel_mean 4492    0.8918      NaN          NaN     NaN 0.3119               NaN
+    B     cut_L12H12_L13H3_gap_change 4492   -1.2294      NaN          NaN     NaN    NaN           -7.7215
+done in 2.5 min

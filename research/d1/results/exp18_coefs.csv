@@ -1,0 +1,15 @@
+variant,feature,coef_std
+mech_clean,supporter_sum,-1.9997013330021953
+mech_clean,brake_act_t1,1.7656948901860092
+mech_clean,driver_sum,0.6988242396037135
+mech_clean,la_L12H12,-0.22119106451000392
+mech_clean,la_L13H3,-0.028696176979772423
+mech_plus_circular,brake_eff_t1,2.539403891263931
+mech_plus_circular,supporter_sum,-1.9713365428945024
+mech_plus_circular,R,1.4549093649931757
+mech_plus_circular,driver_sum,-1.220297277219858
+mech_plus_circular,lens13_gap,-0.4863315406163364
+mech_plus_circular,brake_act_t1,0.438723505118149
+mech_plus_circular,la_L12H12,-0.21898694713942227
+mech_plus_circular,la_L13H3,-0.06630436344854426
+mech_plus_circular,M,0.0418898101758874

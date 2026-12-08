@@ -1,0 +1,46 @@
+Using device: cuda
+    margin  -inf: solve rate 0.8855 (49s)
+    margin   0.0: solve rate 0.8855 (1s)
+[17] clean                  ungated   solve 0.8855  gained 0  lost 0
+[17] clean                  gated_m0  solve 0.8855  gained 0  lost 0
+    margin  -inf: solve rate 0.8895 (88s)
+    margin   0.0: solve rate 0.8925 (1s)
+[17] ffn13_top10            ungated   solve 0.8895  gained 78  lost 38
+[17] ffn13_top10            gated_m0  solve 0.8925  gained 74  lost 4
+    margin  -inf: solve rate 0.8869 (88s)
+    margin   0.0: solve rate 0.8936 (1s)
+[17] ffn13_top30            ungated   solve 0.8869  gained 86  lost 72
+[17] ffn13_top30            gated_m0  solve 0.8936  gained 84  lost 3
+    margin  -inf: solve rate 0.8851 (88s)
+    margin   0.0: solve rate 0.8890 (1s)
+[17] ffn13_random30_s0      ungated   solve 0.8851  gained 39  lost 43
+[17] ffn13_random30_s0      gated_m0  solve 0.8890  gained 36  lost 1
+    margin  -inf: solve rate 0.9037 (90s)
+    margin   0.0: solve rate 0.9049 (1s)
+[17] ffn14_brake_top10      ungated   solve 0.9037  gained 201  lost 19
+[17] ffn14_brake_top10      gated_m0  solve 0.9049  gained 195  lost 1
+clean reproduction: 0.8855 (expected 0.8855)
+[17] ffn13_top10 cost ungated -0.11 gated +0.15 cp/pos
+[17] ffn13_top30 cost ungated +0.09 gated +0.35 cp/pos
+[17] ffn13_random30_s0 cost ungated -0.31 gated +0.20 cp/pos
+             condition     gate  solve_rate  gained  lost  cp_per_position  changed_frac                     source
+                 clean  ungated      0.8855     0.0   0.0           0.0000           NaN                     Exp 17
+                 clean gated_m0      0.8855     0.0   0.0              NaN           NaN                     Exp 17
+           ffn13_top10  ungated      0.8895    78.0  38.0          -0.1133        0.0177                     Exp 17
+           ffn13_top10 gated_m0      0.8925    74.0   4.0           0.1498        0.0088                     Exp 17
+           ffn13_top30  ungated      0.8869    86.0  72.0           0.0912        0.0308                     Exp 17
+           ffn13_top30 gated_m0      0.8936    84.0   3.0           0.3528        0.0150                     Exp 17
+     ffn13_random30_s0  ungated      0.8851    39.0  43.0          -0.3130        0.0283                     Exp 17
+     ffn13_random30_s0 gated_m0      0.8890    36.0   1.0           0.1970        0.0145                     Exp 17
+     ffn14_brake_top10  ungated      0.9037   201.0  19.0          -1.0955           NaN                     Exp 17
+     ffn14_brake_top10 gated_m0      0.9049   195.0   1.0          -0.0425           NaN                     Exp 17
+ Exp3 brake top-10 off  ungated      0.9038     NaN   NaN          -1.0955           NaN                      Exp 3
+ Exp3 brake top-10 off gated_m0      0.9049     NaN   NaN          -0.0425           NaN                    Exp 3/4
+ Exp3 brake top-30 off  ungated      0.9137     NaN   NaN          -2.9682           NaN                      Exp 3
+ Exp3 brake top-30 off gated_m0      0.9173     NaN   NaN          -0.2572           NaN                    Exp 3/4
+Exp3 brake top-100 off  ungated      0.9192     NaN   NaN          -9.9572           NaN                      Exp 3
+Exp3 brake top-100 off gated_m0      0.9320     NaN   NaN          -1.1805           NaN                    Exp 3/4
+         Exp3 steering  ungated      0.9246     NaN   NaN          -9.0038           NaN                      Exp 3
+         Exp3 steering gated_m0      0.9321     NaN   NaN          -0.8958           NaN                    Exp 3/4
+   value-best-of-top-3 gated_m0      0.9522     NaN   NaN           0.7700           NaN Exp 4 (cp from Exp 4 text)
+done in 9.4 min

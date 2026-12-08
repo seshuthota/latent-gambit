@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["engine", "engine-wasm"]
+
+[profile.release]
+debug = 1
+
+[profile.test]
+opt-level = 3

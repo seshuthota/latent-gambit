@@ -1,0 +1,24 @@
+Using device: cuda
+driver weights {259: np.float64(1.908), 319: np.float64(1.81), 696: np.float64(1.189), 888: np.float64(0.458), 953: np.float64(1.024), 1017: np.float64(1.24), 760: np.float64(0.713), 881: np.float64(0.99), 604: np.float64(0.422), 780: np.float64(1.639)}
+[A_sel] n=1690 features done (56s)
+[A_eval] n=1680 features done (83s)
+[C_sel] n=1459 features done (106s)
+[C_eval] n=1457 features done (130s)
+[B] n=4492 features done (202s)
+[18] mech_clean           A_eval_vs_C_eval   n=3137 AUC 0.901 [0.891,0.911]
+[18] mech_clean           B_vs_C_eval        n=5949 AUC 0.921 [0.914,0.929]
+[18] mech_plus_circular   A_eval_vs_C_eval   n=3137 AUC 0.941 [0.933,0.948]
+[18] mech_plus_circular   B_vs_C_eval        n=5949 AUC 0.969 [0.965,0.973]
+[18] board                A_eval_vs_C_eval   n=3137 AUC 0.718 [0.701,0.736]
+[18] board                B_vs_C_eval        n=5949 AUC 0.735 [0.720,0.752]
+[18] both                 A_eval_vs_C_eval   n=3137 AUC 0.916 [0.906,0.924]
+[18] both                 B_vs_C_eval        n=5949 AUC 0.931 [0.924,0.939]
+[18] both_plus_circular   A_eval_vs_C_eval   n=3137 AUC 0.951 [0.944,0.958]
+[18] both_plus_circular   B_vs_C_eval        n=5949 AUC 0.976 [0.973,0.980]
+   variant       feature  coef_std
+mech_clean supporter_sum    -2.000
+mech_clean  brake_act_t1     1.766
+mech_clean    driver_sum     0.699
+mech_clean     la_L12H12    -0.221
+mech_clean      la_L13H3    -0.029
+done in 3.7 min

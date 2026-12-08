@@ -1,0 +1,34 @@
+Using device: cuda
+PART 1 root ablation
+ group            set  d_policy_mean  d_q_mean  abs_d_q_mean  q_std  policy_std
+    A (clean spread)            NaN       NaN           NaN 0.1554      0.6708
+    A          top10         0.6604    0.0194        0.0195 0.1554      0.6708
+    A          top30         1.1901    0.0565        0.0565 0.1554      0.6708
+    A         top100         1.8938    0.0647        0.0648 0.1554      0.6708
+    A      random100        -0.1608   -0.0002        0.0097 0.1554      0.6708
+    C (clean spread)            NaN       NaN           NaN 0.1808      1.3969
+    C          top10         0.1579    0.0095        0.0096 0.1808      1.3969
+    C          top30         0.5507    0.0472        0.0472 0.1808      1.3969
+    C         top100         0.9301    0.0521        0.0523 0.1808      1.3969
+    C      random100        -0.0192   -0.0010        0.0144 0.1808      1.3969
+    D (clean spread)            NaN       NaN           NaN 0.2033      0.5806
+    D          top10        -0.0004    0.0011        0.0011 0.2033      0.5806
+    D          top30        -0.0335    0.0050        0.0050 0.2033      0.5806
+    D         top100        -0.1654    0.0038        0.0071 0.2033      0.5806
+    D      random100         0.0202   -0.0022        0.0052 0.2033      0.5806
+
+PART 2 linearized per-neuron effects
+ group  corr_policy_value  top30_mean_z_policy  top30_mean_z_value  top30_median_abs_value_pct  top30_median_abs_policy_pct  value_effect_share_top30  policy_effect_share_top30
+    A              0.307                3.073               1.554                       0.870                        0.970                     0.080                      0.206
+    C              0.482                1.104               1.249                       0.805                        0.906                     0.091                      0.112
+    D              0.102               -0.174               0.401                       0.563                        0.598                     0.025                      0.033
+
+PART 3 children (group A eval)
+       set  q_after_T  q_after_Q  gap_mean  prefers_T
+    clean     0.2367    -0.0917    0.3285     0.9609
+    top10     0.2346    -0.0946    0.3293     0.9609
+    top30     0.2186    -0.1035    0.3220     0.9545
+   top100     0.1988    -0.1016    0.3004     0.9503
+random100     0.2334    -0.0880    0.3214     0.9704
+
+child value-gap attribution: top-30 override neurons sum -0.0043 (all 1024: -0.0007; |.| share of top-30 0.038); corr with root policy-gap attribution across neurons -0.108

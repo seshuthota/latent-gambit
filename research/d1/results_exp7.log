@@ -1,0 +1,39 @@
+Using device: cuda
+A: n=1680, clean brake at t1 1517.2
+C: n=1457, clean brake at t1 931.0
+
+PART 1 look-ahead cuts (brake = top-30 override neurons at first-move target)
+ group    n                       condition  brake_t1_change_%  gap_change
+    A 1680                      cut L12H12             -2.190      -0.624
+    A 1680                       cut L13H3              1.634      -0.343
+    A 1680                        cut both             -2.440      -1.038
+    A 1680     cut both | brake held clean              0.000      -0.952
+    A 1680                  control L12H12              0.461      -0.107
+    A 1680                   control L13H3             -0.159      -0.026
+    A 1680                    control both              0.250      -0.139
+    A 1680 control both | brake held clean              0.000      -0.119
+    C 1457                      cut L12H12             10.341      -0.693
+    C 1457                       cut L13H3              4.879      -0.256
+    C 1457                        cut both             15.025      -1.050
+    C 1457     cut both | brake held clean              0.000      -0.862
+    C 1457                  control L12H12              5.690      -0.187
+    C 1457                   control L13H3              0.253      -0.023
+    C 1457                    control both              6.020      -0.218
+    C 1457 control both | brake held clean              0.000      -0.160
+
+PART 2 heads driving the brake at t1 (group A, clean brake mean 1517.2)
+   head  pred_brake_change  real_brake_change  real_brake_change_%
+ L14H4             275.19             290.96                19.18
+ L14H7             145.55             133.90                 8.83
+L14H11             111.88             113.11                 7.46
+L13H10             111.16             -64.92                -4.28
+L14H17             110.44             102.96                 6.79
+ L14H1             104.51              96.03                 6.33
+ L14H8              95.44              87.72                 5.78
+L14H13              84.58              64.57                 4.26
+L12H12              82.32             -47.58                -3.14
+ L14H0              77.73              71.81                 4.73
+ L14H6              76.49              67.72                 4.46
+L13H12              71.16              13.38                 0.88
+
+per-layer sum of attribution: {11: 123.5, 12: 260.8, 13: 488.1, 14: 1504.6}

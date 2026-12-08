@@ -1,0 +1,104 @@
+Using device: cuda
+driver weights: {259: np.float32(1.908), 319: np.float32(1.8598), 696: np.float32(1.2172), 888: np.float32(0.476), 953: np.float32(1.1161), 1017: np.float32(1.3283), 760: np.float32(0.7813), 881: np.float32(0.9662), 604: np.float32(0.4762), 780: np.float32(1.65)} (30s)
+[A] attribution done (37s)
+[C] attribution done (43s)
+component  dR_pred  dR_pred_t1
+    FFN12  -0.2264     -0.1822
+   L13H12  -0.0608     -0.0608
+    FFN11  -0.0285     -0.0296
+    L13H4  -0.0274     -0.0274
+    L13H3  -0.0195     -0.0195
+   L13H19   0.0168      0.0168
+    L13H2  -0.0167     -0.0167
+     FFN8   0.0162      0.0047
+    L12H4   0.0123      0.0077
+   L13H10  -0.0121     -0.0121
+   L13H18  -0.0107     -0.0107
+    L13H8  -0.0098     -0.0098
+    L13H7  -0.0091     -0.0091
+    FFN10   0.0088     -0.0070
+   L12H10   0.0085      0.0066
+   L13H17  -0.0082     -0.0082
+    L11H9   0.0081      0.0026
+   L13H22  -0.0076     -0.0076
+   L12H18  -0.0074     -0.0016
+   L12H17   0.0070      0.0070
+per-layer sums (A):
+layer  kind
+0      ffn     0.0011
+       head    0.0000
+1      ffn    -0.0019
+       head   -0.0031
+2      ffn     0.0022
+       head   -0.0040
+3      ffn    -0.0010
+       head   -0.0006
+4      ffn     0.0038
+       head   -0.0054
+5      ffn    -0.0003
+       head    0.0055
+6      ffn    -0.0010
+       head   -0.0010
+7      ffn     0.0020
+       head    0.0014
+8      ffn     0.0162
+       head    0.0071
+9      ffn     0.0023
+       head    0.0149
+10     ffn     0.0088
+       head    0.0297
+11     ffn    -0.0285
+       head    0.0272
+12     ffn    -0.2264
+       head    0.0246
+13     head   -0.1868
+[A] clean R +0.3374  brake effect +1.201
+[A] FFN12            dR -0.2264/-0.1845  d brake -0.028  dgap -0.152  flip 0.158
+[A] L13H12           dR -0.0608/-0.0491  d brake +0.012  dgap -0.199  flip 0.036
+[A] FFN11            dR -0.0285/-0.1463  d brake -0.085  dgap -0.524  flip 0.112
+[A] L13H4            dR -0.0274/-0.0247  d brake -0.017  dgap -0.015  flip 0.071
+[A] L13H3            dR -0.0195/-0.0097  d brake +0.059  dgap -0.377  flip 0.014
+[A] L13H19           dR +0.0168/+0.0186  d brake -0.019  dgap +0.026  flip 0.059
+[A] L13H2            dR -0.0167/-0.0139  d brake -0.012  dgap -0.038  flip 0.033
+[A] FFN8             dR +0.0162/-0.0255  d brake +0.023  dgap -0.649  flip 0.102
+[A] L12H4            dR +0.0123/+0.0096  d brake +0.013  dgap +0.045  flip 0.090
+[A] L13H10           dR -0.0121/-0.0103  d brake -0.014  dgap +0.000  flip 0.052
+[A] L13H18           dR -0.0107/-0.0091  d brake -0.005  dgap -0.017  flip 0.063
+[A] L13H8            dR -0.0098/-0.0091  d brake +0.009  dgap -0.017  flip 0.054
+[A] L3H18            dR +0.0009/+0.0010  d brake +0.001  dgap -0.005  flip 0.039
+[A] L7H3             dR -0.0002/-0.0004  d brake -0.001  dgap -0.010  flip 0.048
+[A] L11H20           dR -0.0048/-0.0093  d brake -0.007  dgap -0.084  flip 0.049
+[A] L8H21            dR +0.0001/+0.0000  d brake +0.001  dgap +0.003  flip 0.035
+[A] FFN12@t1         dR -0.1822/-0.1630  d brake -0.055  dgap -0.445  flip 0.071
+[A] L13H12@t1        dR -0.0608/-0.0491  d brake -0.020  dgap -0.202  flip 0.029
+[A] FFN11@t1         dR -0.0296/-0.1057  d brake -0.052  dgap -0.369  flip 0.060
+[A] L13H4@t1         dR -0.0274/-0.0247  d brake -0.045  dgap -0.042  flip 0.024
+[A] L13H3@t1         dR -0.0195/-0.0097  d brake +0.038  dgap -0.395  flip 0.010
+[A] L13H19@t1        dR +0.0168/+0.0186  d brake -0.006  dgap +0.055  flip 0.061
+[A] top12_together   dR -0.3665/-0.2995  d brake -0.327  dgap -1.009  flip 0.111
+[C] clean R +0.3663  brake effect +0.541
+[C] FFN12            dR -0.2437/-0.1772  d brake +0.179  dgap -1.151  flip 0.135
+[C] L13H12           dR -0.0992/-0.0795  d brake +0.024  dgap -0.250  flip 0.012
+[C] FFN11            dR -0.0007/-0.1501  d brake +0.181  dgap -1.458  flip 0.231
+[C] L13H4            dR -0.0378/-0.0337  d brake -0.015  dgap -0.245  flip 0.030
+[C] L13H3            dR -0.0313/-0.0231  d brake +0.069  dgap -0.299  flip 0.024
+[C] L13H19           dR +0.0228/+0.0250  d brake +0.009  dgap -0.122  flip 0.001
+[C] L13H2            dR -0.0127/-0.0075  d brake +0.022  dgap -0.114  flip 0.001
+[C] FFN8             dR +0.0354/-0.0049  d brake +0.181  dgap -0.986  flip 0.159
+[C] L12H4            dR +0.0117/+0.0071  d brake -0.008  dgap +0.107  flip 0.001
+[C] L13H10           dR -0.0180/-0.0152  d brake -0.014  dgap -0.009  flip 0.001
+[C] L13H18           dR -0.0245/-0.0211  d brake -0.012  dgap -0.238  flip 0.026
+[C] L13H8            dR -0.0109/-0.0102  d brake -0.006  dgap -0.062  flip 0.006
+[C] L3H18            dR +0.0007/+0.0008  d brake +0.002  dgap -0.016  flip 0.000
+[C] L7H3             dR +0.0015/+0.0013  d brake +0.013  dgap -0.053  flip 0.003
+[C] L11H20           dR -0.0022/-0.0067  d brake -0.002  dgap -0.075  flip 0.006
+[C] L8H21            dR -0.0001/-0.0002  d brake -0.001  dgap +0.006  flip 0.000
+[C] FFN12@t1         dR -0.1541/-0.1385  d brake +0.095  dgap -0.934  flip 0.113
+[C] L13H12@t1        dR -0.0992/-0.0795  d brake +0.005  dgap -0.247  flip 0.009
+[C] FFN11@t1         dR -0.0117/-0.0939  d brake +0.078  dgap -0.697  flip 0.073
+[C] L13H4@t1         dR -0.0378/-0.0337  d brake -0.028  dgap -0.285  flip 0.030
+[C] L13H3@t1         dR -0.0313/-0.0231  d brake +0.061  dgap -0.305  flip 0.022
+[C] L13H19@t1        dR +0.0228/+0.0250  d brake -0.001  dgap +0.013  flip 0.000
+[C] top12_together   dR -0.4087/-0.3272  d brake +0.029  dgap -3.120  flip 0.639
+[A] attribution vs real dR: r = 0.823
+done in 5.5 min

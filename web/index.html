@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Latent Gambit</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='8' height='8' fill='%238a97a8'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%238a97a8'/%3E%3Crect x='8' width='8' height='8' fill='%23d9dee6'/%3E%3Crect y='8' width='8' height='8' fill='%23d9dee6'/%3E%3Ccircle cx='12' cy='4' r='2.5' fill='%232f6fde'/%3E%3C/svg%3E" />
+    <meta name="description" content="Watch a chess network find a move in its middle layers, then override it." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@85..100,400..700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <h1>Latent Gambit</h1>
+        <p class="muted">See which move a chess network wants after each of its layers.</p>
+      </div>
+      <nav class="scenario" aria-label="Scenario">
+        <div class="set-switch" role="group" aria-label="Which set of puzzles">
+          <button type="button" id="set-forgotten" aria-pressed="true">Forgotten</button>
+          <button type="button" id="set-solved" aria-pressed="false">Solved</button>
+          <button type="button" id="set-start" aria-pressed="false">Start</button>
+        </div>
+        <button id="puzzle-prev" type="button">Previous</button>
+        <select id="puzzle" aria-label="Puzzle in this set"></select>
+        <button id="puzzle-next" type="button">Next</button>
+        <p id="scenario-status"></p>
+      </nav>
+    </header>
+
+    <main class="lab">
+      <section class="left" aria-label="Board">
+        <div class="board-slot"><div class="board-wrap"><div id="board" class="cg-slate"></div></div></div>
+        <div class="under-board">
+          <ol id="history" class="history" aria-label="Recent moves"></ol>
+          <div class="row-buttons">
+            <button id="back" type="button">Back</button>
+            <button id="forward" type="button">Forward</button>
+            <button id="flip" type="button">Flip</button>
+          </div>
+        </div>
+        <details class="more">
+          <summary>More options</summary>
+          <label class="check"><input type="checkbox" id="use-history" checked /> Give the network the game history</label>
+          <form id="fen-form" class="fen">
+            <input id="fen" spellcheck="false" autocomplete="off" aria-label="FEN" placeholder="Paste a FEN" />
+            <button type="submit">Set position</button>
+          </form>
+          <form id="piece-form" class="fen">
+            <select id="piece-square" aria-label="Square"></select>
+            <select id="piece-kind" aria-label="Piece">
+              <option value="">Remove the piece</option>
+              <option value="P">White pawn</option>
+              <option value="N">White knight</option>
+              <option value="B">White bishop</option>
+              <option value="R">White rook</option>
+              <option value="Q">White queen</option>
+              <option value="K">White king</option>
+              <option value="p">Black pawn</option>
+              <option value="n">Black knight</option>
+              <option value="b">Black bishop</option>
+              <option value="r">Black rook</option>
+              <option value="q">Black queen</option>
+              <option value="k">Black king</option>
+            </select>
+            <button type="submit">Change the board</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="right" aria-label="Layers">
+        <p id="summary" class="summary"></p>
+        <div id="play" class="play"></div>
+        <p id="puzzle-note" class="muted small"></p>
+
+        <details id="solve-rate">
+          <summary id="solve-summary">Solve rate by layer</summary>
+          <div id="solve-chart"></div>
+        </details>
+        <details id="policy-metrics">
+          <summary id="policy-summary">How sharp the policy is</summary>
+          <div id="policy-chart"></div>
+        </details>
+
+        <div id="ladder" class="ladder" role="listbox" aria-label="Readout after each layer"></div>
+        <p id="analysis-status" class="muted small"></p>
+
+        <div class="interventions">
+          <h2>Change the network</h2>
+          <div class="model" id="model">
+            <button id="load" class="primary">Load the network (379 MB)</button>
+            <span id="model-status" class="muted small">Needed to change the network or analyse your own moves.</span>
+          </div>
+          <div id="preset" class="preset"></div>
+          <ul id="active" class="active"></ul>
+          <details class="more">
+            <summary>Make your own change</summary>
+            <form id="builder" class="builder">
+              <select id="kind" aria-label="Kind of change">
+                <option value="entry">Remove one attention entry</option>
+                <option value="heads">Switch off attention heads</option>
+                <option value="sublayer">Switch off a sublayer</option>
+                <option value="scale">Scale the residual stream on squares</option>
+              </select>
+              <div id="fields" class="fields"></div>
+              <button type="submit">Add change</button>
+            </form>
+          </details>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+[package]
+name = "gambit-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "WebAssembly bindings for gambit-engine (runs inside a Web Worker)"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+gambit-engine = { path = "../engine" }
+wasm-bindgen = "=0.2.129"
+serde_json = "1"

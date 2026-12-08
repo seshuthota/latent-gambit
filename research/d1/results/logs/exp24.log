@@ -1,0 +1,56 @@
+Using device: cuda
+sel 538 eval 539 diff0 +0.6597
+d12 norm-before 1.220; PC variance ratios [0.102 0.056 0.036 0.035 0.03 ]
+d13 norm-before 2.410; PC variance ratios [0.239 0.059 0.037 0.034 0.027]
+[A->C] rank1_d12  dgap +0.880  d_brake -0.230  closed +0.35  flips 0.497
+[A->C] rank3_pc12 dgap +0.630  d_brake -0.218  closed +0.33  flips 0.391
+[A->C] full_x12   dgap +0.343  d_brake -0.352  closed +0.53  flips 0.434
+[C->A] rank1_d12  dgap -0.914  d_brake +0.210  closed +0.32  flips 0.124
+[C->A] rank3_pc12 dgap -1.129  d_brake +0.209  closed +0.32  flips 0.184
+[C->A] full_x12   dgap -2.707  d_brake +0.337  closed +0.51  flips 0.538
+[A->C] rank1_d13  dgap +1.368  d_brake -0.332  closed +0.50  flips 0.738
+[A->C] rank3_pc13 dgap +1.148  d_brake -0.367  closed +0.56  flips 0.668
+[A->C] full_x13   dgap +0.952  d_brake -0.538  closed +0.81  flips 0.607
+[C->A] rank1_d13  dgap -1.348  d_brake +0.255  closed +0.39  flips 0.167
+[C->A] rank3_pc13 dgap -1.562  d_brake +0.244  closed +0.37  flips 0.247
+[C->A] full_x13   dgap -2.630  d_brake +0.343  closed +0.52  flips 0.531
+[steer A] d12 a0.5: dgap +0.306  d_brake -0.069  T top1 0.277
+[steer A] d12 a1.0: dgap +0.628  d_brake -0.149  T top1 0.480
+[steer A] d12 a2.0: dgap +1.351  d_brake -0.343  T top1 0.756
+[steer A] d13 a0.5: dgap +0.252  d_brake -0.061  T top1 0.245
+[steer A] d13 a1.0: dgap +0.516  d_brake -0.124  T top1 0.455
+[steer A] d13 a2.0: dgap +1.089  d_brake -0.251  T top1 0.718
+[steer B] d12 a0.5: dgap +0.350  d_brake -0.027  T top1 0.112
+[steer B] d12 a1.0: dgap +0.714  d_brake -0.076  T top1 0.245
+[steer B] d12 a2.0: dgap +1.549  d_brake -0.260  T top1 0.512
+[steer B] d13 a0.5: dgap +0.269  d_brake -0.038  T top1 0.091
+[steer B] d13 a1.0: dgap +0.543  d_brake -0.083  T top1 0.203
+[steer B] d13 a2.0: dgap +1.115  d_brake -0.190  T top1 0.415
+[steer C] d12 a0.5: dgap +0.301  d_brake -0.066  T top1 1.000
+[steer C] d12 a1.0: dgap +0.580  d_brake -0.131  T top1 1.000
+[steer C] d12 a2.0: dgap +1.056  d_brake -0.262  T top1 1.000
+[steer C] d13 a0.5: dgap +0.283  d_brake -0.038  T top1 1.000
+[steer C] d13 a1.0: dgap +0.552  d_brake -0.078  T top1 1.000
+[steer C] d13 a2.0: dgap +1.000  d_brake -0.172  T top1 1.000
+  d                                    item  cosine
+d12 paper_steering(threats_opponent_ph,L13)  -0.098
+d12                  FFN13_drivers_diff_C-A   0.139
+d12                    FFN13_drivers_mean_C   0.002
+d12               FFN13_supporters_diff_C-A   0.212
+d12                 FFN13_supporters_mean_C   0.390
+d12                         L12H12_diff_C-A   0.100
+d12                           L12H12_mean_C   0.002
+d12                          L13H3_diff_C-A   0.045
+d12                            L13H3_mean_C   0.009
+d13 paper_steering(threats_opponent_ph,L13)  -0.198
+d13                  FFN13_drivers_diff_C-A   0.207
+d13                    FFN13_drivers_mean_C  -0.053
+d13               FFN13_supporters_diff_C-A   0.434
+d13                 FFN13_supporters_mean_C   0.515
+d13                         L12H12_diff_C-A   0.093
+d13                           L12H12_mean_C  -0.025
+d13                          L13H3_diff_C-A   0.072
+d13                            L13H3_mean_C  -0.004
+d13                       null_abs_cos_mean   0.029
+d13                        null_abs_cos_q95   0.069
+done in 8.9 min

@@ -1,0 +1,4 @@
+Using device: cuda
+[A] corr(support, brake route) pearson +0.026 spearman +0.145  brake sum +0.100 support sum +0.452
+[C] corr(support, brake route) pearson +0.189 spearman +0.184  brake sum +0.054 support sum +1.106
+done in 0.3 min

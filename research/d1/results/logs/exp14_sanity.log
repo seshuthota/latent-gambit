@@ -1,0 +1,30 @@
+Using device: cuda
+A: selection n=1690 eval n=1680
+C: selection n=1459 eval n=1457
+[A] n=1680 gap -0.7432  act 1517.224  eff_all +1.2010  eff_t1 +1.0941
+[C] n=1457 gap +2.5660  act 931.000  eff_all +0.5413  eff_t1 +0.3336
+[A] brake->C mean dgap +0.7454 flip 0.5530
+[C] brake->A mean dgap -0.5124 flip 0.0192
+[A] FFN13 top10@t1 dgap +0.2916 flip 0.2649
+[C] FFN13 top10@t1 dgap +0.0955 flip 0.0007
+
+group         quantity  obtained  expected  abs_diff  passed
+    A         mean_gap   -0.7432    -0.743    0.0002    True
+    A     brake_act_t1 1517.2241  1517.224    0.0001    True
+    A    brake_eff_all    1.2010     1.201    0.0000    True
+    A     brake_eff_t1    1.0941     1.094    0.0001    True
+    C         mean_gap    2.5660     2.566    0.0000    True
+    C     brake_act_t1  930.9998   931.000    0.0002    True
+    C    brake_eff_all    0.5413     0.541    0.0003    True
+    C     brake_eff_t1    0.3336     0.334    0.0004    True
+    A  brake_swap_dgap    0.7454     0.745    0.0004    True
+    A  brake_swap_flip    0.5530     0.553    0.0000    True
+    C  brake_swap_dgap   -0.5124    -0.512    0.0004    True
+    C  brake_swap_flip    0.0192     0.019    0.0002    True
+    A ffn13_top10_dgap    0.2916     0.292    0.0004    True
+    A ffn13_top10_flip    0.2649     0.265    0.0001    True
+    C ffn13_top10_dgap    0.0955     0.096    0.0005    True
+    C ffn13_top10_flip    0.0007     0.001    0.0003    True
+
+SANITY PASSED
+done in 1.0 min

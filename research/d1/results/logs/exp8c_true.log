@@ -1,0 +1,20 @@
+Using device: cpu
+clean brake effect +1.201
+ATTN14   dgap -0.157 through -1.787  true effect +1.472 (d +0.271)  (64s)
+FFN12    dgap +1.294 through +0.971  true effect +0.114 (d -1.087)  (64s)
+FFN11    dgap +1.158 through +0.954  true effect +0.124 (d -1.077)  (61s)
+FFN13    dgap +0.478 through +0.751  true effect +0.309 (d -0.892)  (60s)
+L14H4    dgap +0.003 through -0.186  true effect +1.257 (d +0.056)  (61s)
+L12H4    dgap +0.066 through +0.176  true effect +1.141 (d -0.060)  (62s)
+L12H1    dgap -0.009 through -0.010  true effect +1.208 (d +0.007)  (61s)
+L14H9    dgap -0.039 through -0.051  true effect +1.224 (d +0.023)  (62s)
+component kind  layer  head  dM_total  dgap_total  through_path_patch  true_brake_effect  d_true_brake_effect  random_control
+   ATTN14 attn     14    -1     2.770      -0.157              -1.787              1.472                0.271           False
+    FFN12  ffn     12    -1    -0.779       1.294               0.971              0.114               -1.087           False
+    FFN11  ffn     11    -1    -0.740       1.158               0.954              0.124               -1.077           False
+    FFN13  ffn     13    -1    -0.624       0.478               0.751              0.309               -0.892           False
+    L14H4 head     14     4     0.173       0.003              -0.186              1.257                0.056           False
+    L12H4 head     12     4    -0.136       0.066               0.176              1.141               -0.060           False
+    L12H1 head     12     1     0.010      -0.009              -0.010              1.208                0.007            True
+    L14H9 head     14     9     0.041      -0.039              -0.051              1.224                0.023            True
+done in 10.4 min

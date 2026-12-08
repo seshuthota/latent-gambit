@@ -1,0 +1,80 @@
+Using device: cuda
+[1] runnerup
+    margin  -inf: solve rate 0.0074 (66s)
+    margin   0.0: solve rate 0.9381 (74s)
+    margin  0.05: solve rate 0.9380 (1s)
+    margin   0.1: solve rate 0.9302 (1s)
+    margin   0.2: solve rate 0.9163 (1s)
+    margin   inf: solve rate 0.8855 (1s)
+[1] value_top3
+    margin  -inf: solve rate 0.9522 (187s)
+    margin   0.0: solve rate 0.9522 (1s)
+    margin  0.05: solve rate 0.9516 (2s)
+    margin   0.1: solve rate 0.9420 (1s)
+    margin   0.2: solve rate 0.9245 (1s)
+    margin   inf: solve rate 0.8855 (1s)
+[1] random30
+    margin  -inf: solve rate 0.8828 (90s)
+    margin   0.0: solve rate 0.8880 (1s)
+    margin  0.05: solve rate 0.8878 (1s)
+    margin   0.1: solve rate 0.8874 (1s)
+    margin   0.2: solve rate 0.8868 (1s)
+    margin   inf: solve rate 0.8855 (1s)
+[1] random100
+    margin  -inf: solve rate 0.8795 (89s)
+    margin   0.0: solve rate 0.8910 (1s)
+    margin  0.05: solve rate 0.8903 (1s)
+    margin   0.1: solve rate 0.8895 (1s)
+    margin   0.2: solve rate 0.8882 (1s)
+    margin   inf: solve rate 0.8855 (1s)
+    stockfish: 13597 evals in 688s
+  proposer  margin  solve_rate  gained  lost
+  runnerup    -inf      0.0074      12  8793
+  runnerup    0.00      0.9381     620    94
+  runnerup    0.05      0.9380     554    29
+  runnerup    0.10      0.9302     458    11
+  runnerup    0.20      0.9163     309     1
+  runnerup     inf      0.8855       0     0
+value_top3    -inf      0.9522     783   116
+value_top3    0.00      0.9522     783   116
+value_top3    0.05      0.9516     698    37
+value_top3    0.10      0.9420     580    15
+value_top3    0.20      0.9245     391     1
+value_top3     inf      0.8855       0     0
+  random30    -inf      0.8828      34    61
+  random30    0.00      0.8880      30     5
+  random30    0.05      0.8878      26     3
+  random30    0.10      0.8874      21     2
+  random30    0.20      0.8868      13     0
+  random30     inf      0.8855       0     0
+ random100    -inf      0.8795      63   123
+ random100    0.00      0.8910      61     6
+ random100    0.05      0.8903      51     3
+ random100    0.10      0.8895      42     2
+ random100    0.20      0.8882      27     0
+ random100     inf      0.8855       0     0
+  proposer  margin  changed_frac  cp_per_position  worse_100cp_frac_of_changed
+  runnerup    -inf        1.0000         -56.2547                       0.1687
+  runnerup    0.00        0.2655           0.5363                       0.0546
+  runnerup    0.05        0.0203           1.0870                       0.0820
+  runnerup    0.10        0.0047           0.4768                       0.0357
+  runnerup    0.20        0.0005           0.1190                       0.0000
+  runnerup     inf        0.0000           0.0000                       0.0000
+value_top3    -inf        0.3325          -0.4238                       0.0566
+value_top3    0.00        0.3325          -0.4238                       0.0566
+value_top3    0.05        0.0277           0.7653                       0.1205
+value_top3    0.10        0.0072           0.4252                       0.1395
+value_top3    0.20        0.0007           0.1028                       0.0000
+value_top3     inf        0.0000           0.0000                       0.0000
+  random30    -inf        0.0453          -0.2512                       0.0735
+  random30    0.00        0.0205           0.2147                       0.0244
+  random30    0.05        0.0020           0.1277                       0.0000
+  random30    0.10        0.0002           0.0445                       0.0000
+  random30    0.20        0.0002           0.0445                       0.0000
+  random30     inf        0.0000           0.0000                       0.0000
+ random100    -inf        0.0828           0.1830                       0.0503
+ random100    0.00        0.0377           0.6885                       0.0177
+ random100    0.05        0.0027           0.2572                       0.0000
+ random100    0.10        0.0007           0.0938                       0.0000
+ random100    0.20        0.0003           0.0495                       0.0000
+ random100     inf        0.0000           0.0000                       0.0000

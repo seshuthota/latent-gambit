@@ -1,0 +1,21 @@
+Using device: cuda
+[D] L14H1_oppk_b1: changed 78 / 6000
+[D] L14H3_self_b1: changed 84 / 6000
+[D] both_b1: changed 111 / 6000
+[D] L14H1_oppk_b2: changed 141 / 6000
+[D] L14H3_self_b2: changed 204 / 6000
+[D] both_b2: changed 239 / 6000
+[D] L14H1_oppk_b4: changed 183 / 6000
+[D] L14H3_self_b4: changed 447 / 6000
+[D] both_b4: changed 472 / 6000
+[D] H1H3_meanswap_Csel: changed 501 / 6000
+[D] ctrl_heads_s0_H19H16: changed 208 / 6000
+[D] ctrl_heads_s1_H11H13: changed 152 / 6000
+[D] ctrl_heads_s2_H7H19: changed 193 / 6000
+[D] ctrl_randkey_H1_b2_s0: changed 53 / 6000
+[D] ctrl_randkey_H3_b2_s0: changed 38 / 6000
+[D] ctrl_randkey_H1_b2_s1: changed 46 / 6000
+[D] ctrl_randkey_H3_b2_s1: changed 46 / 6000
+[D] ctrl_randkey_H1_b2_s2: changed 46 / 6000
+[D] ctrl_randkey_H3_b2_s2: changed 38 / 6000
+done in 4.6 min

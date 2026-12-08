@@ -1,0 +1,9 @@
+Stockfish: 1710 unique evaluations
+    stockfish: 1710 evals in 82s
+  condition  changed  changed_frac  delta_mean  delta_median  worse_100cp_frac  better_100cp_frac  cp_per_position
+random30_s0      170         0.028     -11.047           0.0             0.100              0.065           -0.313
+random30_s1      196         0.033       2.760           0.0             0.056              0.092            0.090
+random30_s2      271         0.045       9.598           0.0             0.022              0.077            0.434
+      top10      106         0.018      -6.415           0.0             0.075              0.075           -0.113
+      top30      185         0.031       2.957           0.0             0.065              0.092            0.091
+done in 1.4 min

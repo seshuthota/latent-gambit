@@ -1,0 +1,54 @@
+Using device: cpu
+n=1680  mean M 0.9  dM +0.042 (+4.5%)  dgap -1.038
+[validate] mean brake effect +1.201 -> +1.182; corr(dM, d_brake_effect) = 0.576
+     section                    item      value  coupled_mean  rest_mean  difference  cohen_d  mannwhitney_p  n_coupled  n_rest
+distribution                    mean     0.0421           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                      sd     0.1807           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                     min    -0.9594           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                     q10    -0.1142           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                     q25    -0.0180           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                  median     0.0050           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                     q75     0.1049           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                     q90     0.2557           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                     max     1.2040           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution                    skew     0.5937           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution         excess_kurtosis     5.1706           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution           frac_negative     0.4113           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution       frac_below_-10pct     0.1071           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution       frac_below_-25pct     0.0304           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution          corr_dM_Mclean    -0.1727           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution            corr_dM_dgap    -0.0619           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution mean_brake_effect_clean     1.2010           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution   mean_brake_effect_cut     1.1825           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+distribution  corr_dM_d_brake_effect     0.5756           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+     compare                  rating  1695.3524     1695.3524  1786.9040    -91.5516  -0.2265         0.0001      420.0  1260.0
+     compare                  pv_len     4.5810        4.5810     4.6381     -0.0571  -0.0361         0.8339      420.0  1260.0
+     compare                 M_clean     1.1196        1.1196     0.8634      0.2562   0.6832         0.0000      420.0  1260.0
+     compare               gap_clean    -0.9130       -0.9130    -0.6867     -0.2263  -0.3400         0.0000      420.0  1260.0
+     compare                    dgap    -1.4915       -1.4915    -0.8863     -0.6052  -0.5067         0.0000      420.0  1260.0
+     compare          d_brake_effect    -0.2686       -0.2686     0.0648     -0.3334  -0.9521         0.0000      420.0  1260.0
+     compare              share_king     0.2444        0.2444     0.2523     -0.0079  -0.0536         0.2429      420.0  1260.0
+     compare           share_capture     0.2448        0.2448     0.2093      0.0355   0.2380         0.0000      420.0  1260.0
+     compare             share_other     0.5108        0.5108     0.5384     -0.0276  -0.1237         0.0000      420.0  1260.0
+     compare              is_capture     0.8833        0.8833     0.7587      0.1246   0.3084         0.0000      420.0  1260.0
+     compare                is_check     0.7310        0.7310     0.6524      0.0786   0.1677         0.0030      420.0  1260.0
+         gmm                   bic_1  -967.1602           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+         gmm                   bic_2 -2043.4948           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+         gmm                   bic_3 -2170.5601           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+         gmm     delta_bic_2_minus_1 -1076.3346           NaN        NaN         NaN      NaN            NaN        NaN     NaN
+
+themes (largest coupled-vs-rest differences)
+           theme  n_coupled  n_rest  frac_coupled  frac_rest  difference
+      sacrifice        327     723         0.779      0.574       0.205
+           mate        185     379         0.440      0.301       0.140
+     middlegame        247     618         0.588      0.490       0.098
+        mateIn3         69     131         0.164      0.104       0.060
+        mateIn2         98     223         0.233      0.177       0.056
+ kingsideAttack         96     236         0.229      0.187       0.041
+   backRankMate         18      18         0.043      0.014       0.029
+      clearance         23      33         0.055      0.026       0.029
+     attraction        167     467         0.398      0.371       0.027
+        mateIn4         17      22         0.040      0.017       0.023
+           long        215     617         0.512      0.490       0.022
+queensideAttack         11      20         0.026      0.016       0.010
+done in 6.0 min

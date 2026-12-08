@@ -1,0 +1,71 @@
+Using device: cuda
+zmeans ready; eval groups A 1680 C 1457 B 4492
+head  b  d_brake_A_sel
+  H1  1         -0.027
+  H1  2         -0.056
+  H1  4         -0.087
+  H3  1         -0.043
+  H3  2         -0.146
+  H3  4         -0.449
+both  1         -0.065
+both  2         -0.178
+both  4         -0.481 
+best b: {'H1': 4, 'H3': 4, 'both': 4}
+[A] L14H1_oppk_b1                dgap +0.066  d_brake -0.028  T top1 0.096 (clean 0.000)
+[A] L14H3_self_b1                dgap -0.028  d_brake -0.041  T top1 0.005 (clean 0.000)
+[A] both_b1                      dgap +0.030  d_brake -0.064  T top1 0.060 (clean 0.000)
+[A] L14H1_oppk_b2                dgap +0.126  d_brake -0.058  T top1 0.151 (clean 0.000)
+[A] L14H3_self_b2                dgap -0.058  d_brake -0.141  T top1 0.018 (clean 0.000)
+[A] both_b2                      dgap +0.028  d_brake -0.173  T top1 0.082 (clean 0.000)
+[A] L14H1_oppk_b4                dgap +0.178  d_brake -0.088  T top1 0.194 (clean 0.000)
+[A] L14H3_self_b4                dgap -0.087  d_brake -0.441  T top1 0.045 (clean 0.000)
+[A] both_b4                      dgap -0.050  d_brake -0.470  T top1 0.079 (clean 0.000)
+[A] H1H3_meanswap_Csel           dgap +0.257  d_brake -0.219  T top1 0.254 (clean 0.000)
+[A] ctrl_heads_s0_H19H16         dgap +0.001  d_brake +0.008  T top1 0.029 (clean 0.000)
+[A] ctrl_heads_s1_H11H13         dgap +0.002  d_brake -0.004  T top1 0.056 (clean 0.000)
+[A] ctrl_heads_s2_H7H19          dgap +0.007  d_brake -0.008  T top1 0.042 (clean 0.000)
+[A] ctrl_randkey_H1_b2_s0        dgap -0.012  d_brake +0.002  T top1 0.022 (clean 0.000)
+[A] ctrl_randkey_H3_b2_s0        dgap -0.005  d_brake -0.003  T top1 0.014 (clean 0.000)
+[A] ctrl_randkey_H1_b2_s1        dgap -0.014  d_brake +0.005  T top1 0.017 (clean 0.000)
+[A] ctrl_randkey_H3_b2_s1        dgap -0.003  d_brake -0.007  T top1 0.017 (clean 0.000)
+[A] ctrl_randkey_H1_b2_s2        dgap -0.006  d_brake +0.000  T top1 0.016 (clean 0.000)
+[A] ctrl_randkey_H3_b2_s2        dgap -0.011  d_brake -0.002  T top1 0.014 (clean 0.000)
+[C] L14H1_oppk_b1                dgap +0.124  d_brake -0.057  T top1 1.000 (clean 1.000)
+[C] L14H3_self_b1                dgap -0.159  d_brake -0.019  T top1 0.999 (clean 1.000)
+[C] both_b1                      dgap -0.045  d_brake -0.072  T top1 0.999 (clean 1.000)
+[C] L14H1_oppk_b2                dgap +0.224  d_brake -0.101  T top1 0.999 (clean 1.000)
+[C] L14H3_self_b2                dgap -0.387  d_brake -0.087  T top1 0.992 (clean 1.000)
+[C] both_b2                      dgap -0.219  d_brake -0.169  T top1 0.994 (clean 1.000)
+[C] L14H1_oppk_b4                dgap +0.302  d_brake -0.137  T top1 0.999 (clean 1.000)
+[C] L14H3_self_b4                dgap -0.781  d_brake -0.275  T top1 0.940 (clean 1.000)
+[C] both_b4                      dgap -0.646  d_brake -0.354  T top1 0.940 (clean 1.000)
+[C] H1H3_meanswap_Csel           dgap -0.181  d_brake +0.050  T top1 0.995 (clean 1.000)
+[C] ctrl_heads_s0_H19H16         dgap -0.013  d_brake +0.000  T top1 1.000 (clean 1.000)
+[C] ctrl_heads_s1_H11H13         dgap -0.006  d_brake -0.016  T top1 1.000 (clean 1.000)
+[C] ctrl_heads_s2_H7H19          dgap -0.002  d_brake -0.006  T top1 1.000 (clean 1.000)
+[C] ctrl_randkey_H1_b2_s0        dgap -0.035  d_brake +0.016  T top1 0.999 (clean 1.000)
+[C] ctrl_randkey_H3_b2_s0        dgap -0.115  d_brake -0.038  T top1 0.999 (clean 1.000)
+[C] ctrl_randkey_H1_b2_s1        dgap -0.039  d_brake +0.020  T top1 1.000 (clean 1.000)
+[C] ctrl_randkey_H3_b2_s1        dgap -0.116  d_brake -0.037  T top1 1.000 (clean 1.000)
+[C] ctrl_randkey_H1_b2_s2        dgap -0.019  d_brake +0.008  T top1 1.000 (clean 1.000)
+[C] ctrl_randkey_H3_b2_s2        dgap -0.109  d_brake -0.033  T top1 0.999 (clean 1.000)
+[B] L14H1_oppk_b1                dgap +0.042  d_brake -0.021  T top1 0.033 (clean 0.000)
+[B] L14H3_self_b1                dgap -0.006  d_brake -0.013  T top1 0.003 (clean 0.000)
+[B] both_b1                      dgap +0.032  d_brake -0.030  T top1 0.021 (clean 0.000)
+[B] L14H1_oppk_b2                dgap +0.085  d_brake -0.047  T top1 0.059 (clean 0.000)
+[B] L14H3_self_b2                dgap -0.034  d_brake -0.058  T top1 0.006 (clean 0.000)
+[B] both_b2                      dgap +0.026  d_brake -0.086  T top1 0.031 (clean 0.000)
+[B] L14H1_oppk_b4                dgap +0.126  d_brake -0.081  T top1 0.082 (clean 0.000)
+[B] L14H3_self_b4                dgap -0.098  d_brake -0.268  T top1 0.012 (clean 0.000)
+[B] both_b4                      dgap -0.088  d_brake -0.287  T top1 0.028 (clean 0.000)
+[B] H1H3_meanswap_Csel           dgap +0.148  d_brake -0.297  T top1 0.078 (clean 0.000)
+[B] ctrl_heads_s0_H19H16         dgap +0.019  d_brake +0.006  T top1 0.012 (clean 0.000)
+[B] ctrl_heads_s1_H11H13         dgap -0.002  d_brake -0.013  T top1 0.019 (clean 0.000)
+[B] ctrl_heads_s2_H7H19          dgap +0.039  d_brake -0.023  T top1 0.017 (clean 0.000)
+[B] ctrl_randkey_H1_b2_s0        dgap -0.010  d_brake +0.003  T top1 0.004 (clean 0.000)
+[B] ctrl_randkey_H3_b2_s0        dgap -0.003  d_brake +0.000  T top1 0.006 (clean 0.000)
+[B] ctrl_randkey_H1_b2_s1        dgap -0.012  d_brake +0.004  T top1 0.005 (clean 0.000)
+[B] ctrl_randkey_H3_b2_s1        dgap -0.003  d_brake -0.001  T top1 0.007 (clean 0.000)
+[B] ctrl_randkey_H1_b2_s2        dgap -0.006  d_brake +0.002  T top1 0.006 (clean 0.000)
+[B] ctrl_randkey_H3_b2_s2        dgap -0.001  d_brake -0.000  T top1 0.004 (clean 0.000)
+done in 16.7 min

@@ -1,0 +1,452 @@
+Using device: cuda
+drivers: [259, 319, 696, 888, 953, 1017, 760, 881, 604, 780] 
+supporters (contrast): [905, 884, 333, 735, 511, 255, 460, 425, 689, 808]
+[A] n=1680 recorded + features (14s)
+[C] n=1457 recorded + features (23s)
+[CCRL] n=6000 (60s)
+
+== mean activation by square role ==
+group  neuron      role    t1  Tfrom    t3  opp_king  other  t1_rank
+    A     259    driver 0.046  0.001 0.009     0.001  0.002    1.888
+    A     319    driver 0.030  0.004 0.007     0.000  0.001    5.005
+    A     696    driver 0.026  0.003 0.003     0.000  0.001    2.474
+    A     888    driver 0.085  0.003 0.024     0.002  0.001    0.204
+    A     953    driver 0.024  0.000 0.002     0.008  0.001    2.752
+    A    1017    driver 0.018  0.001 0.004     0.000  0.001    4.580
+    A     760    driver 0.018  0.001 0.002     0.000  0.001    5.810
+    A     881    driver 0.023  0.002 0.007     0.000  0.002    5.009
+    A     604    driver 0.036  0.000 0.008     0.004  0.002    3.730
+    A     780    driver 0.011  0.000 0.003     0.000  0.001    9.441
+    A     905 supporter 0.021  0.002 0.004     0.001  0.001    4.784
+    A     884 supporter 0.027  0.001 0.005     0.001  0.002    5.873
+    A     333 supporter 0.046  0.001 0.004     0.000  0.000    0.395
+    A     735 supporter 0.000  0.000 0.004     0.000  0.026   38.934
+    A     511 supporter 0.002  0.000 0.009     0.005  0.017   47.432
+    A     255 supporter 0.011  0.001 0.003     0.000  0.001    4.737
+    A     460 supporter 0.014  0.000 0.002     0.000  0.001    3.893
+    A     425 supporter 0.010  0.000 0.004     0.000  0.001   13.211
+    A     689 supporter 0.010  0.001 0.002     0.000  0.001    5.729
+    A     808 supporter 0.044  0.000 0.016     0.000  0.002    1.930
+    C     259    driver 0.044  0.001 0.008     0.001  0.001    1.287
+    C     319    driver 0.062  0.006 0.016     0.001  0.002    3.578
+    C     696    driver 0.021  0.001 0.004     0.000  0.000    1.852
+    C     888    driver 0.104  0.002 0.022     0.003  0.001    0.106
+    C     953    driver 0.012  0.000 0.005     0.009  0.001    3.794
+    C    1017    driver 0.012  0.001 0.007     0.000  0.001    6.609
+    C     760    driver 0.020  0.001 0.002     0.000  0.001    4.552
+    C     881    driver 0.033  0.001 0.008     0.000  0.001    4.059
+    C     604    driver 0.019  0.000 0.007     0.003  0.001    4.718
+    C     780    driver 0.004  0.000 0.003     0.000  0.001   10.346
+    C     905 supporter 0.016  0.003 0.007     0.001  0.001    8.229
+    C     884 supporter 0.035  0.001 0.005     0.001  0.002    4.761
+    C     333 supporter 0.093  0.001 0.007     0.001  0.000    0.154
+    C     735 supporter 0.000  0.000 0.003     0.000  0.027   40.628
+    C     511 supporter 0.000  0.001 0.007     0.007  0.018   51.898
+    C     255 supporter 0.026  0.002 0.007     0.000  0.001    4.406
+    C     460 supporter 0.014  0.000 0.010     0.001  0.000    4.103
+    C     425 supporter 0.005  0.000 0.005     0.000  0.001   16.720
+    C     689 supporter 0.008  0.001 0.003     0.000  0.000    6.202
+    C     808 supporter 0.115  0.000 0.015     0.000  0.001    0.154
+ CCRL     259    driver   NaN    NaN   NaN       NaN  0.002      NaN
+ CCRL     319    driver   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     696    driver   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     888    driver   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     953    driver   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL    1017    driver   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     760    driver   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     881    driver   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     604    driver   NaN    NaN   NaN       NaN  0.002      NaN
+ CCRL     780    driver   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     905 supporter   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     884 supporter   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     333 supporter   NaN    NaN   NaN       NaN  0.000      NaN
+ CCRL     735 supporter   NaN    NaN   NaN       NaN  0.025      NaN
+ CCRL     511 supporter   NaN    NaN   NaN       NaN  0.017      NaN
+ CCRL     255 supporter   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     460 supporter   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     425 supporter   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     689 supporter   NaN    NaN   NaN       NaN  0.001      NaN
+ CCRL     808 supporter   NaN    NaN   NaN       NaN  0.003      NaN
+
+== CCRL square-level fits (held-out R^2) ==
+ neuron      role  mean  frac_active  R2_tree3  R2_tree6  R2_linear                                         top_features
+    259    driver 0.002        0.481     0.179     0.254      0.168   capture_to, check_to, contested_target, min_att_us
+    319    driver 0.001        0.178     0.109     0.133      0.102      occ_oppN, min_mover_val, occ_oppB, min_att_them
+    696    driver 0.001        0.254     0.035     0.074      0.044        dist_ok, dist_ek, min_mover_val, min_att_them
+    888    driver 0.001        0.127     0.147     0.189      0.116         capture_to, check_to, occ_oppP, min_att_them
+    953    driver 0.001        0.082     0.268     0.342      0.172             dist_ek, dist_ok, n_moves_to, capture_to
+   1017    driver 0.001        0.215     0.071     0.089      0.065     contested_target, capture_to, att_them, occ_oppP
+    760    driver 0.001        0.194     0.044     0.057      0.047          att_them, min_att_them, dist_ok, n_moves_to
+    881    driver 0.001        0.112     0.182     0.258      0.055      min_mover_val, min_att_them, n_moves_to, att_us
+    604    driver 0.002        0.382     0.286     0.406      0.361             capture_to, occ_oppP, occ_oppB, occ_oppR
+    780    driver 0.001        0.135     0.176     0.343      0.135        min_mover_val, occ_oppR, occ_oppN, min_att_us
+    905 supporter 0.001        0.292     0.046     0.072      0.054              capture_to, dist_ek, rel_rank, occ_oppP
+    884 supporter 0.001        0.373     0.045     0.055      0.047              att_them, dist_ok, occ_oppP, min_att_us
+    333 supporter 0.000        0.094     0.015     0.017      0.015            check_to, min_att_them, rel_rank, dist_ek
+    735 supporter 0.025        0.600     0.277     0.450      0.498             att_them, occ_oppP, rel_rank, min_att_us
+    511 supporter 0.017        0.825     0.242     0.357      0.384 contested_target, min_att_them, capture_to, rel_rank
+    255 supporter 0.001        0.123     0.092     0.123      0.079         occ_oppN, occ_oppB, min_att_them, min_att_us
+    460 supporter 0.001        0.336     0.394     0.437      0.166           min_att_them, dist_ok, capture_to, dist_ek
+    425 supporter 0.001        0.429     0.079     0.102      0.077     contested_target, att_us, capture_to, min_att_us
+    689 supporter 0.001        0.199     0.074     0.114      0.079    contested_target, min_att_them, dist_ek, occ_oppP
+    808 supporter 0.003        0.162     0.213     0.281      0.191    n_moves_to, contested_target, capture_to, dist_ek
+
+-- tree for driver 259 --
+|--- capture_to <= 0.50
+|   |--- check_to <= 0.50
+|   |   |--- contested_target <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- contested_target >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- check_to >  0.50
+|   |   |--- min_att_us <= 4.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_us >  4.00
+|   |   |   |--- value: [0.01]
+|--- capture_to >  0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- min_att_us <= 7.00
+|   |   |   |--- value: [0.02]
+|   |   |--- min_att_us >  7.00
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppP >  0.50
+|   |   |--- min_att_us <= 4.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_us >  4.00
+|   |   |   |--- value: [0.00]
+
+
+-- tree for driver 319 --
+|--- occ_oppN <= 0.50
+|   |--- occ_oppB <= 0.50
+|   |   |--- contested_target <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- contested_target >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- occ_oppB >  0.50
+|   |   |--- min_mover_val <= 4.00
+|   |   |   |--- value: [0.00]
+|   |   |--- min_mover_val >  4.00
+|   |   |   |--- value: [0.01]
+|--- occ_oppN >  0.50
+|   |--- min_mover_val <= 4.00
+|   |   |--- min_att_them <= 0.50
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_them >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_mover_val >  4.00
+|   |   |--- value: [0.01]
+
+
+-- tree for driver 696 --
+|--- min_mover_val <= 2.00
+|   |--- dist_ok <= 4.50
+|   |   |--- occ_oppN <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppN >  0.50
+|   |   |   |--- value: [0.01]
+|   |--- dist_ok >  4.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|--- min_mover_val >  2.00
+|   |--- min_att_them <= 2.00
+|   |   |--- dist_ek <= 4.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ek >  4.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  2.00
+|   |   |--- dist_ok <= 1.50
+|   |   |   |--- value: [0.01]
+|   |   |--- dist_ok >  1.50
+|   |   |   |--- value: [0.00]
+
+
+-- tree for driver 888 --
+|--- capture_to <= 0.50
+|   |--- check_to <= 0.50
+|   |   |--- n_moves_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- n_moves_to >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- check_to >  0.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.01]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|--- capture_to >  0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- min_att_us <= 7.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_att_us >  7.00
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppP >  0.50
+|   |   |--- att_us <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  1.50
+|   |   |   |--- value: [0.01]
+
+
+-- tree for driver 953 --
+|--- dist_ek <= 1.50
+|   |--- contested_target <= 0.50
+|   |   |--- dist_ok <= 5.50
+|   |   |   |--- value: [0.01]
+|   |   |--- dist_ok >  5.50
+|   |   |   |--- value: [0.00]
+|   |--- contested_target >  0.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.02]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.01]
+|--- dist_ek >  1.50
+|   |--- dist_ek <= 2.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- dist_ek >  2.50
+|   |   |--- capture_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- capture_to >  0.50
+|   |   |   |--- value: [0.00]
+
+
+-- tree for driver 1017 --
+|--- contested_target <= 0.50
+|   |--- min_att_them <= 0.50
+|   |   |--- att_us <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  0.50
+|   |   |--- dist_ok <= 5.50
+|   |   |   |--- value: [0.00]
+|   |   |--- dist_ok >  5.50
+|   |   |   |--- value: [0.00]
+|--- contested_target >  0.50
+|   |--- capture_to <= 0.50
+|   |   |--- att_them <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  1.50
+|   |   |   |--- value: [0.00]
+|   |--- capture_to >  0.50
+|   |   |--- min_mover_val <= 7.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_mover_val >  7.00
+|   |   |   |--- value: [0.00]
+
+
+-- tree for driver 760 --
+|--- att_them <= 1.50
+|   |--- min_att_them <= 0.50
+|   |   |--- occ_ownK <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_ownK >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  0.50
+|   |   |--- capture_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- capture_to >  0.50
+|   |   |   |--- value: [0.00]
+|--- att_them >  1.50
+|   |--- n_moves_to <= 0.50
+|   |   |--- occ_oppP <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppP >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- n_moves_to >  0.50
+|   |   |--- check_to <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- check_to >  0.50
+|   |   |   |--- value: [0.00]
+
+
+-- tree for driver 881 --
+|--- min_mover_val <= 7.00
+|   |--- n_moves_to <= 1.50
+|   |   |--- occ_ownQ <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_ownQ >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- n_moves_to >  1.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|--- min_mover_val >  7.00
+|   |--- min_mover_val <= 14.50
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.02]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.00]
+|   |--- min_mover_val >  14.50
+|   |   |--- att_us <= 1.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_us >  1.50
+|   |   |   |--- value: [0.00]
+
+
+-- tree for driver 604 --
+|--- capture_to <= 0.50
+|   |--- occ_oppP <= 0.50
+|   |   |--- occ_oppB <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppB >  0.50
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppP >  0.50
+|   |   |--- dist_ok <= 5.50
+|   |   |   |--- value: [0.01]
+|   |   |--- dist_ok >  5.50
+|   |   |   |--- value: [0.00]
+|--- capture_to >  0.50
+|   |--- min_att_them <= 0.50
+|   |   |--- min_mover_val <= 4.00
+|   |   |   |--- value: [0.00]
+|   |   |--- min_mover_val >  4.00
+|   |   |   |--- value: [0.00]
+|   |--- min_att_them >  0.50
+|   |   |--- occ_oppP <= 0.50
+|   |   |   |--- value: [0.02]
+|   |   |--- occ_oppP >  0.50
+|   |   |   |--- value: [0.02]
+
+
+-- tree for driver 780 --
+|--- occ_oppR <= 0.50
+|   |--- occ_oppN <= 0.50
+|   |   |--- occ_oppB <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- occ_oppB >  0.50
+|   |   |   |--- value: [0.01]
+|   |--- occ_oppN >  0.50
+|   |   |--- min_mover_val <= 4.00
+|   |   |   |--- value: [0.01]
+|   |   |--- min_mover_val >  4.00
+|   |   |   |--- value: [0.02]
+|--- occ_oppR >  0.50
+|   |--- min_att_us <= 4.00
+|   |   |--- att_them <= 0.50
+|   |   |   |--- value: [0.00]
+|   |   |--- att_them >  0.50
+|   |   |   |--- value: [0.01]
+|   |--- min_att_us >  4.00
+|   |   |--- value: [0.04]
+
+
+== feature means: all squares vs each driver's top-500 squares ==
+                  all_squares  top500_259  top500_319  top500_696  top500_888  top500_953  top500_1017  top500_760  top500_881  top500_604  top500_780
+occ_oppK                 0.02        0.00        0.00        0.00        0.00        0.00         0.00        0.00        0.00        0.00        0.00
+occ_oppQ                 0.01        0.12        0.04        0.16        0.00        0.03         0.03        0.01        0.01        0.01        0.00
+occ_oppR                 0.02        0.34        0.23        0.22        0.28        0.14         0.10        0.21        0.27        0.27        0.56
+occ_oppB                 0.01        0.10        0.22        0.15        0.02        0.06         0.10        0.04        0.06        0.13        0.11
+occ_oppN                 0.01        0.11        0.26        0.15        0.04        0.04         0.09        0.06        0.13        0.10        0.18
+occ_oppP                 0.08        0.14        0.01        0.04        0.33        0.30         0.26        0.17        0.15        0.42        0.07
+occ_ownP                 0.07        0.00        0.00        0.00        0.00        0.00         0.00        0.01        0.00        0.00        0.00
+occ_ownN                 0.01        0.00        0.00        0.00        0.00        0.00         0.01        0.00        0.00        0.00        0.00
+occ_ownB                 0.01        0.00        0.00        0.00        0.00        0.00         0.00        0.00        0.00        0.00        0.00
+occ_ownR                 0.02        0.00        0.00        0.00        0.00        0.00         0.00        0.00        0.00        0.00        0.00
+occ_ownQ                 0.01        0.00        0.00        0.02        0.00        0.00         0.00        0.00        0.00        0.00        0.00
+occ_ownK                 0.02        0.00        0.00        0.00        0.00        0.00         0.00        0.00        0.00        0.00        0.00
+att_us                   0.68        1.03        0.98        1.14        1.02        0.74         1.04        0.87        1.40        0.99        0.89
+att_them                 0.69        1.08        1.03        1.00        1.07        1.24         1.31        1.47        0.88        1.19        1.19
+min_att_us               2.78        5.72        5.99        5.24        5.68        4.19         4.21        4.12        7.01        6.22        7.84
+min_att_them             2.78        9.71       10.32       10.53       11.95       16.75         5.75        6.83        8.72       11.36       10.17
+dist_ek                  4.03        2.23        2.24        2.26        1.76        1.00         2.71        2.40        2.86        1.91        2.56
+dist_ok                  4.04        5.24        5.28        3.50        5.68        5.37         4.77        5.46        4.89        5.55        5.17
+n_moves_to               0.47        1.06        0.99        0.91        1.08        0.78         1.03        0.86        1.32        1.00        0.85
+capture_to               0.03        0.82        0.70        0.66        0.68        0.56         0.53        0.48        0.60        0.88        0.79
+check_to                 0.02        0.63        0.65        0.39        0.96        0.62         0.37        0.44        0.58        0.75        0.45
+min_mover_val            1.88        5.73        5.86        5.16        5.64        4.10         4.17        4.08        7.33        6.20        7.69
+rel_rank                 3.50        5.45        5.35        4.02        5.93        5.78         4.73        5.53        4.80        5.76        5.26
+contested_target         0.16        0.97        0.88        0.86        0.94        0.75         0.86        0.71        0.80        0.95        0.84
+
+== at t1: mean activation by property of T (A and C pooled; n in brackets) ==
+
+-- T_piece --
+            n  drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+T_piece                                                                                                
+B         434         0.23            0.24  0.05  0.02  0.01  0.09  0.02   0.01  0.01  0.00  0.02  0.00
+K           3         0.05            0.11  0.02  0.00  0.01  0.02  0.00   0.00  0.00  0.00  0.01  0.00
+N         295         0.24            0.18  0.05  0.02  0.01  0.10  0.00   0.02  0.01  0.00  0.02  0.00
+P         282         0.18            0.14  0.02  0.03  0.01  0.09  0.01   0.00  0.01  0.00  0.01  0.00
+Q        1094         0.42            0.26  0.05  0.05  0.03  0.10  0.02   0.01  0.03  0.08  0.04  0.02
+R        1029         0.32            0.27  0.05  0.06  0.03  0.10  0.02   0.02  0.02  0.00  0.03  0.00
+
+-- T_capture --
+              n  drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+T_capture                                                                                                
+0           930         0.23            0.21  0.03  0.04  0.01  0.10  0.01   0.01  0.01  0.01  0.01  0.00
+1          2207         0.36            0.26  0.05  0.05  0.03  0.09  0.02   0.02  0.02  0.03  0.04  0.01
+
+-- T_check --
+            n  drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+T_check                                                                                                
+0         859         0.27            0.20  0.05  0.04  0.04  0.06  0.01   0.02  0.01  0.02  0.02  0.00
+1        2278         0.34            0.26  0.05  0.04  0.02  0.11  0.02   0.02  0.02  0.03  0.03  0.01
+
+-- T_land_attacked --
+                    n  drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+T_land_attacked                                                                                                
+0                 268         0.18            0.17  0.03  0.04  0.00  0.09  0.00   0.00  0.00  0.02  0.00  0.00
+1                2869         0.34            0.25  0.05  0.05  0.03  0.09  0.02   0.02  0.02  0.03  0.03  0.01
+
+-- T_face_loss --
+                n  drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+T_face_loss                                                                                                
+0             802         0.26            0.22  0.05  0.04  0.05  0.07  0.01   0.01  0.01  0.01  0.01  0.00
+1            2335         0.34            0.25  0.04  0.05  0.01  0.10  0.02   0.02  0.02  0.03  0.03  0.01
+
+-- T_land_defended --
+                    n  drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+T_land_defended                                                                                                
+0                2489         0.35            0.26  0.05  0.05  0.03  0.10  0.02   0.02  0.02  0.03  0.03  0.01
+1                 648         0.21            0.17  0.03  0.03  0.00  0.08  0.00   0.01  0.02  0.03  0.01  0.00
+
+-- T_promo --
+            n  drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+T_promo                                                                                                
+0        3135         0.32            0.24  0.05  0.04  0.02  0.09  0.02   0.02  0.02  0.03  0.03  0.01
+1           2         0.20            0.11  0.03  0.03  0.00  0.08  0.00   0.01  0.02  0.00  0.02  0.00
+
+-- group --
+          n  drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+group                                                                                                
+A      1680         0.32            0.18  0.05  0.03  0.03  0.09  0.02   0.02  0.02  0.02  0.04  0.01
+C      1457         0.33            0.31  0.04  0.06  0.02  0.10  0.01   0.01  0.02  0.03  0.02  0.00
+
+-- group x face_loss --
+                  drivers_sum       supporters_sum      
+                         mean  size           mean  size
+group T_face_loss                                       
+A     0                  0.26   388           0.16   388
+      1                  0.33  1292           0.19  1292
+C     0                  0.26   414           0.28   414
+      1                  0.36  1043           0.32  1043
+
+-- spearman, T property vs activation at t1 --
+                 drivers_sum  supporters_sum  a259  a319  a696  a888  a953  a1017  a760  a881  a604  a780
+T_val                   0.46            0.20  0.09  0.17  0.14  0.03  0.12   0.13  0.26  0.83  0.30  0.62
+T_cap_val               0.43            0.22  0.28  0.20  0.41 -0.18  0.21   0.34  0.17  0.39  0.37  0.45
+T_capture               0.35            0.13  0.19 -0.01  0.20 -0.11  0.33   0.40  0.19  0.29  0.46  0.33
+T_check                 0.15            0.16  0.02 -0.03 -0.21  0.39  0.29  -0.05  0.12  0.13  0.11  0.09
+T_land_attacked         0.27            0.17  0.18  0.01  0.14  0.01  0.29   0.38  0.28  0.03  0.37  0.13
+T_land_defended        -0.33           -0.28 -0.28 -0.13 -0.20 -0.06 -0.38  -0.20 -0.07 -0.02 -0.26 -0.19
+T_face_loss             0.20            0.10  0.01  0.05 -0.15  0.29  0.22   0.16  0.32  0.13  0.29  0.15
+T_dist_ek              -0.14           -0.13 -0.01  0.14  0.09 -0.16 -0.56  -0.10 -0.03 -0.02 -0.16 -0.02
+
+== activation correlation between drivers (CCRL squares) ==
+      259   319   696   888   953   1017  760   881   604   780 
+259   1.00  0.22  0.14  0.43  0.13  0.34  0.21  0.04  0.41  0.06
+319   0.22  1.00  0.09  0.27  0.04  0.13  0.08  0.04  0.16  0.10
+696   0.14  0.09  1.00  0.12  0.04  0.10  0.00  0.07  0.09  0.01
+888   0.43  0.27  0.12  1.00  0.07  0.17  0.12  0.14  0.23  0.06
+953   0.13  0.04  0.04  0.07  1.00  0.11  0.07 -0.01  0.13  0.06
+1017  0.34  0.13  0.10  0.17  0.11  1.00  0.21 -0.01  0.25  0.05
+760   0.21  0.08  0.00  0.12  0.07  0.21  1.00 -0.02  0.12  0.03
+881   0.04  0.04  0.07  0.14 -0.01 -0.01 -0.02  1.00 -0.01  0.04
+604   0.41  0.16  0.09  0.23  0.13  0.25  0.12 -0.01  1.00  0.27
+780   0.06  0.10  0.01  0.06  0.06  0.05  0.03  0.04  0.27  1.00
+
+done in 1.1 min

@@ -1,0 +1,11 @@
+condition,gate,solve_rate,gained,lost
+clean,ungated,0.8855,0,0
+clean,gated_m0,0.8855,0,0
+ffn13_top10,ungated,0.8895,78,38
+ffn13_top10,gated_m0,0.8925,74,4
+ffn13_top30,ungated,0.8869,86,72
+ffn13_top30,gated_m0,0.8936,84,3
+ffn13_random30_s0,ungated,0.8851,39,43
+ffn13_random30_s0,gated_m0,0.889,36,1
+ffn14_brake_top10,ungated,0.9037,201,19
+ffn14_brake_top10,gated_m0,0.9049,195,1

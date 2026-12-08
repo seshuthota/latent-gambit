@@ -1,0 +1,12 @@
+/target
+/artifacts
+/leela-logit-lens
+# large binaries and generated files
+*.pt
+*.npy
+*.safetensors
+*.pyc
+__pycache__/
+node_modules/
+web/dist/
+research/d1/cache/
