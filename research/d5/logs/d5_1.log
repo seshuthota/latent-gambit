@@ -103,3 +103,11 @@ Using device: cuda
     analyse 49500/50000
     analyse 50000/50000
 network pass done (37.1 min)
+    stockfish: 30553 evals in 2390s
+            n  disagree  policy   tie  value
+src                                         
+ccrl    20000   0.36905    1343  4736   1302
+human   20000   0.27430     906  3493   1087
+puzzle  10000   0.24670      81    64   2322
+puzzle first-move: P correct 0.730, V correct 0.955
+done 76.9 min

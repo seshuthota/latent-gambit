@@ -29,13 +29,19 @@ def mcnemar(a, b):
     return n01, n10, p
 
 
-def probe_score(gate, rt, ra, df):
-    R = rt if gate["site"] == "tok" else ra
-    X = R[:, gate["li"]].float().numpy()
-    if gate["kind"] == "resid+margins":
-        src = pd.get_dummies(pd.Categorical(df.src, categories=gate["src_levels"])).values.astype(float)
-        X = np.column_stack([X, -(df.lp_P - df.lp_V).values, (df.q_V - df.q_P).values, df.brake_P.values, src])
-    return gate["model"].predict_proba(X)[:, 1]
+def resid_probe(census, ra, fit_idx, layer_i=4, Cr=0.1):
+    """Source-free residual probe: square-averaged encoder14/ln2 (best residual site on the D5.3 choose split)."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    y = (census.winner.iloc[fit_idx] == "value").astype(int).values
+    return make_pipeline(StandardScaler(), LogisticRegression(C=Cr, max_iter=3000)).fit(ra[fit_idx, layer_i].float().numpy(), y)
+
+
+def scores(kind, model, ra, df):
+    if kind == "value_margin":
+        return (df.q_V - df.q_P).values
+    return model.predict_proba(ra[:, 4].float().numpy())[:, 1]
 
 
 def main():
@@ -43,14 +49,17 @@ def main():
     gate = pickle.load(open(C.RES / "d5_3_best_probe.pkl", "rb"))
     census = pd.read_pickle(C.RES / "d5_census.pkl").reset_index(drop=True)
     rt_c = torch.load(C.RES / "d5_resid_tok.pt"); ra_c = torch.load(C.RES / "d5_resid_avg.pt")
-    # threshold on the choose split
+    # two source-free gates; thresholds on the D5.3 choose split (max total cp gain of switching to V)
+    probe = resid_probe(census, ra_c, gate["fit_idx"])
     ch = census.iloc[gate["choose_idx"]]
-    s_ch = probe_score(gate, rt_c[gate["choose_idx"]], ra_c[gate["choose_idx"]], ch)
     stake = ch.cp_stake.clip(-1000, 1000).values
-    thrs = np.quantile(s_ch, np.linspace(0, 1, 41))
-    gains = [stake[s_ch > t].sum() for t in thrs]
-    thr = float(thrs[int(np.argmax(gains))])
-    print(f"gate: {gate['kind']} {gate['site']} L{gate['layer']}, threshold {thr:.3f} (choose-split gain {max(gains):.0f} cp)", flush=True)
+    thr = {}
+    for kind in ("value_margin", "resid"):
+        s_ch = scores(kind, probe, ra_c[gate["choose_idx"]], ch)
+        thrs = np.quantile(s_ch, np.linspace(0, 1, 41))
+        gains = [stake[s_ch > t].sum() for t in thrs]
+        thr[kind] = float(thrs[int(np.argmax(gains))])
+        print(f"gate {kind}: threshold {thr[kind]:.4f} (choose-split gain {max(gains):.0f} cp)", flush=True)
 
     out = C.RES / "d5_4_eval.pkl"
     if not out.exists():
@@ -76,7 +85,8 @@ def main():
         df.insert(0, "set", [s for s, _, _, _ in sets]); df.insert(1, "id", [i for _, i, _, _ in sets])
         df["solution"] = [t for _, _, _, t in sets]
         df["src"] = np.where(df.set == "ccrl", "ccrl", "puzzle")
-        df["gate_score"] = probe_score(gate, rt, ra, df)
+        df["score_value_margin"] = scores("value_margin", probe, ra, df)
+        df["score_resid"] = scores("resid", probe, ra, df)
         del model; torch.cuda.empty_cache()
         cc = df[df.set == "ccrl"]
         jobs = set()
@@ -90,18 +100,20 @@ def main():
     df = pd.read_pickle(out)
     print(f"eval rows {len(df)} ({(time.time() - t0) / 60:.1f} min)", flush=True)
 
-    def decide(rule, t=thr):
-        if rule == "always_P": return df.P
-        if rule == "always_V": return df.V
-        if rule == "P4": return df.P4
-        return np.where((df.P != df.V) & (df.gate_score > t), df.V, df.P)
+    def decide(rule, t=None):
+        if rule == "always_P": return df.P.values
+        if rule == "always_V": return df.V.values
+        if rule == "P4": return df.P4.values
+        kind = rule.replace("gate_", "")
+        t = thr[kind] if t is None else t
+        return np.where((df.P != df.V) & (df[f"score_{kind}"] > t), df.V, df.P)
 
     def cp_of(dec):
         # cp for the decided move on CCRL rows: decided move is one of P / V / P4
         return np.where(dec == df.P, df.sf_P, np.where(dec == df.V, df.sf_V, df.sf_P4))
 
     rows = []
-    rules = ["always_P", "always_V", "P4", "gate"]
+    rules = ["always_P", "always_V", "P4", "gate_value_margin", "gate_resid"]
     solved = {}
     for rule in rules:
         dec = decide(rule)
@@ -114,7 +126,7 @@ def main():
         r["ccrl_changed_vs_P"] = float((dec[m] != df.P[m]).mean())
         r["ccrl_cost_cp_per_pos"] = float(np.nanmean(np.clip(df.sf_P[m] - cp_of(dec)[m], -1000, 1000)))
         rows.append(r)
-    for rule in ("always_V", "P4", "gate"):
+    for rule in ("always_V", "P4", "gate_value_margin", "gate_resid"):
         for s in ("ten", "fresh"):
             for ref in ("always_P", "always_V"):
                 if ref == rule: continue
@@ -123,17 +135,19 @@ def main():
     S = pd.DataFrame(rows); S.to_csv(C.RES / "d5_4_summary.csv", index=False)
     print(S.round(4).to_string(index=False))
     fr = []
-    for t in np.quantile(df.gate_score[df.P != df.V], np.linspace(0, 1, 21)):
-        dec = decide("gate", t)
+    for kind in ("value_margin", "resid"):
+      for t in np.quantile(df[f"score_{kind}"][df.P != df.V], np.linspace(0, 1, 21)):
+        dec = decide(f"gate_{kind}", t)
         m = (df.set == "ccrl").values
-        fr.append({"thr": t, "solve_ten": (dec[df.set == "ten"] == df.solution[df.set == "ten"]).mean(),
+        fr.append({"gate": kind, "thr": t, "solve_ten": (dec[df.set == "ten"] == df.solution[df.set == "ten"]).mean(),
                    "solve_fresh": (dec[df.set == "fresh"] == df.solution[df.set == "fresh"]).mean(),
                    "ccrl_cost": float(np.nanmean(np.clip(df.sf_P[m] - cp_of(dec)[m], -1000, 1000)))})
     F = pd.DataFrame(fr); F.to_csv(C.RES / "d5_4_frontier.csv", index=False)
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(5.5, 4))
-    ax.plot(F.ccrl_cost, F.solve_fresh, "o-", label="gate (threshold sweep)", ms=3)
-    for r in rows[:4]:
+    for kind in ("value_margin", "resid"):
+        q = F[F.gate == kind]; ax.plot(q.ccrl_cost, q.solve_fresh, "o-", label=f"gate {kind} (sweep)", ms=3)
+    for r in rows[:5]:
         ax.plot(r["ccrl_cost_cp_per_pos"], r["solve_fresh"], "s", label=r["rule"])
     ax.set_xlabel("CCRL cost vs always-P (cp / position)"); ax.set_ylabel("first-move solve, fresh hard puzzles")
     ax.legend(fontsize=7); fig.tight_layout(); (C.D5 / "figs").mkdir(exist_ok=True); fig.savefig(C.D5 / "figs" / "d5_gate_frontier.png", dpi=120)

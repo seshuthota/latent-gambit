@@ -1,0 +1,20 @@
+rule,solve_ten,solve_fresh,ccrl_changed_vs_P,ccrl_cost_cp_per_pos,gain_cases,loss_cases,p
+always_P,0.9151,0.7336,0.0,0.0,,,
+always_V,0.9716,0.9628,0.35533333333333333,3.8186666666666667,,,
+P4,0.9732,0.976,0.35633333333333334,4.314,,,
+gate_value_margin,0.9724,0.961,0.091,-0.24066666666666667,,,
+gate_resid,0.9713,0.9614,0.22333333333333333,1.245,,,
+mcnemar always_V vs always_P [ten],,,,,675.0,110.0,6.630406608291492e-100
+mcnemar always_V vs always_P [fresh],,,,,1158.0,12.0,0.0
+mcnemar P4 vs always_P [ten],,,,,692.0,111.0,2.3021023126580995e-103
+mcnemar P4 vs always_V [ten],,,,,17.0,1.0,0.00014495849609375
+mcnemar P4 vs always_P [fresh],,,,,1225.0,13.0,0.0
+mcnemar P4 vs always_V [fresh],,,,,68.0,2.0,4.211447813748381e-18
+mcnemar gate_value_margin vs always_P [ten],,,,,634.0,61.0,4.039072342750136e-121
+mcnemar gate_value_margin vs always_V [ten],,,,,49.0,41.0,0.46079247271897156
+mcnemar gate_value_margin vs always_P [fresh],,,,,1145.0,8.0,0.0
+mcnemar gate_value_margin vs always_V [fresh],,,,,4.0,13.0,0.049041748046875
+mcnemar gate_resid vs always_P [ten],,,,,649.0,87.0,3.9843407365782946e-107
+mcnemar gate_resid vs always_V [ten],,,,,23.0,26.0,0.7754496546815659
+mcnemar gate_resid vs always_P [fresh],,,,,1151.0,12.0,0.0
+mcnemar gate_resid vs always_V [fresh],,,,,0.0,7.0,0.015625

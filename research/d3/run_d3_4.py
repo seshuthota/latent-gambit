@@ -25,10 +25,15 @@ D1R = C4.ROOT / "research/d1/results"
 TARGETS = ["BT3-768x15x24h", "t3-512x15x16h"]
 
 
-def fit_map(Xs, Ys, lam_rel=1e-3):
-    X = torch.cat([Xs, torch.ones(len(Xs), 1)], 1).to(DEV).double(); Y = Ys.to(DEV).double()
-    G = X.T @ X; lam = lam_rel * torch.trace(G) / G.shape[0]
-    W = torch.linalg.solve(G + lam * torch.eye(G.shape[0], device=DEV, dtype=G.dtype), X.T @ Y)
+def fit_map(Xs, Ys, lam_rel=1e-3, chunk=20000):
+    """Ridge with a bias column; normal equations accumulated in chunks (fits in little GPU memory)."""
+    d = Xs.shape[1] + 1
+    G = torch.zeros(d, d, dtype=torch.float64, device=DEV); B = torch.zeros(d, Ys.shape[1], dtype=torch.float64, device=DEV)
+    for i in range(0, len(Xs), chunk):
+        X = torch.cat([Xs[i:i + chunk], torch.ones(len(Xs[i:i + chunk]), 1)], 1).to(DEV).double()
+        G += X.T @ X; B += X.T @ Ys[i:i + chunk].to(DEV).double()
+    lam = lam_rel * torch.trace(G) / d
+    W = torch.linalg.solve(G + lam * torch.eye(d, device=DEV, dtype=G.dtype), B)
     return W.float()
 
 
@@ -107,11 +112,16 @@ def main():
     del src_model; torch.cuda.empty_cache()
     print(f"source pass done ({(time.time() - t0) / 60:.1f} min)", flush=True)
 
-    tr_rows, tp_rows = [], []
+    f_tr, f_tp = RES / "d3_4_transfer.csv", RES / "d3_4_transplant.csv"
+    tr_rows = pd.read_csv(f_tr).to_dict("records") if f_tr.exists() else []
+    tp_rows = pd.read_csv(f_tp).to_dict("records") if f_tp.exists() else []
     for tgt in TARGETS:
+        if any(r["target"] == tgt for r in tp_rows):
+            continue
         Y = torch.load(RES / f"acts_{tgt}.pt").float()
         W = fit_map(Xa[tok_train], Y[tok_train])
-        pred = apply_map(W, Xa[~tok_train].to(DEV)).cpu(); yt = Y[~tok_train]
+        Xh = Xa[~tok_train]
+        pred = torch.cat([apply_map(W, Xh[i:i + 20000].to(DEV)).cpu() for i in range(0, len(Xh), 20000)]); yt = Y[~tok_train]
         ss_res = ((pred - yt) ** 2).sum(0); ss_tot = ((yt - yt.mean(0)) ** 2).sum(0)
         r2_unit = 1 - ss_res / ss_tot.clamp(min=1e-9)
         r2_total = (1 - ss_res.sum() / ss_tot.sum()).item()
@@ -151,9 +161,8 @@ def main():
                  "lost_by_random": ((s0 == 1) & (sr == 0)).sum().item(), "gained_by_random": ((s0 == 0) & (sr == 1)).sum().item()}
             tp_rows.append(r); print(r, flush=True)
             del mapped
-        del model; torch.cuda.empty_cache()
-    pd.DataFrame(tr_rows).to_csv(RES / "d3_4_transfer.csv", index=False)
-    pd.DataFrame(tp_rows).to_csv(RES / "d3_4_transplant.csv", index=False)
+        del model, W; torch.cuda.empty_cache()
+        pd.DataFrame(tr_rows).to_csv(f_tr, index=False); pd.DataFrame(tp_rows).to_csv(f_tp, index=False)
     print(f"done {(time.time() - t0) / 60:.1f} min", flush=True)
 
 

@@ -1,0 +1,27 @@
+{'probe': 'arbiter', 'site': 'tok', 'layer': 5, 'C': 0.003, 'auc_choose': 0.6620558942255999, 'auc_test': 0.6843729945976453, 'auc_test_ccrl': 0.6315144782008004, 'auc_test_human': 0.5153397662754283, 'auc_test_puzzle': 0.5631720430107527, 'source_probe_auc_test': 0.8580677826367482}
+{'probe': 'arbiter', 'site': 'tok', 'layer': 9, 'C': 0.001, 'auc_choose': 0.6581490391186682, 'auc_test': 0.6793836673205321, 'auc_test_ccrl': 0.595180105114729, 'auc_test_human': 0.4910252819716373, 'auc_test_puzzle': 0.5443548387096774, 'source_probe_auc_test': 0.8901758190551294}
+{'probe': 'arbiter', 'site': 'tok', 'layer': 12, 'C': 0.001, 'auc_choose': 0.6724984737067512, 'auc_test': 0.6818663838812301, 'auc_test_ccrl': 0.6179264766625362, 'auc_test_human': 0.5195152379255035, 'auc_test_puzzle': 0.44731182795698926, 'source_probe_auc_test': 0.8877182056061366}
+{'probe': 'arbiter', 'site': 'tok', 'layer': 13, 'C': 0.003, 'auc_choose': 0.6982541027673748, 'auc_test': 0.6983624538615231, 'auc_test_ccrl': 0.633109715278668, 'auc_test_human': 0.526924154085088, 'auc_test_puzzle': 0.42983870967741933, 'source_probe_auc_test': 0.9164837085095706}
+{'probe': 'arbiter', 'site': 'tok', 'layer': 14, 'C': 1.0, 'auc_choose': 0.7158748166170052, 'auc_test': 0.7248326271282867, 'auc_test_ccrl': 0.5763221239442237, 'auc_test_human': 0.603635715558724, 'auc_test_puzzle': 0.710752688172043, 'source_probe_auc_test': 0.941216664277009}
+{'probe': 'arbiter', 'site': 'avg', 'layer': 5, 'C': 0.001, 'auc_choose': 0.6997758399168967, 'auc_test': 0.7259272070235165, 'auc_test_ccrl': 0.597971770000997, 'auc_test_human': 0.5109606130814471, 'auc_test_puzzle': 0.5408602150537634, 'source_probe_auc_test': 0.9468823930030827}
+{'probe': 'arbiter', 'site': 'avg', 'layer': 9, 'C': 0.001, 'auc_choose': 0.7006255524270341, 'auc_test': 0.7240657385114624, 'auc_test_ccrl': 0.5749120483128943, 'auc_test_human': 0.5225450008911068, 'auc_test_puzzle': 0.4634408602150537, 'source_probe_auc_test': 0.9564305684995341}
+{'probe': 'arbiter', 'site': 'avg', 'layer': 12, 'C': 0.001, 'auc_choose': 0.7014798210364215, 'auc_test': 0.7443848734064874, 'auc_test_ccrl': 0.5919041718298225, 'auc_test_human': 0.5442370853171067, 'auc_test_puzzle': 0.4793010752688172, 'source_probe_auc_test': 0.9719984407484407}
+{'probe': 'arbiter', 'site': 'avg', 'layer': 13, 'C': 0.001, 'auc_choose': 0.71758335383578, 'auc_test': 0.7425893982768901, 'auc_test_ccrl': 0.5700978507029013, 'auc_test_human': 0.5526389490032334, 'auc_test_puzzle': 0.42043010752688176, 'source_probe_auc_test': 0.9748951537744642}
+{'probe': 'arbiter', 'site': 'avg', 'layer': 14, 'C': 0.1, 'auc_choose': 0.7397966157294771, 'auc_test': 0.7456159913343863, 'auc_test_ccrl': 0.5462689968522554, 'auc_test_human': 0.585915421238893, 'auc_test_puzzle': 0.6685483870967742, 'source_probe_auc_test': 0.9793119130403615}
+                          probe site  layer     C  auc_choose  auc_test  auc_test_ccrl  auc_test_human  auc_test_puzzle  source_probe_auc_test
+                        arbiter  tok      5 0.003       0.662     0.684          0.632           0.515            0.563                  0.858
+                        arbiter  tok      9 0.001       0.658     0.679          0.595           0.491            0.544                  0.890
+                        arbiter  tok     12 0.001       0.672     0.682          0.618           0.520            0.447                  0.888
+                        arbiter  tok     13 0.003       0.698     0.698          0.633           0.527            0.430                  0.916
+                        arbiter  tok     14 1.000       0.716     0.725          0.576           0.604            0.711                  0.941
+                        arbiter  avg      5 0.001       0.700     0.726          0.598           0.511            0.541                  0.947
+                        arbiter  avg      9 0.001       0.701     0.724          0.575           0.523            0.463                  0.956
+                        arbiter  avg     12 0.001       0.701     0.744          0.592           0.544            0.479                  0.972
+                        arbiter  avg     13 0.001       0.718     0.743          0.570           0.553            0.420                  0.975
+                        arbiter  avg     14 0.100       0.740     0.746          0.546           0.586            0.669                  0.979
+                  policy_margin    -     -1   NaN         NaN     0.583          0.653           0.647            0.531                    NaN
+                   value_margin    -     -1   NaN         NaN     0.820          0.675           0.659            0.958                    NaN
+                        brake_P    -     -1   NaN         NaN     0.489          0.546           0.535            0.358                    NaN
+margins+brake+source (logistic)    -     -1   NaN       0.837     0.838          0.717           0.693            0.927                    NaN
+     residual avg L14 + margins  avg     14   NaN       0.828     0.831          0.696           0.685            0.915                    NaN
+d5_23 finished

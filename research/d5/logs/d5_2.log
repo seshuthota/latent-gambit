@@ -1,0 +1,62 @@
+         factor      level     n  disagree_rate  n_disagree  value_wins  policy_wins   tie  value_share_of_decided  mean_abs_cp_stake  net_cp_value_minus_policy
+            src       ccrl 20000          0.369        7381       0.176        0.182 0.642                   0.492             58.023                     -8.772
+            src      human 20000          0.274        5486       0.198        0.165 0.637                   0.545             43.176                      2.015
+            src     puzzle 10000          0.247        2467       0.941        0.033 0.026                   0.966            695.806                    675.012
+         type_P    capture  8514          0.200        1700       0.434        0.176 0.390                   0.712            218.956                    162.517
+         type_P   castling  1006          0.345         347       0.124        0.104 0.772                   0.544             38.836                     11.112
+         type_P      check  6346          0.149         945       0.412        0.187 0.401                   0.687            298.852                    201.597
+         type_P  pawn_push  7802          0.356        2776       0.240        0.145 0.615                   0.624             89.056                     51.291
+         type_P  promotion    69          0.493          34       0.147        0.206 0.647                   0.417            104.618                    -19.088
+         type_P      quiet 22675          0.410        9294       0.295        0.147 0.558                   0.667            147.641                    100.075
+         type_P  sacrifice  3588          0.066         238       0.542        0.181 0.277                   0.750            380.769                    290.282
+         type_V    capture  8250          0.174        1436       0.366        0.206 0.428                   0.640            124.789                     50.534
+         type_V   castling   883          0.254         224       0.129        0.098 0.772                   0.569             22.674                      2.629
+         type_V      check  7012          0.230        1611       0.578        0.112 0.310                   0.837            418.109                    371.408
+         type_V  pawn_push  7597          0.338        2571       0.178        0.167 0.655                   0.516             46.817                      6.028
+         type_V  promotion    56          0.375          21       0.286        0.143 0.571                   0.667            113.667                     14.619
+         type_V      quiet 21491          0.377        8110       0.187        0.167 0.646                   0.527             53.515                     -2.152
+         type_V  sacrifice  4711          0.289        1361       0.916        0.029 0.054                   0.969            710.564                    691.926
+          phase    endgame 10753          0.385        4137       0.215        0.161 0.624                   0.571            105.448                     35.723
+          phase middlegame 22147          0.293        6490       0.450        0.160 0.390                   0.737            261.867                    208.365
+          phase    opening 17100          0.275        4707       0.192        0.132 0.676                   0.592             52.249                     23.685
+king_danger_bin          0 22460          0.304        6829       0.261        0.137 0.602                   0.656            111.959                     78.872
+king_danger_bin        1-2 18583          0.298        5541       0.360        0.155 0.485                   0.699            186.429                    139.064
+king_danger_bin         3+  8957          0.331        2964       0.314        0.181 0.505                   0.634            197.071                    102.022
+        mat_bin      ahead  2972          0.410        1220       0.193        0.247 0.560                   0.439             74.298                    -15.532
+        mat_bin     behind  9446          0.249        2352       0.516        0.176 0.308                   0.746            376.905                    290.636
+        mat_bin      level 37582          0.313       11762       0.277        0.137 0.585                   0.669            119.415                     80.508
+
+share of decided disagreements won by value, by source x type of P:
+ type_P  capture  castling  check  pawn_push  promotion  quiet  sacrifice
+src                                                                     
+ccrl       0.53      0.44   0.40       0.51       0.36   0.49       0.52
+human      0.58      0.49   0.39       0.55        NaN   0.55       0.50
+puzzle     0.98      0.91   0.94       0.98       1.00   0.97       0.93
+   model    n  base_rate_value  cv_auc
+logistic 7041            0.669   0.751
+     gbt 7041            0.669   0.750
+src_ccrl           -0.491
+src_human          -0.405
+type_P_check       -0.119
+type_V_pawn_push   -0.112
+type_V_quiet       -0.112
+phase_endgame      -0.069
+type_V_capture     -0.067
+npm                -0.063
+king_danger        -0.044
+type_P_sacrifice   -0.030
+type_P_castling    -0.022
+type_P_promotion   -0.021
+type_V_castling    -0.013
+type_V_check       -0.009
+mat_imb            -0.004
+type_V_promotion    0.012
+type_P_quiet        0.016
+phase_middlegame    0.029
+type_P_pawn_push    0.033
+phase_opening       0.035
+in_check            0.047
+type_P_capture      0.058
+n_legal             0.076
+type_V_sacrifice    0.305
+src_puzzle          0.886

@@ -1,0 +1,64 @@
+gate value_margin: threshold 0.0522 (choose-split gain 345543 cp)
+gate resid: threshold 0.4753 (choose-split gain 340756 cp)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    analyse 500/18000
+    analyse 1000/18000
+    analyse 1500/18000
+    analyse 2000/18000
+    analyse 2500/18000
+    analyse 3000/18000
+    analyse 3500/18000
+    analyse 4000/18000
+    analyse 4500/18000
+    analyse 5000/18000
+    analyse 5500/18000
+    analyse 6000/18000
+    analyse 6500/18000
+    analyse 7000/18000
+    analyse 7500/18000
+    analyse 8000/18000
+    analyse 8500/18000
+    analyse 9000/18000
+    analyse 9500/18000
+    analyse 10000/18000
+    analyse 10500/18000
+    analyse 11000/18000
+    analyse 11500/18000
+    analyse 12000/18000
+    analyse 12500/18000
+    analyse 13000/18000
+    analyse 13500/18000
+    analyse 14000/18000
+    analyse 14500/18000
+    analyse 15000/18000
+    analyse 15500/18000
+    analyse 16000/18000
+    analyse 16500/18000
+    analyse 17000/18000
+    analyse 17500/18000
+    analyse 18000/18000
+    stockfish: 4072 evals in 236s
+eval rows 18000 (13.4 min)
+                                         rule  solve_ten  solve_fresh  ccrl_changed_vs_P  ccrl_cost_cp_per_pos  gain_cases  loss_cases      p
+                                     always_P     0.9151       0.7336             0.0000                0.0000         NaN         NaN    NaN
+                                     always_V     0.9716       0.9628             0.3553                3.8187         NaN         NaN    NaN
+                                           P4     0.9732       0.9760             0.3563                4.3140         NaN         NaN    NaN
+                            gate_value_margin     0.9724       0.9610             0.0910               -0.2407         NaN         NaN    NaN
+                                   gate_resid     0.9713       0.9614             0.2233                1.2450         NaN         NaN    NaN
+           mcnemar always_V vs always_P [ten]        NaN          NaN                NaN                   NaN       675.0       110.0 0.0000
+         mcnemar always_V vs always_P [fresh]        NaN          NaN                NaN                   NaN      1158.0        12.0 0.0000
+                 mcnemar P4 vs always_P [ten]        NaN          NaN                NaN                   NaN       692.0       111.0 0.0000
+                 mcnemar P4 vs always_V [ten]        NaN          NaN                NaN                   NaN        17.0         1.0 0.0001
+               mcnemar P4 vs always_P [fresh]        NaN          NaN                NaN                   NaN      1225.0        13.0 0.0000
+               mcnemar P4 vs always_V [fresh]        NaN          NaN                NaN                   NaN        68.0         2.0 0.0000
+  mcnemar gate_value_margin vs always_P [ten]        NaN          NaN                NaN                   NaN       634.0        61.0 0.0000
+  mcnemar gate_value_margin vs always_V [ten]        NaN          NaN                NaN                   NaN        49.0        41.0 0.4608
+mcnemar gate_value_margin vs always_P [fresh]        NaN          NaN                NaN                   NaN      1145.0         8.0 0.0000
+mcnemar gate_value_margin vs always_V [fresh]        NaN          NaN                NaN                   NaN         4.0        13.0 0.0490
+         mcnemar gate_resid vs always_P [ten]        NaN          NaN                NaN                   NaN       649.0        87.0 0.0000
+         mcnemar gate_resid vs always_V [ten]        NaN          NaN                NaN                   NaN        23.0        26.0 0.7754
+       mcnemar gate_resid vs always_P [fresh]        NaN          NaN                NaN                   NaN      1151.0        12.0 0.0000
+       mcnemar gate_resid vs always_V [fresh]        NaN          NaN                NaN                   NaN         0.0         7.0 0.0156
+done 13.4 min
