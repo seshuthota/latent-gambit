@@ -1,0 +1,37 @@
+{
+ "n": 2000,
+ "ref": {
+  "arch": "bt3",
+  "solve1_full": 0.7450000047683716,
+  "solve1_pen": 0.6514999866485596,
+  "nA": 195,
+  "nC": 1490
+ },
+ "converted_with_lnfix": {
+  "arch": "alpha",
+  "top1_full_agree": 1.0,
+  "top1_pen_agree": 1.0,
+  "max_abs_full_logit_diff": 0.001983851194381714,
+  "solve1_full": 0.7450000047683716,
+  "solve1_pen": 0.6514999866485596,
+  "nA": 195,
+  "nC": 1490,
+  "A_jaccard_vs_ref": 1.0,
+  "C_jaccard_vs_ref": 1.0,
+  "lastffn_act_corr": 0.9999984502792358
+ },
+ "converted_without_lnfix": {
+  "arch": "alpha",
+  "top1_full_agree": 1.0,
+  "top1_pen_agree": 0.9739999771118164,
+  "max_abs_full_logit_diff": 0.001983851194381714,
+  "solve1_full": 0.7450000047683716,
+  "solve1_pen": 0.6600000262260437,
+  "nA": 202,
+  "nC": 1490,
+  "A_jaccard_vs_ref": 0.9271844625473022,
+  "C_jaccard_vs_ref": 1.0,
+  "lastffn_act_corr": 0.9999984502792358
+ },
+ "seconds": 45
+}
