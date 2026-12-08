@@ -1,0 +1,15 @@
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+source pass done (2.1 min)
+Using device: cuda
+{'target': 'BT3-768x15x24h', 'set': 'ccrl', 'n': 1000, 'r2_tokens_total': 0.6907104253768921, 'r2_unit_median': 0.47288161516189575, 'agree_mapped': 0.871999979019165, 'agree_mean': 0.7820000052452087, 'agree_shuffled': 0.5630000233650208, 'agree_t82_policy': 0.8309999704360962}
+{'target': 'BT3-768x15x24h', 'set': 'puzzle', 'n': 1000, 'r2_tokens_total': 0.6907104253768921, 'r2_unit_median': 0.47288161516189575, 'agree_mapped': 0.9419999718666077, 'agree_mean': 0.9150000214576721, 'agree_shuffled': 0.8299999833106995, 'agree_t82_policy': 0.824999988079071}
+{'target': 'BT3-768x15x24h', 'group': 'T82_A1', 'n': 1397, 'solve_clean': 0.6005726456642151, 'solve_brake_transplant': 0.6306370496749878, 'solve_random30_transplant': 0.5969935655593872, 'solve_full_mapped': 0.5984252095222473, 't82_solve': 0.0, 'lost_by_brake': 10, 'gained_by_brake': 52, 'lost_by_random': 16, 'gained_by_random': 11}
+{'target': 'BT3-768x15x24h', 'group': 'T82_C1', 'n': 1397, 'solve_clean': 0.9871152639389038, 'solve_brake_transplant': 0.9878310561180115, 'solve_random30_transplant': 0.9878310561180115, 'solve_full_mapped': 0.9957050681114197, 't82_solve': 1.0, 'lost_by_brake': 3, 'gained_by_brake': 4, 'lost_by_random': 0, 'gained_by_random': 1}
+Using device: cuda
+{'target': 't3-512x15x16h', 'set': 'ccrl', 'n': 1000, 'r2_tokens_total': 0.6807516813278198, 'r2_unit_median': 0.5382643938064575, 'agree_mapped': 0.8450000286102295, 'agree_mean': 0.5730000138282776, 'agree_shuffled': 0.3190000057220459, 'agree_t82_policy': 0.8389999866485596}
+{'target': 't3-512x15x16h', 'set': 'puzzle', 'n': 1000, 'r2_tokens_total': 0.6807516813278198, 'r2_unit_median': 0.5382643938064575, 'agree_mapped': 0.9070000052452087, 'agree_mean': 0.753000020980835, 'agree_shuffled': 0.6269999742507935, 'agree_t82_policy': 0.8569999933242798}
+{'target': 't3-512x15x16h', 'group': 'T82_A1', 'n': 1397, 'solve_clean': 0.468861848115921, 'solve_brake_transplant': 0.526843249797821, 'solve_random30_transplant': 0.4695776700973511, 'solve_full_mapped': 0.42448103427886963, 't82_solve': 0.0, 'lost_by_brake': 11, 'gained_by_brake': 92, 'lost_by_random': 13, 'gained_by_random': 14}
+{'target': 't3-512x15x16h', 'group': 'T82_C1', 'n': 1397, 'solve_clean': 0.9685039520263672, 'solve_brake_transplant': 0.9763779640197754, 'solve_random30_transplant': 0.9685039520263672, 'solve_full_mapped': 0.9863994121551514, 't82_solve': 1.0, 'lost_by_brake': 1, 'gained_by_brake': 12, 'lost_by_random': 2, 'gained_by_random': 2}
+done 4.8 min

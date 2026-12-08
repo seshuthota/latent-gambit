@@ -78,3 +78,43 @@ nets' matched units):
   attention policy head (moves are scored from-square × to-square), so their universality may reflect the
   policy-head interface rather than shared chess *concepts*.
 - Labels were written from the statistics above (`d3_cluster_features.csv`), not inspected position by position.
+
+## D3.4 Cross-network transfer (2026-12-09) — activations transfer; brake transplant does not transfer forgetting
+
+Ridge map (bias, λ = 10⁻³·tr/d) from T82 last-FFN hidden to the target's, fit on D3.1 tokens of 80% of positions
+(split by position, seed 0). `results/d3_4_transfer.csv`, `d3_4_transplant.csv`. (A first run ran out of GPU memory
+in the T3 fit; the fit is now chunked and resumable.)
+
+Top-1 agreement with the target's clean policy when its whole last-FFN hidden layer is replaced:
+
+| target, set | token R² (held-out) | median per-unit R² | by mapped T82 | by per-square mean | by mapped T82 from a shuffled position | *(T82's own policy)* |
+|---|---|---|---|---|---|---|
+| BT3, CCRL | 0.691 | 0.473 | **0.872** | 0.782 | 0.563 | 0.831 |
+| BT3, puzzles | | | **0.942** | 0.915 | 0.830 | 0.825 |
+| T3, CCRL | 0.681 | 0.538 | **0.845** | 0.573 | 0.319 | 0.839 |
+| T3, puzzles | | | **0.907** | 0.753 | 0.627 | 0.857 |
+
+- **Function transfers through a linear map.** BT3 / T3 running on T82's mapped last-FFN activations agree
+  with their own clean policy far more than with a per-square mean (T3 CCRL: 0.85 vs 0.57) or with mapped
+  activations from another position (0.32). They agree slightly more than T82's own policy does (0.87 vs
+  0.83). The last-layer representation is largely shared up to a linear change of basis.
+
+**Brake transplant.** Only the target's own brake units (its D1 Exp 30 top-30) are replaced by the mapped T82 values,
+on T82's forgotten (A1, n = 1,397) and solved (C1, n = 1,397) puzzles:
+
+| target | group | target solves (clean) | brake transplanted | 30 random units transplanted | gained / lost (brake) | gained / lost (random) |
+|---|---|---|---|---|---|---|
+| BT3 | T82-A1 | 0.601 | **0.631** | 0.597 | 52 / 10 | 11 / 16 |
+| BT3 | T82-C1 | 0.987 | 0.988 | 0.988 | 4 / 3 | 1 / 0 |
+| T3 | T82-A1 | 0.469 | **0.527** | 0.470 | 92 / 11 | 14 / 13 |
+| T3 | T82-C1 | 0.969 | 0.976 | 0.969 | 12 / 1 | 2 / 2 |
+
+- **The transplant does not make the target forget what T82 forgets; it does the opposite.** The targets
+  solve *more* of T82's forgotten puzzles (+3.0 pp BT3, +5.8 pp T3), with no cost on solved ones. Random-unit
+  transplants change nothing.
+- Likely reason: a ridge map regresses towards the mean and underpredicts the brake units' large,
+  sparse activations, so a transplant partially *releases* the target's brake. The brake units are
+  matched in function (they are the units that respond), but their magnitudes do not transfer linearly. A
+  per-unit-calibrated map (or a transplant of z-scored activations) is the follow-up.
+- So T82's forgetting is not carried by a linearly transferable signal in the brake units. This is
+  consistent with D3.3: the brake units are not especially universal.
