@@ -1,12 +1,12 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Draft v0.2, 2026-12-10. Internal review copy. Not for distribution."
+date: "Draft v0.3, 2026-12-10. Internal review copy. Not for distribution."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
 
-*Draft v0.2 (2026-12-10). Internal review copy; not for distribution. Authors: [to be added]. Changes from v0.1
-are listed at the end.*
+*Draft v0.3 (2026-12-10). Internal review copy; not for distribution. Authors: [to be added]. Changes from v0.1
+and v0.2 are listed at the end.*
 
 ## Abstract
 
@@ -24,7 +24,8 @@ the override. We call this the *brake*.
 
 **Other networks.** Five other Lc0 networks, including the one Sandmann et al. used, have a functionally
 equivalent brake: 30 units, mostly local to the target square, move-specific and capture-selective. Each network
-builds it from different units, and its strength varies.
+builds it from different units, and its strength varies. On Sandmann et al.'s network we also replicate the brake's
+causal drivers and its near-independence from look-ahead.
 
 **What the brake knows.** It encodes the statistics of sacrifices that fail in real games, especially those that
 fail *quickly*.
@@ -43,6 +44,8 @@ move among the policy's top 5 only when its value margin exceeds 0.05.
 - It raises full-solution puzzle accuracy by 5–11 points on a standard 10k set and by 12–31 points on fresh hard
   puzzles.
 - It changes 9–13% of moves in engine-game positions, at a cost indistinguishable from zero.
+- In 400 no-search games per network it beats the plain policy by +97 Elo [72, 123] on the main network and
+  +70 Elo [47, 92] on Sandmann et al.'s.
 
 ---
 
@@ -67,8 +70,9 @@ Our contributions:
    to the same token as the look-ahead signal, and the two look-ahead heads we tested hardly interact with it.
 2. **Functional equivalence across networks (Section 5).** Five other Lc0 networks, including Sandmann et al.'s,
    have a brake with the same causal signature. It is built from different units and varies in strength. Our
-   multi-network claim is about function. The detailed mechanism (drivers, look-ahead interaction) is
-   characterised on one network.
+   multi-network claim is about function. Beyond that, the causal drivers and the near-independence from
+   look-ahead are replicated on Sandmann et al.'s network with an identical protocol. The finer analyses
+   (why particular puzzles are forgotten) are on the main network only.
 3. **What the prior encodes (Section 6).** The brake is a *game-statistics prior*, not a soundness oracle.
    - It is highly accurate on game sacrifices that fail quickly, less so on those that need deep search, and
      at chance on puzzles at every search depth.
@@ -77,7 +81,8 @@ Our contributions:
 4. **The data sets it (Section 7).** A small amount of puzzle data in fine-tuning rewrites the same units into a
    puzzle detector at small cost in normal play.
 5. **A transferable fix (Section 8).** A confidence-gated value check exploits the complementary blind spots of
-   the policy brake and the value head. It transfers across six networks without retuning.
+   the policy brake and the value head. It transfers across six networks without retuning, and wins games
+   against the plain policy.
 
 Every number in this paper comes from a script and a results file in the accompanying repository (Appendix A).
 
@@ -179,6 +184,7 @@ transfer, and its measured cost.
 - Holding the brake fixed removes only about 8% of their look-ahead effect.
 - So these two pathways act largely independently on the same token.
 - We did not test other look-ahead pathways, so "independent" is a claim about these heads only.
+- Choosing the relay heads afresh on a selection half (D6.5) picks the same two heads and reproduces the 8%.
 
 More mechanism (why particular puzzles are forgotten, Exps 13–27) is in Appendix B.
 
@@ -205,9 +211,24 @@ What the table shows:
   mostly at the target square, push down the move itself far more than anything else, and fire on capture
   targets rather than quiet ones.
 - On Sandmann et al.'s network the brake has the same signature at about half the logit strength.
-- An FFN13 driver population feeding the brake at the target square was found there by a gradient analysis (top
-  10 drivers carry 21% of the driver attribution). Causal driver ablation and the look-ahead interaction have not
-  yet been tested outside the main network.
+
+**The mechanism on Sandmann et al.'s network (D6.5).** We used the same protocol on both networks. Every choice
+was made on a selection half and evaluated on held-out puzzles.
+
+| | main network | t82-swa |
+|---|---|---|
+| top-10 FFN13 drivers zeroed at the target square: brake drop | 29% (random: −2 to 2%) | 47% (random: −1 to 1%) |
+| drivers zeroed: forgotten moves recovered | 9.2% (random 1.7–2.6%) | 12.4% (random 2.2–4.5%) |
+| own look-ahead relay heads (chosen by t1→t3 attention) | L13H3, L12H12 | L12H9, L14H16 |
+| cutting t1→t3 in those heads: Δ(logit T − logit Q) | −0.98 (control cut −0.15) | −0.77 (control cut −0.11) |
+| share of that effect flowing through the brake | 8.1% | 6.7% |
+
+- Both networks have causal FFN13 drivers of the brake.
+- Both have their own look-ahead heads that act on T almost entirely outside the brake.
+- The driver effect on behaviour is modest (3–5× random). Gradient selection on the matched protocol recovers
+  less than the D1 driver analysis did on the main network (Exps 10–12), which used a different selection and
+  population.
+- The held-out sets on t82-swa are small (89 forgotten moves; 83 with a usable third move).
 
 **Different units.**
 - Across networks, about a quarter of last-layer units have a correlated partner in every other network (r > 0.5;
@@ -215,8 +236,20 @@ What the table shows:
 - Brake units have only typical universality: a median percentile of 0.38–0.59.
 - The brake is a convergent function built from network-specific units (details in Appendix C).
 
-**Caveats.** These are first-move definitions, not Sandmann et al.'s full-solution forgotten sets. The held-out
-sets for BT3 (107) and t82-swa (89) are small, so the recovery percentages are approximate.
+**First-move vs full-solution definitions (D6.6).**
+- Exp 30 uses first-move definitions. To check that this choice does not drive the result, we built Sandmann
+  et al.'s full-solution forgotten set on the 10k set: the penultimate readout plays the whole line but the
+  output does not.
+- The two definitions overlap heavily: 81% (main network) and 70% (t82-swa) of full-solution forgotten puzzles
+  are also first-move forgotten.
+- Zeroing the brake restores the *whole line* in:
+  - 49% of full-solution forgotten puzzles on the main network (n = 306; random 30 units: 4–5%);
+  - 28% on t82-swa (n = 53; random: 4–9%).
+- It breaks 0.6% of solved puzzles.
+- These rates are lower than on the hard pool, whose forgotten puzzles are selected harder.
+- On t82-swa our penultimate readout solves only 21% of full lines, so that set is small.
+- The held-out Exp 30 sets for BT3 (107) and t82-swa (89) are also small, so the recovery percentages there are
+  approximate.
 
 ## 6. What the prior knows: game statistics, mostly fast refutations
 
@@ -319,24 +352,38 @@ How to read the table:
 - Full-solution and first-move gains agree within 0.3 points, so the policy's failure is a first-move failure.
 - Always playing V gives the same puzzle gains but changes 35–40% of normal moves at +0.7 to +4.5 cp.
 - For reference, on the main network Sandmann et al.'s steering reaches 92.4% on 10k.
-- The costs are centipawn differences on fixed positions at depth 16, with about 0.3 cp of run-to-run noise. They
-  are not a playing-strength measurement.
+- The costs are centipawn differences on fixed positions at depth 16, with about 0.3 cp of run-to-run noise.
+
+**Playing strength (D6.4).**
+- Setup: the gate player plays the plain policy of the same network, with no search on either side, from 200
+  balanced CCRL starts with colours swapped (400 games per network). All games ended by rule; none needed
+  adjudication.
+
+| network | W / D / L for the gate | score [95% CI] | Elo [95% CI] | gate moves changed |
+|---|---|---|---|---|
+| lc0-original | 175 / 159 / 66 | 0.636 [0.603, 0.670] | **+97** [+72, +123] | 7.7% |
+| t82-swa | 150 / 179 / 71 | 0.599 [0.568, 0.630] | **+70** [+47, +92] | 6.8% |
+
+- The gate is not merely free in normal play: in games it is clearly stronger than the policy it corrects.
+- Two caveats:
+  - The gate spends up to 6 forward passes per move against 1.
+  - Searchless self-play Elo says nothing about Lc0 with MCTS, where the policy is only a prior.
 
 ![Fig. 6. Full-solution solve rate, policy vs gate, and normal-play cost of always-V vs the gate, per network.](figs/f6_gate.png)
 
 ## 9. Limitations
 
 - **Mechanism depth varies by network.** Units, square locality, move specificity and capture selectivity are
-  measured in all six networks. The causal driver ablation and the look-ahead interaction are measured only on
-  the main network, which is not Sandmann et al.'s.
-- **Definitions.** Cross-network forgotten sets use first-move definitions. Sandmann et al. use full-solution
-  ones.
+  measured in all six networks. Drivers and the look-ahead interaction are measured in two networks (main and
+  t82-swa). The analyses of *why particular puzzles* are forgotten (Appendix B) are on the main network only.
+- **Definitions.** Cross-network forgotten sets use first-move definitions. The full-solution check (D6.6) was
+  run on two networks only.
 - **Engine labels.** "Works" is relative to Stockfish at depth 16 and 50 cp. Section 6 tests depths 1–20 and 100
   and 200 cp, but the labels remain engine-relative.
 - **Small sets.** The held-out forgotten sets for BT3 and t82-swa have 107 and 89 moves.
 - **Training dynamics.** The from-scratch evidence is one seed. The fine-tuning uses one learning rate and step
   count.
-- **Cost measure.** Normal-play cost is centipawns on fixed positions, not games.
+- **Playing strength.** Strength is measured in searchless self-play with unequal compute, not under MCTS.
 
 ## 10. Conclusion
 
@@ -364,7 +411,8 @@ All code and results are in the repository under `research/`.
 | 5, App. C | D3 | `d3/` | `d3/RESULTS.md` |
 | 6 | D1 Exp 31, D2.3, D6.1, D6.3a | `d1/run_exp31*.py`, `d2/`, `d6/run_d6_1.py`, `d6/run_d6_3.py` | `d1/RESULTS.md`, `d2/RESULTS.md`, `d6/RESULTS.md` |
 | 7, App. D | D4.1–D4.6 | `d4/` | `d4/RESULTS.md` |
-| 8, App. E | D5, D6.2, D6.3b | `d5/`, `d6/run_d6_2.py`, `d6/run_d6_3.py` | `d5/RESULTS.md`, `d6/RESULTS.md` |
+| 8, App. E | D5, D6.2, D6.3b, D6.4 | `d5/`, `d6/run_d6_2.py`, `d6/run_d6_3.py`, `d6/run_d6_4_match.py` | `d5/RESULTS.md`, `d6/RESULTS.md` |
+| 5 (t82-swa mechanism, definitions) | D6.5, D6.6 | `d6/run_d6_5_mech.py`, `d6/run_d6_6_fullpv.py` | `d6/RESULTS.md` |
 | App. F | D1 fix | `d1_fix/` | `d1_fix/RESULTS.md` |
 
 ## Appendix B. More mechanism on the main network (Exps 13–27)
@@ -442,6 +490,14 @@ All code and results are in the repository under `research/`.
 See `research/LITREVIEW.md`.
 
 ---
+
+### Changes in v0.3
+
+- New experiments from the review:
+  - the gate's playing strength in games (D6.4; +97 and +70 Elo);
+  - drivers and look-ahead independence on Sandmann et al.'s network with a matched protocol (D6.5);
+  - first-move vs full-solution forgotten definitions (D6.6).
+- Updated the abstract, contributions, Sections 4, 5 and 8, and the limitations accordingly.
 
 ### Changes from v0.1
 

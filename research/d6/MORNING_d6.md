@@ -20,3 +20,13 @@ lc0-original only) was applied unchanged to the other four networks.
 
 Files: `RESULTS.md`, `results/d6_1_strata.csv`, `results/d6_2_ci.csv`, `figs/d6_1_depth.png`, `figs/d6_2_nets.png`.
 Logs: `logs/`. Nothing was uploaded.
+
+## Update 2026-12-10 (review follow-ups D6.4–D6.6)
+- **D6.4:** in 400 no-search games per network, the gate beats the plain policy by +97 Elo [72, 123] on
+  lc0-original and +70 [47, 92] on t82-swa, changing about 7% of moves. Caveat: the gate uses up to 6 forward
+  passes per move, against 1 for the policy.
+- **D6.5:** both networks have causal FFN13 drivers (zeroing 10 cuts the brake by 29% / 47%; A recovered 9% / 12%
+  vs about 2–4% random). Each network's own look-ahead relay heads act almost independently of the brake (8% /
+  7% of their effect flows through it). On lc0-original the selection picks the same heads as D1 (L13H3, L12H12).
+- **D6.6:** on the 10k set the full-solution and first-move forgotten sets overlap 70–81%. Brake-off recovers 49%
+  of full-solution forgotten lines on lc0-original (random ~5%) and 28% on t82-swa (n = 53; random 4–9%).

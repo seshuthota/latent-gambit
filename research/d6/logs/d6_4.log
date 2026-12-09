@@ -1,0 +1,31 @@
+200 starts (0.0 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    active 380, done 23/400, 3.1 min
+    active 355, done 49/400, 5.9 min
+    active 312, done 90/400, 8.4 min
+    active 228, done 178/400, 10.5 min
+    active 127, done 280/400, 11.8 min
+    active 57, done 352/400, 12.4 min
+    active 23, done 377/400, 12.7 min
+    active 4, done 396/400, 12.8 min
+    active 1, done 400/400, 12.8 min
+lc0-original: 400 games in 12.8 min
+{'net': 'lc0-original', 'games': 400, 'gate_wins': 175, 'draws': 159, 'gate_losses': 66, 'score': np.float64(0.63625), 'score_lo': np.float64(0.6025), 'score_hi': np.float64(0.67), 'elo': 97.12991734034054, 'elo_lo': 72.24796730176679, 'elo_hi': 123.02434512917564, 'gate_moves_changed': np.float64(0.07746144721233689), 'mean_plies': np.float64(84.1475), 'adjudicated': np.float64(0.0)}
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    active 387, done 13/400, 3.7 min
+    active 367, done 35/400, 7.1 min
+    active 330, done 74/400, 10.3 min
+    active 246, done 159/400, 12.9 min
+    active 144, done 261/400, 14.5 min
+    active 52, done 350/400, 15.3 min
+    active 18, done 382/400, 15.6 min
+    active 5, done 395/400, 15.8 min
+    active 2, done 399/400, 15.8 min
+    active 1, done 400/400, 15.8 min
+t82-swa-7464000: 400 games in 15.8 min
+{'net': 't82-swa-7464000', 'games': 400, 'gate_wins': 150, 'draws': 179, 'gate_losses': 71, 'score': np.float64(0.59875), 'score_lo': np.float64(0.5675), 'score_hi': np.float64(0.6300312499999998), 'elo': 69.53219240387646, 'elo_lo': 47.191901625730935, 'elo_hi': 92.47881962544274, 'gate_moves_changed': np.float64(0.06759625867906123), 'mean_plies': np.float64(87.0325), 'adjudicated': np.float64(0.0)}
+done 28.8 min

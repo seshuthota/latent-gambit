@@ -159,3 +159,86 @@ stratum the value head is ahead there (0.768 vs 0.715 for the brake).
 - The gate ties V_5 on every set (all p ≥ 0.46).
 - CCRL: 8.7% of moves changed, cost +0.06 cp [−1.5, 1.9]. V_5 changes 35.4% at +3.8 cp [1.3, 6.5].
 - The gate transfers to a sixth network: the same gains at no measurable cost in normal play.
+
+## D6.4 — Playing strength of the gate (games, no search) (2026-12-10)
+
+`run_d6_4_match.py`, log `logs/d6_4.log`, results `results/d6_4/*_games.csv` and `results/d6_4_elo.csv`.
+- **Setup.** The gate player (`gate_5_0.05`) plays the plain policy of the same network, with no search on either
+  side. 200 balanced CCRL starts (SF d12 |eval| ≤ 80 cp), each played with colours swapped: 400 games per network.
+- **Endings.** All 800 games ended by rule (mate, repetition, insufficient material or stalemate); none needed
+  adjudication.
+- **Statistics.** CI from a bootstrap over starts.
+
+| network | W / D / L (gate) | score [95% CI] | Elo [95% CI] | gate moves changed | mean plies |
+|---|---|---|---|---|---|
+| lc0-original | 175 / 159 / 66 | 0.636 [0.603, 0.670] | **+97** [+72, +123] | 7.7% | 84 |
+| t82-swa-7464000 | 150 / 179 / 71 | 0.599 [0.568, 0.630] | **+70** [+47, +92] | 6.8% | 87 |
+
+**Reading.**
+- In actual games, not just fixed positions, the gate is clearly *stronger* than the plain policy on both
+  networks, changing only about 7% of its moves.
+- This settles the "centipawn cost on fixed positions is noisy" objection for the no-search setting. The small
+  negative cp costs measured in D6.2 were real improvements, not noise.
+- **Caveats.**
+  - Compute is unequal: the gate uses up to 6 forward passes per move against 1 for the policy.
+  - There is no search. In MCTS play the policy is only a prior, so this does not measure Lc0's real playing
+    strength.
+  - Both players come from the same network, so this is self-play Elo.
+
+## D6.5 — Brake mechanism beyond the main network: drivers and look-ahead (2026-12-10)
+
+`run_d6_5_mech.py`, log `logs/d6_5.log`, results `results/d6_5_mech.csv` and `results/d6_5_heads.csv`.
+- **Protocol.** Identical on both networks. Every choice is made on the Exp 30 A1 selection half (A minus A_ev)
+  and evaluated on A_ev and C_ev.
+- **Drivers.** The top-10 FFN13 units by gradient drive of the brake at t1, zeroed at t1 only.
+- **Relay heads.** The two heads (encoders 11–14) with the highest t1→t3 attention on the selection half.
+
+**Drivers (causal).**
+
+| network | A_ev n | drivers: A_ev recovered | random 10 (×3) | C_ev broken | brake(t1) drop: drivers / random |
+|---|---|---|---|---|---|
+| lc0-original | 699 | **9.2%** | 1.7–2.6% | 1.1% | **29%** / −2 to 2% |
+| t82-swa | 89 | **12.4%** | 2.2–4.5% | 0.6% | **47%** / −1 to 1% |
+
+- Both networks have an FFN13 driver population that causally feeds the brake: zeroing 10 units at one token cuts
+  the brake by 29–47%. Its effect on behaviour is modest, 3–5× random.
+- On lc0-original this gradient-selected set recovers less than D1 Exps 10–12 reported (26.5% of group A). Those
+  experiments used a different selection (mean-replacement attribution) and D1's own group A, which is a different
+  population. The paper should quote this matched protocol for the cross-network comparison.
+
+**Look-ahead relay heads.**
+
+| network | heads chosen (selection half) | n | Δgap from cutting t1→t3 | control cut (other key) | share of effect through brake | brake(t1) change |
+|---|---|---|---|---|---|---|
+| lc0-original | L13H3, L12H12 | 613 | −0.98 | −0.15 | **8.1%** | −1.9% |
+| t82-swa | L12H9, L14H16 | 83 | −0.77 | −0.11 | **6.7%** | −6.7% |
+
+- On lc0-original the selection-half procedure picks the same two heads D1 used, and reproduces D1's "about 8%
+  through the brake".
+- On t82-swa its own relay heads show the same pattern. Cutting them hurts T substantially (5–7× the control),
+  and almost none of that effect passes through the brake.
+- The "two independent signals on one token" finding therefore replicates on Sandmann et al.'s network, for the
+  heads tested.
+
+## D6.6 — First-move vs full-solution forgotten definitions (10k set) (2026-12-10)
+
+`run_d6_6_fullpv.py`, log `logs/d6_6.log`, results `results/d6_6_fullpv.csv`.
+- FP-forgotten (Sandmann-style): the penultimate lens plays the whole solution line but the output does not.
+- FM-forgotten: first move only.
+- Brake = each network's Exp 30 top 30, zeroed on all squares. Random: 3 sets of 30.
+
+| network | lens full-solve | n FP | n FM | FP also FM | brake: FP recovered (full line) | random | brake: FM recovered (first move) | random | solved broken | 10k full solve, brake off |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lc0-original | 70.7% | 306 | 341 | 81% | **48.7%** | 3.9–5.2% | **51.6%** | 3.8–4.7% | 0.6% | 88.6 → 91.4% |
+| t82-swa | 21.3% | 53 | 95 | 70% | **28.3%** | 3.8–9.4% | **42.1%** | 4.2–8.4% | 0.6% | 88.5 → 89.9% |
+
+**Reading.**
+- The two definitions mostly pick the same puzzles: 70–81% of full-solution forgotten puzzles are also
+  first-move forgotten.
+- The brake recovers the full-solution set at about 10× the random rate on lc0-original (49% vs ~5%), close to
+  its first-move rate. So the first-move definition used in Exp 30 is not inflating the cross-network claim on
+  the main network.
+- On t82-swa the full-solution set is small (n = 53) because our penultimate lens solves only 21% of full lines
+  on that network. Recovery is lower (28%) but still 3–7× random.
+- The 10k recovery rates are lower than the hard-pool Exp 30 rates (72% / 64%). The populations differ: the 10k
+  forgotten puzzles are fewer and include ones forgotten for reasons other than the brake.
