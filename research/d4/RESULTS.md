@@ -329,3 +329,87 @@ Housekeeping (2026-12-09): the disk was full (it also killed the first D4.5b fin
 rerun cleanly). Regenerable caches were deleted: `nets/run1/*.pb.gz` (download again with
 `fetch_d4.py`), `results/acts/`, D3 `acts_*.pt` and `d3_corr.pt`, D5 `d5_resid_*.pt`, D1
 `exp14_pz_means*.pt`. Scripts that use them will rebuild them if rerun.
+
+---------------------------------------------------------------------------------------------------
+
+## D4.6 — first appearance in a from-scratch run: Lc0 run 3 (`test90`) (2026-12-09)
+
+Scripts: `run_d4_6_gate.py`, `run_d4_6.py` (imports `run_d4_1` unchanged; results in `results/d4_6/`),
+`analyze_d4_6.py`. Outputs: `results/d4_6/gate.csv`, `results/d4_6_table.csv`, `d4_6_identity.csv`,
+`d4_6_auc.csv`, figure `figs/d4_6_scratch.png`. 15 nets downloaded (5.1 GB).
+
+### Gate: run 3 is a re-initialisation
+
+| net | weight corr with #900000 (median) | weight norm ratio | solve (2k) | penultimate lens | nA |
+|---|---|---|---|---|---|
+| #900000 (pretrained, 6.15M steps) | 1 | 1 | 0.900 | 0.060 | 8 |
+| #900015 | −0.0001 | 0.13 | 0.073 | 0.075 | 10 |
+| #900434 | −0.0001 | 0.22 | 0.399 | 0.278 | 137 |
+
+Chance (a random legal move) is 0.032. From #900015 the weights are unrelated to #900000 (min
+encoder-tensor corr −0.05) and much smaller, so the run restarts from random init; the listing's
+Elo column (0 → −4,100 → −262) is relative to the pretrained net. All run 3 nets are BT4 15x1024,
+32 heads, mish FFN with 1,536 units; they convert and load with `d4_common` unchanged. No step count
+is stored after #900000, so "time" is the net number. Run 3 ends far from mature: final solve 0.40
+on the 12k hard pool vs 0.90 for the pretrained net.
+
+### Per checkpoint (Exp 30 on 12k hard-pool puzzles, own top-30 FFN14 units)
+
+| net | Elo | solve | lens | nA | A1 rec. top-30 [95% CI] | random-30 | t1 enrich. | z sac / cap / quiet | identity corr with final | game AUC | puzzle AUC |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 900000* | 0 | 0.90 | 0.06 | 48 | 0.38 [0.21, 0.57] | 0.01 | 3.25 | 0.19 / 0.33 / 0.06 | — | 0.76 | 0.74 |
+| 900015 | −4106 | 0.08 | 0.08 | 51 | 0.04 [0.01, 0.19] | 0.00 | 0.93 | −0.04 / 0.10 / 0.01 | 0.12 | 0.54 | 0.50 |
+| 900060 | −3781 | 0.13 | 0.08 | 366 | 0.04 [0.02, 0.08] | 0.00 | 0.92 | −0.01 / 0.06 / −0.01 | 0.24 | 0.43 | 0.56 |
+| 900105 | −4288 | 0.12 | 0.11 | 82 | 0.15 [0.07, 0.28] | 0.00 | 1.01 | −0.01 / 0.28 / 0.01 | 0.15 | 0.51 | 0.49 |
+| 900135 | −4050 | 0.26 | 0.25 | 414 | 0.32 [0.26, 0.39] | 0.02 | 1.02 | 0.16 / −0.01 / −0.07 | 0.26 | 0.49 | 0.46 |
+| 900150 | −3569 | 0.29 | 0.29 | 100 | 0.24 [0.14, 0.37] | 0.03 | 1.02 | 0.07 / 0.15 / −0.01 | 0.15 | **0.67** | 0.42 |
+| 900165 | −3264 | 0.27 | 0.25 | 141 | 0.44 [0.33, 0.55] | 0.04 | 0.98 | 0.05 / 0.04 / 0.02 | 0.19 | **0.72** | 0.38 |
+| 900180 | −2721 | 0.20 | 0.21 | 285 | 0.27 [0.20, 0.34] | 0.01 | 1.10 | 0.36 / 0.43 / −0.04 | 0.24 | **0.69** | 0.37 |
+| 900200 | −2383 | 0.15 | 0.19 | 628 | 0.12 [0.09, 0.17] | 0.01 | 1.11 | 0.57 / 0.58 / −0.16 | 0.27 | 0.64 | 0.31 |
+| 900225 | −2212 | 0.12 | 0.18 | 740 | 0.11 [0.08, 0.14] | 0.01 | 1.54 | 0.75 / 0.73 / −0.28 | 0.30 | 0.50 | 0.37 |
+| 900255 | −966 | 0.12 | 0.19 | 1198 | 0.11 [0.09, 0.14] | 0.01 | **3.33** | **1.16** / 0.30 / −0.21 | 0.43 | 0.49 | 0.37 |
+| 900285 | −783 | 0.13 | 0.16 | 846 | 0.12 [0.09, 0.16] | 0.02 | 3.37 | 0.86 / 0.26 / −0.08 | 0.60 | 0.54 | 0.44 |
+| 900320 | −475 | 0.28 | 0.20 | 861 | 0.21 [0.17, 0.25] | 0.02 | 3.49 | 0.90 / 0.36 / 0.00 | 0.74 | 0.58 | 0.38 |
+| 900370 | −379 | 0.29 | 0.20 | 861 | 0.18 [0.15, 0.22] | 0.02 | 3.65 | 0.85 / 0.34 / −0.02 | 0.82 | 0.56 | 0.40 |
+| 900434 | −262 | 0.40 | 0.27 | 787 | 0.21 [0.17, 0.25] | 0.02 | 3.72 | 0.93 / 0.41 / 0.00 | 1 | 0.54 | 0.39 |
+
+\* pretrained reference, different weights. "A1 rec." is on the A1 evaluation half (Wilson CI);
+top-30 beats random-30 by a one-sided binomial test at p < 0.001 for every net from #900060 on (#900015:
+p = 0.64). "identity corr" is the mean best-match activation correlation of the final net's 30 brake
+units on the 20k identity tokens. AUC CIs are about ±0.03 (game) and ±0.02 (puzzle).
+
+### Findings: the brake forms in three stages
+
+1. **Nothing at random init (#900015–#900105).** No unit set has a brake-like effect beyond what a
+   near-random net gives (A1 recovery 0.04–0.15 with tiny A1 groups), no sacrifice trigger (z ≈ 0),
+   no target-square localisation (t1 enrichment ≈ 1), game AUC 0.43–0.54.
+2. **A generic "veto" stage (#900135–#900200).** Once play starts to improve (solve 0.08 → 0.29),
+   a top-30 unit set suppresses lens-correct moves strongly (A1 recovery 0.24–0.44 vs random 0.01–0.04),
+   and it already separates unsound from sound sacrifices in engine games (**game AUC 0.67–0.72**).
+   But its effect is not localised on the target square (t1 enrichment ≈ 1.0–1.1) and its units are
+   not the final ones (identity 0.15–0.27, overlap 0–4/30).
+3. **The D1-type brake crystallises (#900225–#900285), then consolidates.** The trigger becomes
+   sacrifice-selective (z_sac 0.75 → 1.16, quiet squares negative), the effect localises on the target
+   square (t1 enrichment 1.5 → **3.3**, then 3.5–3.7, the range of run 1 and the D1 net: 3.3–5.9), and
+   the final unit set appears and settles (identity 0.30 → 0.60 → 0.82 → 1; overlap 4 → 11 → 18 → 30).
+   This coincides with an **over-braking dip**: A1 peaks (1,198 of 12k at #900255), first-move solve
+   falls below the penultimate lens (0.12 vs 0.19), then output solving recovers (0.13 → 0.40) while the
+   brake stays (A1 recovery 0.18–0.21).
+
+Its knowledge does not improve with the mechanism: game AUC falls from 0.67–0.72 in the veto stage
+to 0.49–0.58 once the localised brake forms, and puzzle AUC stays below 0.5 throughout (0.31–0.44:
+it fires more on sound puzzle sacrifices than on unsound ones). The pretrained net (#900000) reaches
+0.76 / 0.74, so these numbers keep improving with much more training. This matches D4.2: the brake's
+game AUC tracks its trigger, not its mechanism.
+
+Reading: from scratch the brake appears in about the first third of the run, after the net learns
+basic play but before it is strong, and in two steps, a diffuse veto first and the sacrifice-selective,
+target-square brake second. It is not present at initialisation, so it is learned. Its first form is a
+better unsound-sacrifice detector in games than its mature form at this point in training.
+
+Caveats: one run, one seed, and it stops at a weak net (solve 0.40; the pretrained BT4 is 0.90). No
+step counts after #900000 (net number only; the games column has gaps). Near random play the A1 group
+is small and partly chance disagreement between lens and output, so stage 1 numbers are noisy.
+The lens is reliable here (lens ≈ output until #900180), unlike at #900000 (lens 0.06, nA 48),
+whose numbers are only a rough reference. Run 3 is BT4 (1,536 FFN units, 32 heads), not the D1
+ReLU² net; "brake" here means the D1 recipe applied to each net, not the same units.

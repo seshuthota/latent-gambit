@@ -1,0 +1,8 @@
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+{'number': 900000, 'n_tensors': 196, 'w_corr_median': 1.0, 'w_corr_encoder_min': 0.9999999999999998, 'w_norm_ratio': 1.0, 'arch': 'alpha', 'L': 15, 'hidden': 'encoder14/ffn/dense1/mish', 'solve1': 0.8999999761581421, 'solve_pen': 0.05950000137090683, 'nA': 8, 'chance': 0.03220830485224724} (37s)
+Using device: cuda
+{'number': 900015, 'n_tensors': 196, 'w_corr_median': -0.0001067390127896112, 'w_corr_encoder_min': -0.019794367246206413, 'w_norm_ratio': 0.125202938914299, 'arch': 'alpha', 'L': 15, 'hidden': 'encoder14/ffn/dense1/mish', 'solve1': 0.07249999791383743, 'solve_pen': 0.07500000298023224, 'nA': 10, 'chance': 0.03220830485224724} (32s)
+Using device: cuda
+{'number': 900434, 'n_tensors': 196, 'w_corr_median': -5.672226170885775e-05, 'w_corr_encoder_min': -0.04918361793052153, 'w_norm_ratio': 0.22140580415725708, 'arch': 'alpha', 'L': 15, 'hidden': 'encoder14/ffn/dense1/mish', 'solve1': 0.398499995470047, 'solve_pen': 0.2775000035762787, 'nA': 137, 'chance': 0.03220830485224724} (29s)
