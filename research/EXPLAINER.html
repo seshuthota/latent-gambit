@@ -49,17 +49,20 @@ details{margin-top:8px;font-size:13px;color:var(--text2)}
 .gloss dt{font-weight:600;margin-top:10px}.gloss dd{margin:2px 0 0 0;color:var(--text)}
 .verdict{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor}
 .yes{color:var(--good)}.no{color:var(--warn)}.mid{color:var(--text2)}
+.vid video{width:100%;border-radius:6px;border:1px solid var(--rule);background:#191919}
 footer{margin-top:60px;font-size:13px;color:var(--text2)}
 code{font-size:13px;background:var(--surface2);padding:1px 4px;border-radius:3px}
 </style></head><body>
-<nav><div><a href="#tldr">Summary</a><a href="#basics">Basics</a><a href="#d1">1 · The brake</a><a href="#d2">2 · Humans</a>
+<nav><div><a href="#top">Video</a><a href="#tldr">Summary</a><a href="#basics">Basics</a><a href="#d1">1 · The brake</a><a href="#d2">2 · Humans</a>
 <a href="#d3">3 · Other networks</a><a href="#d4">4 · Where it comes from</a><a href="#d5">5 · Who decides</a><a href="#fixes">Fixes</a>
 <a href="#limits">Limits</a><a href="#glossary">Glossary</a></div></nav>
-<main>
+<main id="top">
 <div class="kicker">Research explainer · Directions 1–5 · 1–9 December 2026</div>
 <h1>The brake inside Leela</h1>
 <p class="sub">How a chess AI talks itself out of brilliant moves, why it usually is right to, and where that habit comes from.</p>
 
+<figure class="vid"><video controls preload="metadata" src="explainer/explainer.mp4"></video>
+<figcaption>3-minute video version (silent, with captions). If it doesn't play, open <code>research/explainer/explainer.mp4</code> directly.</figcaption></figure>
 <section id="tldr">
 <div class="box">
 <p><b>The story in one paragraph.</b> Leela Chess Zero is a neural network that plays chess very well. Researchers noticed that it
