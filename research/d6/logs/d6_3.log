@@ -1,0 +1,44 @@
+    p_off_min         src          stratum     n  n_unsound  auc_brake  lo_brake  hi_brake  auc_value  lo_value  hi_value
+0        0.05        game              all   782        276      0.705     0.665     0.741      0.614     0.568     0.660
+1        0.05        game  shallow (J 1-2)   215        111      0.835     0.781     0.887      0.699     0.620     0.768
+2        0.05        game   medium (J 3-6)    87         17      0.748     0.568     0.903      0.748     0.573     0.899
+3        0.05        game    deep (J 7-16)   401        113      0.658     0.602     0.717      0.623     0.558     0.688
+4        0.05  hardpuzzle              all  2995        494      0.555     0.530     0.580      0.929     0.915     0.942
+5        0.05  hardpuzzle  shallow (J 1-2)  1486        287      0.543     0.509     0.576      0.986     0.981     0.990
+6        0.05  hardpuzzle   medium (J 3-6)   324         81      0.507     0.438     0.577      0.975     0.959     0.987
+7        0.05  hardpuzzle    deep (J 7-16)  1059         62      0.536     0.466     0.605      0.849     0.796     0.898
+8        0.02        game              all  1089        499      0.656     0.626     0.690      0.655     0.619     0.689
+9        0.02        game  shallow (J 1-2)   364        252      0.715     0.658     0.768      0.768     0.719     0.816
+10       0.02        game   medium (J 3-6)   105         28      0.616     0.462     0.764      0.721     0.583     0.840
+11       0.02        game    deep (J 7-16)   507        170      0.633     0.578     0.683      0.617     0.562     0.672
+12       0.02  hardpuzzle              all  3175        641      0.559     0.536     0.583      0.938     0.927     0.949
+13       0.02  hardpuzzle  shallow (J 1-2)  1633        419      0.540     0.506     0.572      0.987     0.983     0.991
+14       0.02  hardpuzzle   medium (J 3-6)   337         89      0.506     0.440     0.569      0.973     0.958     0.985
+15       0.02  hardpuzzle    deep (J 7-16)  1075         65      0.538     0.465     0.612      0.853     0.801     0.899
+Using device: cuda
+loaded 768x15x24h-t82-swa-7464000.onnx arch=alpha hidden=encoder14/ffn/dense1/mish
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+t82-swa-7464000: analysed in 10.2 min (WDL already probabilities: True)
+CCRL Stockfish jobs to run: 290
+    stockfish: 290 evals in 15s
+               net         rule  full_ten  first_ten  full_fresh  first_fresh  ccrl_changed  ccrl_cost_cp  ccrl_cost_lo  ccrl_cost_hi
+0  t82-swa-7464000            P    0.8848     0.9159      0.7550       0.7562        0.0000        0.0000        0.0000        0.0000
+1  t82-swa-7464000          V_3    0.9537     0.9707      0.9218       0.9236        0.3190        2.4260        0.0909        4.8405
+2  t82-swa-7464000          V_5    0.9590     0.9753      0.9620       0.9640        0.3540        3.8190        1.3333        6.4521
+3  t82-swa-7464000   gate_3_0.0    0.9537     0.9707      0.9218       0.9236        0.3190        2.4260        0.1506        4.8771
+4  t82-swa-7464000  gate_3_0.05    0.9541     0.9707      0.9224       0.9242        0.0800       -0.6363       -2.0262        0.9854
+5  t82-swa-7464000   gate_3_0.1    0.9546     0.9711      0.9216       0.9232        0.0363       -0.3580       -1.7159        1.0385
+6  t82-swa-7464000   gate_5_0.0    0.9590     0.9753      0.9620       0.9640        0.3540        3.8190        1.4117        6.6627
+7  t82-swa-7464000  gate_5_0.05    0.9597     0.9752      0.9618       0.9638        0.0870        0.0587       -1.5323        1.8500
+8  t82-swa-7464000   gate_5_0.1    0.9606     0.9759      0.9608       0.9626        0.0417        0.3697       -1.1634        1.9898
+     set   kind  ref    gate  ref_rate    diff      lo      hi  gained  lost      p
+0    ten   full    P  0.9597    0.8848  0.0749  0.0693  0.0806     833    84  0.000
+1    ten   full  V_5  0.9597    0.9590  0.0007 -0.0009  0.0023      36    29  0.457
+2    ten  first    P  0.9752    0.9159  0.0593  0.0542  0.0645     657    64  0.000
+3    ten  first  V_5  0.9752    0.9753 -0.0001 -0.0013  0.0011      18    19  1.000
+4  fresh   full    P  0.9618    0.7550  0.2068  0.1956  0.2178    1050    16  0.000
+5  fresh   full  V_5  0.9618    0.9620 -0.0002 -0.0020  0.0014       8     9  1.000
+6  fresh  first    P  0.9638    0.7562  0.2076  0.1956  0.2190    1052    14  0.000
+7  fresh  first  V_5  0.9638    0.9640 -0.0002 -0.0018  0.0014       8     9  1.000
+done 11.2 min

@@ -117,3 +117,45 @@ first move?
 
 Limitation: no network other than lc0-original had its margin tuned. A per-network selection/held-out split could
 squeeze out the small fresh deficit against V_5 on the t1 nets, but the point of the test was no retuning.
+
+## D6.3 — D6.1 and D6.2 on Sandmann et al.'s exact network, `768x15x24h-t82-swa-7464000` (2026-12-09)
+
+**Why.** All of D1 ran on `lc0-original`, not on the network Sandmann et al. used. This section repeats the depth
+split and the gate on their network.
+- Script `run_d6_3.py`, log `logs/d6_3.log`.
+- Outputs: `results/d6_3_strata.csv`, `results/d6_3_rules.csv`, `results/d6_3_mcnemar.csv`, `results/d6_3/`.
+- The network was converted with D4's `leela2onnx` and loaded with D4's LayerNorm-hooked loader.
+- Brake scores come from D4.2: t82's own top-30 brake, scored on the same 4,807 Exp 31b candidates (join check:
+  labels identical).
+
+**(a) Brake AUC by judgement depth** (t82's own p_off ≥ 5%):
+
+| set | stratum | n (unsound) | brake [95% CI] | value [95% CI] |
+|---|---|---|---|---|
+| games | all | 782 (276) | 0.705 [0.665, 0.741] | 0.614 [0.568, 0.660] |
+| games | J 1–2 | 215 (111) | **0.835** [0.781, 0.887] | 0.699 |
+| games | J 3–6 | 87 (17) | 0.748 [0.568, 0.903] | 0.748 |
+| games | J 7–16 | 401 (113) | **0.658** [0.602, 0.717] | 0.623 |
+| puzzles | all | 2995 (494) | 0.555 [0.530, 0.580] | 0.929 |
+| puzzles | J 1–2 / 3–6 / 7–16 | | 0.543 / 0.507 / 0.536 | 0.986 / 0.975 / 0.849 |
+
+At p_off ≥ 2% (D4.2's filter) the game brake AUC is 0.656 and the value head's is 0.655, a tie. In the shallow
+stratum the value head is ahead there (0.768 vs 0.715 for the brake).
+
+**Reading.** The pattern is the same as on lc0-original but weaker:
+- In games the brake is strongest on shallow refutations, and its edge over the value head shrinks with depth.
+- On puzzles it is near chance at every depth.
+- On Sandmann et al.'s network the claim "brake beats the value head in games" is filter-dependent. It holds at
+  p ≥ 5% (0.71 vs 0.61, CIs barely overlapping) and is a tie at p ≥ 2%.
+
+**(b) Gate (`gate_5_0.05`, untuned):**
+
+| | P | gate | Δ [95% CI] | gained / lost | McNemar p |
+|---|---|---|---|---|---|
+| 10k, full-PV | 0.8848 | 0.9597 | +7.5 [6.9, 8.1] | 833 / 84 | ≈ 0 |
+| fresh, full-PV | 0.7550 | 0.9618 | +20.7 [19.6, 21.8] | 1050 / 16 | ≈ 0 |
+| fresh, first move | 0.7562 | 0.9638 | +20.8 | 1052 / 14 | ≈ 0 |
+
+- The gate ties V_5 on every set (all p ≥ 0.46).
+- CCRL: 8.7% of moves changed, cost +0.06 cp [−1.5, 1.9]. V_5 changes 35.4% at +3.8 cp [1.3, 6.5].
+- The gate transfers to a sixth network: the same gains at no measurable cost in normal play.
