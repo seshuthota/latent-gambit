@@ -1,0 +1,22 @@
+{
+ "tag": "puzzle",
+ "solve1_hardpool12k": 0.9834166765213013,
+ "nA": 71,
+ "nC": 11801,
+ "A1_recovered_own_top30": 0.3333333432674408,
+ "C1_broken_own_top30": 0.0024999999441206,
+ "brake_gap_all": 1.6537814140319824,
+ "own_top30_overlap_base": 4,
+ "A1_recovered_base_top30": 0.2222222238779068,
+ "C1_broken_base_top30": 0.0005000000237487257,
+ "auc_brake_own_game": 0.49953809744240246,
+ "auc_value_game": 0.7177504844466087,
+ "auc_lpoff_game": 0.6955611264410659,
+ "auc_brake_own_hardpuzzle": 0.7717162421719781,
+ "auc_value_hardpuzzle": 0.9197778186777662,
+ "auc_lpoff_hardpuzzle": 0.9478591215626313,
+ "auc_brake_base_game": 0.6987884325972952,
+ "auc_brake_base_hardpuzzle": 0.9364076753547681,
+ "solve1_ten": 0.9602000117301941,
+ "solve1_heldout": 0.9728333353996277
+}

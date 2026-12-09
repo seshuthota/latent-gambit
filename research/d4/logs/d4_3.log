@@ -5,3 +5,75 @@ Using device: cuda
 {'tag': 'run1_811972', 'plies': 58696, 'games': 500, 'decisive': 0.798, 'unfinished': 0.104, 'frac_pos_with_sac': 0.4125153332424697, 'mean_sac_mass': 0.036573517803102425, 'n_sac_played': 862, 'sac_works_rate': 0.7517401392111369} (4.9 min)
 /home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
   x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1782 evals in 11s
+{'tag': 'run1_813279', 'plies': 59063, 'games': 500, 'decisive': 0.814, 'unfinished': 0.114, 'frac_pos_with_sac': 0.3950696713678614, 'mean_sac_mass': 0.03896582563738406, 'n_sac_played': 891, 'sac_works_rate': 0.7934904601571269} (4.8 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1794 evals in 11s
+{'tag': 'run1_814585', 'plies': 58381, 'games': 500, 'decisive': 0.82, 'unfinished': 0.096, 'frac_pos_with_sac': 0.4079580685496994, 'mean_sac_mass': 0.037717258995384605, 'n_sac_played': 897, 'sac_works_rate': 0.7837235228539576} (5.1 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1812 evals in 12s
+{'tag': 'run1_815892', 'plies': 58092, 'games': 500, 'decisive': 0.802, 'unfinished': 0.124, 'frac_pos_with_sac': 0.4161674585140811, 'mean_sac_mass': 0.03776180033273969, 'n_sac_played': 906, 'sac_works_rate': 0.7891832229580574} (4.6 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1752 evals in 11s
+{'tag': 'run1_817198', 'plies': 59741, 'games': 500, 'decisive': 0.8, 'unfinished': 0.108, 'frac_pos_with_sac': 0.4014328518103145, 'mean_sac_mass': 0.0369690325037055, 'n_sac_played': 876, 'sac_works_rate': 0.791095890410959} (5.0 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1806 evals in 11s
+{'tag': 'run1_818505', 'plies': 59701, 'games': 500, 'decisive': 0.798, 'unfinished': 0.116, 'frac_pos_with_sac': 0.40135006113800437, 'mean_sac_mass': 0.03784027372680191, 'n_sac_played': 903, 'sac_works_rate': 0.8062015503875969} (5.1 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1784 evals in 12s
+{'tag': 'run1_819811', 'plies': 58296, 'games': 500, 'decisive': 0.812, 'unfinished': 0.108, 'frac_pos_with_sac': 0.39589337175792505, 'mean_sac_mass': 0.03816645347604135, 'n_sac_played': 892, 'sac_works_rate': 0.7847533632286996} (4.1 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1812 evals in 11s
+{'tag': 'run1_821118', 'plies': 58601, 'games': 500, 'decisive': 0.816, 'unfinished': 0.11, 'frac_pos_with_sac': 0.3992252691933585, 'mean_sac_mass': 0.0382657929218693, 'n_sac_played': 906, 'sac_works_rate': 0.7980132450331126} (5.1 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1770 evals in 12s
+{'tag': 'run1_822424', 'plies': 59511, 'games': 500, 'decisive': 0.796, 'unfinished': 0.132, 'frac_pos_with_sac': 0.40851271193560856, 'mean_sac_mass': 0.03697996341305315, 'n_sac_played': 885, 'sac_works_rate': 0.7774011299435029} (4.8 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1766 evals in 11s
+{'tag': 'run1_823731', 'plies': 60159, 'games': 500, 'decisive': 0.8, 'unfinished': 0.11, 'frac_pos_with_sac': 0.40557522565202214, 'mean_sac_mass': 0.03663398435493178, 'n_sac_played': 883, 'sac_works_rate': 0.7904869762174406} (4.5 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1666 evals in 10s
+{'tag': 'run1_825037', 'plies': 58524, 'games': 500, 'decisive': 0.81, 'unfinished': 0.102, 'frac_pos_with_sac': 0.39701660857084276, 'mean_sac_mass': 0.037135459362266275, 'n_sac_played': 833, 'sac_works_rate': 0.7971188475390156} (2.6 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1802 evals in 11s
+{'tag': 'run1_826344', 'plies': 59695, 'games': 500, 'decisive': 0.806, 'unfinished': 0.102, 'frac_pos_with_sac': 0.4011391238797219, 'mean_sac_mass': 0.037316127450138764, 'n_sac_played': 901, 'sac_works_rate': 0.781354051054384} (2.7 min)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+    stockfish: 1742 evals in 11s
+{'tag': 't82-swa-7464000', 'plies': 58358, 'games': 500, 'decisive': 0.83, 'unfinished': 0.092, 'frac_pos_with_sac': 0.4033380170670688, 'mean_sac_mass': 0.03707945356088921, 'n_sac_played': 871, 'sac_works_rate': 0.7623421354764638} (2.7 min)
+            tag  plies  games  decisive  unfinished  frac_pos_with_sac  mean_sac_mass  n_sac_played  sac_works_rate
+    run1_811972  58696    500     0.798       0.104              0.413          0.037           862           0.752
+    run1_813279  59063    500     0.814       0.114              0.395          0.039           891           0.793
+    run1_814585  58381    500     0.820       0.096              0.408          0.038           897           0.784
+    run1_815892  58092    500     0.802       0.124              0.416          0.038           906           0.789
+    run1_817198  59741    500     0.800       0.108              0.401          0.037           876           0.791
+    run1_818505  59701    500     0.798       0.116              0.401          0.038           903           0.806
+    run1_819811  58296    500     0.812       0.108              0.396          0.038           892           0.785
+    run1_821118  58601    500     0.816       0.110              0.399          0.038           906           0.798
+    run1_822424  59511    500     0.796       0.132              0.409          0.037           885           0.777
+    run1_823731  60159    500     0.800       0.110              0.406          0.037           883           0.790
+    run1_825037  58524    500     0.810       0.102              0.397          0.037           833           0.797
+    run1_826344  59695    500     0.806       0.102              0.401          0.037           901           0.781
+t82-swa-7464000  58358    500     0.830       0.092              0.403          0.037           871           0.762

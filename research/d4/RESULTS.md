@@ -81,3 +81,193 @@ not yet checked.
 - https://training.lczero.org/networks?show_all=1&page=N (pages 1–41, 60, 100, 150, 175, 185, 195, 200)
 - https://storage.lczero.org/files/networks/ (about 86k nets by sha256), https://storage.lczero.org/files/networks-contrib/ (only BT2/BT3/BT4 SWA nets)
 - https://storage.lczero.org/files/training_data/test80/
+
+---------------------------------------------------------------------------------------------------
+
+## D4.1 Brake across training (`run_d4_1.py`, `analyze_d4.py`)
+
+Run 1 (`test80`, 768x15x24h mish), 12 checkpoints #811972 (477k steps) → #826344 (10.5M), plus the
+off-run reference `t82-swa-7464000`. Exp 30 recipe per checkpoint on the same 12,000 hard-pool
+puzzles, each checkpoint with its **own** top-30 FFN14 units. Tables: `results/d4_1_table.csv`,
+`results/d4_1_identity.csv`; figure `figs/d4_training_curves.png`.
+
+| ckpt | steps | solve1 | nA | A1 rec. top-30 | rand-30 | C1 broken | CCRL changed | brake z on sac squares | top-30 overlap w/ final | same-index act. corr |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 811972 | 0.48M | 0.626 | 819 | 0.57 | 0.05 | 0.005 | 0.033 | 0.67 | 14 | 0.45 |
+| 813279 | 1.29M | 0.664 | 919 | 0.58 | 0.03 | 0.004 | 0.022 | 0.56 | 15 | 0.57 |
+| 814585 | 2.14M | 0.686 | 1012 | 0.62 | 0.04 | 0.003 | 0.031 | 0.56 | 17 | 0.64 |
+| 815892 | 3.69M | 0.716 | 811 | 0.53 | 0.03 | 0.004 | 0.047 | 0.47 | 20 | 0.79 |
+| 817198 | 6.23M | 0.727 | 104 | 0.56 | 0.01 | 0.001 | 0.043 | 0.47 | 21 | 0.93 |
+| 818505 | 8.55M | 0.745 | 199 | 0.52 | 0.02 | 0.004 | 0.054 | 0.24 | 27 | 0.97 |
+| 819811 | 8.88M | 0.743 | 226 | 0.58 | 0.04 | 0.002 | 0.040 | 0.22 | 24 | 0.97 |
+| 821118 | 9.21M | 0.750 | 209 | 0.59 | 0.04 | 0.005 | 0.052 | 0.24 | 25 | 0.97 |
+| 822424 | 9.53M | 0.750 | 242 | 0.62 | 0.02 | 0.004 | 0.043 | 0.31 | 26 | 0.98 |
+| 823731 | 9.86M | 0.746 | 219 | 0.61 | 0.03 | 0.009 | 0.068 | 0.21 | 23 | 0.98 |
+| 825037 | 10.19M | 0.741 | 272 | 0.64 | 0.03 | 0.001 | 0.047 | 0.25 | 26 | 0.98 |
+| 826344 | 10.51M | 0.746 | 308 | 0.63 | 0.04 | 0.002 | 0.051 | 0.28 | 30 | 1.00 |
+| t82-swa | 7.46M | 0.755 | 178 | 0.64 | — | 0.002 | 0.058 | 0.28 | 26 | 0.96 |
+
+**Findings.**
+- The brake is present at every checkpoint, including the first (477k steps): own top-30 recovers
+  52–64% of A1 vs 1–5% for random 30 units, while breaking <1% of C1. Its *functional size* does
+  not grow over training. Note: run 1 started from a pretrained net (see D4.0), so "first
+  checkpoint" is not "from scratch"; D4 cannot see the brake's first appearance.
+- Its *unit identity* consolidates slowly: overlap with the final top-30 rises 14 → 30, and the
+  activation correlation of the final brake units with the same index rises 0.45 → 0.97 (best match
+  is the same index from 6.2M on). The function exists before its final carrier units settle.
+- Its *trigger* gets less sacrifice-specific: mean z on sacrifice-target squares falls 0.67 → ~0.25,
+  mostly between 3.7M and 8.5M.
+- #817198 (6.2M) is an outlier: the penultimate-layer lens collapses (solve 0.08), so A1 (penultimate
+  right, final wrong) shrinks to 104. A1 counts at that checkpoint measure the lens, not forgetting.
+- A1 shrinks 819 → ~200–300 as the network strengthens (solve1 0.63 → 0.75).
+
+## D4.2 Does the brake's knowledge track training? (`step_31b` in `run_d4_1.py`, `analyze_d4.py`, `analyze_d4_2_own.py`)
+
+Exp 31b candidate sets rebuilt exactly (fen match 1.0000) with D1's Stockfish labels; each
+checkpoint scored with its own top-30 brake (brake = log-prob gain of the move when the brake is
+zeroed). **Pipeline check** (`run_d4_2_check.py`): on D1's net with D1's brake this code gives game
+AUC 0.826 [0.803, 0.847], matching D1's Exp 31b 0.83.
+
+AUC for flagging unsound sacrifices, on the candidates each checkpoint itself takes seriously
+(own p_off ≥ 2%; `results/d4_2_auc_own.csv`; the full-set version in `d4_2_auc.csv` is the same shape):
+
+| ckpt | steps | brake, games [95% CI] | value, games | brake, hard puzzles | value, hard puzzles |
+|---|---|---|---|---|---|
+| 811972 | 0.48M | **0.775** [0.748, 0.800] | 0.646 | 0.401 | 0.906 |
+| 813279 | 1.29M | 0.785 [0.759, 0.811] | 0.626 | 0.434 | 0.921 |
+| 814585 | 2.14M | 0.755 [0.728, 0.784] | 0.636 | 0.475 | 0.925 |
+| 815892 | 3.69M | 0.782 [0.754, 0.806] | 0.648 | 0.459 | 0.931 |
+| 817198 | 6.23M | 0.736 [0.707, 0.764] | 0.646 | 0.491 | 0.935 |
+| 818505 | 8.55M | **0.611** [0.577, 0.646] | 0.642 | 0.535 | 0.935 |
+| 819811 | 8.88M | 0.610 [0.572, 0.647] | 0.648 | 0.526 | 0.936 |
+| 821118 | 9.21M | 0.653 [0.619, 0.688] | 0.647 | 0.586 | 0.935 |
+| 822424 | 9.53M | 0.676 [0.643, 0.709] | 0.658 | 0.515 | 0.936 |
+| 823731 | 9.86M | 0.629 [0.596, 0.664] | 0.647 | 0.531 | 0.938 |
+| 825037 | 10.19M | 0.645 [0.609, 0.678] | 0.656 | 0.494 | 0.940 |
+| 826344 | 10.51M | 0.717 [0.688, 0.745] | 0.656 | 0.571 | 0.940 |
+| t82-swa | 7.46M | 0.656 [0.623, 0.689] | 0.655 | 0.559 | 0.938 |
+| *D1 net (lc0-original)* | 5.23M | *0.826 [0.803, 0.847]* | *0.672* | *0.535* | *0.947* |
+
+**Findings vs the plan's predictions.**
+- "Game AUC rises as the brake forms": **not supported.** The brake is already a good unsound-sacrifice
+  detector at 477k (0.78) and gets *worse* in mid-run (0.61 at 8.5–8.9M, CIs disjoint from the early
+  ones), partly recovering to 0.72 by the end. Spearman vs steps ρ = −0.64 (p = 0.026, n = 12).
+- Across checkpoints the game AUC tracks how sacrifice-specific the brake's trigger is (z on sac
+  squares, ρ = +0.89, p = 0.0001), not its functional size (A1 recovered, ρ = −0.20, p = 0.54).
+- "Puzzle AUC stays near 0.5": supported (0.40–0.59; it drifts up slightly, from below chance to just
+  above).
+- "Value puzzle AUC rises separately": supported but small (0.906 → 0.940), monotone; value game AUC
+  flat (~0.65).
+- The D1 network (different lineage) has a more sacrifice-selective brake (0.83) than any run-1
+  checkpoint.
+
+Caveat: the candidate moves were chosen by D1's net; restricting to each checkpoint's own p_off ≥ 2%
+keeps 75–85% of game candidates and gives the same curve.
+
+## D4.3 Does the brake follow the self-play base rate? (`run_d4_3.py`)
+
+Local self-play (the plan's fallback; the run's real training tars are ~1.1 GB/hour and start only at
+2024-04): 500 games per checkpoint, 1-node policy, temperature 0.9 for the first 30 plies then 0.3;
+every played sacrifice (Exp 31 definition) checked with Stockfish depth 12 (works = loss ≤ 50 cp).
+`results/d4_3_summary.csv`, `d4_3_merged.csv`, `d4_3_corr.csv`.
+
+- Played sacrifices per checkpoint: 833–906; their success rate is 0.75–0.81 and flat across
+  training (ρ with steps = 0.12, p = 0.71). Policy mass on sacrifice moves is ~3.7% throughout.
+- No correlation with brake strength or selectivity: success rate vs A1 recovered ρ = −0.27, vs brake
+  gap −0.11, vs game brake AUC −0.32 (all p > 0.28, n = 12).
+- **Verdict:** H (brake strength follows the self-play base rate) is not supported, but this is a
+  weak test: with a 1-node policy the network plays the sacrifices it already allows, and the base
+  rate barely varies, so there is little to correlate with. The real run's search-based games would
+  be the proper measure (data exist, see D4.0; not downloaded within the 15 GB budget).
+
+## D4.4 Forming order (`run_d4_4.py`)
+
+Gradient version of Exp 10–12 on run1_811972 (early), 819811 (middle), 826344 (late) and t82-swa:
+FFN13 drivers = units whose activation × gradient most increases the brake readout at t1 on A1;
+support = direct support of the correct move with the brake zeroed. Trigger profile = mean z on
+1,000 CCRL positions by square category. `results/d4_4_summary.csv`, `d4_4_units.csv`.
+
+| ckpt | top-10 driver share | drivers ∩ top-10 supporters | drivers: sac − quiet z | brake: sac − quiet z | A1 rec. |
+|---|---|---|---|---|---|
+| 811972 (0.48M) | 0.15 | 3 | 0.68 | 0.69 | 0.57 |
+| 819811 (8.9M) | 0.20 | 2 | 0.23 | 0.23 | 0.58 |
+| 826344 (10.5M) | 0.20 | 2 | 0.17 | 0.28 | 0.63 |
+| t82-swa (7.5M) | 0.21 | 2 | 0.18 | 0.26 | 0.64 |
+
+**Finding: order not resolvable on this run.** Both the FFN13 driver population and the FFN14 brake
+are already present and sacrifice/capture-selective at the first checkpoint, and their selectivity
+falls together (0.68 → ~0.2) later in training. Drivers become more concentrated (top-10 share
+0.15 → 0.20) and stay mostly distinct from direct supporters of the correct move (2–3 of 10). Since
+run 1 starts from a pretrained net, the formation order would need a from-scratch run (e.g. run 3
+`test90`, D4.0 caveat 1).
+
+## D4.5 Can fine-tuning move the brake? (`run_d4_5.py`, `analyze_d4_5.py`, `plot_d4_5.py`)
+
+Base = the D1 network (lc0-original). Two fine-tunes, policy cross-entropy only, all float weights
+trainable, Adam lr 1e-5, batch 32, 2,000 steps (`d4_train.make_trainable`):
+- **puzzle:** 14,000 Lichess puzzles (history-bearing pool, excluding the Exp 30 12k, the Exp 31b 6k and
+  the 10k set), target = first solution move, weight 2 for the 5,717 sacrifice targets; 6,000 held out.
+  Leakage check: 1 of the Exp 30 12k start FENs and 0 source games are shared with the training set.
+- **control:** 20,000 CCRL positions (seed 3), target = the engine's played move.
+Train loss: puzzle 2.7 → 0.002 (memorised); control 1.39 → 0.70. Both trained stably.
+`results/d4_5_summary.csv`, `results/d4_5_stats.csv`, `results/d4_5/`, `figs/d4_5_finetune.png`.
+
+| | base | puzzle-FT | control-FT |
+|---|---|---|---|
+| solve, 10k set | 0.915 | **0.960** (Δ +0.045, McNemar p < 1e-5) | 0.862 (Δ −0.053, p < 1e-6) |
+| solve, 6k held-out puzzles | 0.700 | **0.973** (Δ +0.273, p < 1e-90) | 0.541 (Δ −0.159, p < 1e-30) |
+| solve, Exp 30 12k | 0.732 | 0.983 | 0.677 |
+| A1 (forgotten, of 12k) | 1,397 | 71 | 726 |
+| D1 brake units: A1 recovered / C1 broken | 0.72 / 0.000 | 0.22 / 0.001 | 0.66 / 0.002 |
+| re-ranked top-30 overlap with D1 brake | 30 | **4** | 19 |
+| D1 brake units, game AUC [95% CI] | **0.83** [0.81, 0.85] | 0.70 [0.67, 0.73] | 0.73 [0.70, 0.75] |
+| D1 brake units, puzzle AUC | 0.52 [0.49, 0.54] | **0.94** [0.92, 0.95] | 0.63 [0.61, 0.64] |
+| re-ranked brake, game AUC | 0.83 | **0.50** [0.47, 0.53] | 0.74 [0.71, 0.76] |
+| re-ranked brake, puzzle AUC | 0.52 | 0.77 [0.75, 0.80] | 0.59 [0.57, 0.61] |
+| value head: game / puzzle AUC | 0.67 / 0.95 | 0.72 / 0.92 | 0.65 / 0.95 |
+| CCRL: top-1 changed vs base / SF d16 cost | — | 34.9% / **28.7 cp per position** | 30.9% / 3.9 cp |
+
+McNemar p-values are upper bounds: per-puzzle predictions were not saved, and for a net difference
+n·|Δ| the McNemar χ² is at least n·Δ² (attained when every puzzle is discordant).
+
+**Findings vs the plan's predictions.**
+- "Puzzle data weakens the brake's push on sound sacrifices": **supported.** Forgotten puzzles fall
+  1,397 → 71, the D1 brake units recover only 22% of the remaining A1, and the re-ranked brake shares 4
+  of 30 units with the original.
+- "Its puzzle AUC may move above 0.5": **supported, strongly.** The same 30 units now flag unsound
+  puzzle candidates at AUC 0.94, as well as the value head. The units are repurposed, not silenced.
+- "Game AUC drops, normal play gets worse": **supported.** The brake's game AUC falls 0.83 → 0.70
+  (same units) / 0.50 (re-ranked), and normal-play moves cost 28.7 cp per CCRL position, about 7× the
+  control's 3.9 cp.
+- The control shows that fine-tuning alone also degrades the brake (game AUC 0.73) and puzzle solving
+  (held-out −16 pp), but it does not move the brake's puzzle AUC much (0.63) and costs far less in
+  normal play. The puzzle-specific effects are the reversal of puzzle AUC (0.52 → 0.94) and the 7×
+  normal-play cost.
+- Reading: the brake's selectivity is set by the training distribution. 2,000 steps of puzzle data,
+  where sacrifices nearly always work, turn the "sacrifices usually fail" prior into a "puzzle
+  sacrifices work" detector and the network starts making speculative moves in normal play.
+
+Caveats: one seed per condition; 2,000 steps memorise the 14k puzzles (loss 0.002), so this is a
+strong push, not a gentle one; the control's targets (CCRL engine moves) also pull the net away from
+its own policy (31% changed moves), so it is a "same amount of fine-tuning" control rather than a
+null one.
+
+---------------------------------------------------------------------------------------------------
+
+## D4 verdict
+
+- **Gate:** PASS with caveats (D4.0): 12 checkpoints of Lc0 run 1 (`test80`), but the run starts from
+  a pretrained net, so it shows the brake's *development*, not its first appearance; the D1 network is
+  from a different lineage.
+- **When does it form?** Before 477k steps of run 1, and present at every checkpoint with about the
+  same functional size. Its unit identity keeps consolidating to the end (D4.1). The FFN13 drivers and
+  the brake are both already there, so their order is not resolvable here (D4.4).
+- **Does its knowledge track training?** Not upwards: its game AUC is highest early (0.78) and falls
+  mid-run (0.61), tracking how sacrifice-specific its trigger is (ρ = 0.89), and partly recovers
+  (D4.2). It is never a puzzle-soundness detector (0.40–0.59), while the value head is (0.91 → 0.94).
+- **Is it learned from data statistics?** Self-play base rates are flat and uncorrelated (D4.3, weak
+  test). The causal test is clear: fine-tuning on puzzle data rewrites it, flipping its puzzle AUC
+  from 0.52 to 0.94 and costing 29 cp per position in normal play (D4.5). That fits "a learned prior
+  set by the training distribution".
+- **Next if pursued:** from-scratch run 3 (`test90`) for first appearance; the run's real self-play
+  data for D4.3; D4.5 with several seeds, smaller LR/steps and a dose curve (fraction of puzzle data).
