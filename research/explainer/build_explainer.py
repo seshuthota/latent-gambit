@@ -96,7 +96,7 @@ auc_chart = bars(
 
 five_chart = bars(
     "Forgotten puzzles recovered by switching off 30 neurons, in five different networks",
-    [("T82 (D1 net)", [(1, "top-30 brake", 72), (2, "30 random", 9)]),
+    [("lc0-original (D1 net)", [(1, "top-30 brake", 72), (2, "30 random", 9)]),
      ("BT3", [(1, "top-30 brake", 72), (2, "30 random", 10)]),
      ("T3", [(1, "top-30 brake", 77), (2, "30 random", 8)]),
      ("T1-512", [(1, "top-30 brake", 75), (2, "30 random", 2)]),

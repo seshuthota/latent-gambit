@@ -3,6 +3,15 @@
 *Direction 1 report. Experiments 1–31, 2026-12-01 to 2026-12-08.*
 *Full log: `research/d1/RESULTS.md`. Code: `research/d1/run_exp*.py`. Browsable summary: `research/site`.*
 
+> **Corrections (2026-12-09).**
+> 1. *Model name.* The network all of D1 ran on is `lc0-original` (5,230,000 steps, squared-ReLU FFN), not
+>    `768x15x24h-t82-swa-7464000` (7.46M steps, mish FFN) as an earlier version said. See
+>    `research/d4/RESULTS.md`, "Caveat 2". "T82" in earlier drafts means `lc0-original`.
+> 2. *Value readout.* Exp 4/4b applied a second softmax to the WDL head, which already outputs
+>    probabilities, so margins above 0 were about 3× stricter than stated. Margin-0 and argmax results
+>    (including Exps 17 and 29) are unchanged. Corrected Exp 4/4b numbers are in `research/d1_fix/RESULTS.md`.
+>    Brake AUCs (Exp 31) do not use this readout's margins and are unaffected.
+
 ---
 
 ## Summary
@@ -16,7 +25,7 @@ We locate them, characterise what they compute, measure when they are right, and
 mechanism in five networks. Main results:
 
 1. **A small brake.**
-   - In Leela T82, 30 of the 1,024 last-layer FFN neurons carry the override. Switching them off
+   - In Leela `lc0-original` (768x15x24h), 30 of the 1,024 last-layer FFN neurons carry the override. Switching them off
      recovers 75% of forgotten puzzles and breaks no solved puzzles.
    - The paper's steering vector works mainly by silencing these neurons.
 2. **It acts on one square.**
@@ -25,7 +34,7 @@ mechanism in five networks. Main results:
    - Look-ahead attention heads write "this move works" into the same square.
    - The outcome is a competition between two largely independent signals on one token.
 3. **The same brake exists in every network tested.**
-   - Networks: T82, BT3, T3, T1-512 and T1-256 (10 blocks).
+   - Networks: lc0-original, BT3, T3, T1-512 and T1-256 (10 blocks).
    - In each, 30 last-layer units recover 71–77% of last-block forgotten moves (random 30: 2–10%),
      break almost no solved puzzles, and act on the target square.
 4. **It is an accurate unsound-sacrifice detector in games, and blind on puzzles.**
@@ -43,7 +52,7 @@ mechanism in five networks. Main results:
 
 ## 1. Background and question
 
-- **Model.** Leela T82 (`768x15x24h-t82-swa-7464000`) is a post-LayerNorm transformer:
+- **Model.** Leela `lc0-original` (768x15x24h, 5,230,000 training steps) is a post-LayerNorm transformer:
   - 15 encoder blocks (`encoder0..14`), 64 square tokens, 24 heads;
   - FFN 768 → 1,024 with squared ReLU;
   - smolgen attention bias and a bilinear (attention) policy head.
@@ -93,6 +102,8 @@ mechanism in five networks. Main results:
   rate (88.6% → 90.4–91.9%), but the normal-game moves that change are about 50 cp worse on average.
 - **A simple baseline beats every neuron edit (Exp 4).** A one-move value check over the policy's
   top 3 reaches 95.2%, versus 92.4% for the paper's best steering, and slightly improves normal play.
+  With the corrected value readout (`research/d1_fix`), a margin of 0.05–0.10 gives 95.4% and
+  +1.2 to +1.35 cp per normal-game position, changing only 5–9% of moves.
 - **The brake acts on the policy, not the value head (Exp 5).** The value head gets these puzzles
   right because it looks one move deeper.
 
@@ -165,7 +176,7 @@ mechanism in five networks. Main results:
 ## 5. The same brake in five networks (Exp 30)
 
 **Setup.**
-- Five networks: T82, BT3-768x15x24h, T3-512x15x16h, T1-512x15x8h and T1-256x10 (10 blocks).
+- Five networks: lc0-original (768x15x24h), BT3-768x15x24h, T3-512x15x16h, T1-512x15x8h and T1-256x10 (10 blocks).
   LD2 is not a supported transformer architecture.
 - The same 12,000 puzzles (hard candidate pool) and identical first-move definitions for every net:
   - A1 = T top-1 at the penultimate lens readout but not at the output;
@@ -173,7 +184,7 @@ mechanism in five networks. Main results:
 - Units ranked by attribution on the A1 selection half; results on held-out halves; 3 random
   controls per k.
 
-| | T82 | BT3 | T3 | T1-512 | T1-256 |
+| | lc0-original | BT3 | T3 | T1-512 | T1-256 |
 |---|---|---|---|---|---|
 | A1 eval n | 699 | 107 | 207 | 455 | 218 |
 | top-10 off: A1 recovered | 51% | 59% | 60% | 53% | 40% |
@@ -208,14 +219,14 @@ piece defends.
 
 | network | set | n sound / unsound | brake | policy without brake | value head |
 |---|---|---|---|---|---|
-| T82 | engine games (fresh, 19,781 positions) | 551 / 454 | **0.83** [0.81, 0.86] | 0.73 | 0.63 |
-| T82 | hard puzzles | 2,534 / 573 | 0.50 [0.47, 0.52] | 0.89 | **0.93** |
+| lc0-original | engine games (fresh, 19,781 positions) | 551 / 454 | **0.83** [0.81, 0.86] | 0.73 | 0.63 |
+| lc0-original | hard puzzles | 2,534 / 573 | 0.50 [0.47, 0.52] | 0.89 | **0.93** |
 | T3 | engine games | 286 / 197 | **0.78** [0.74, 0.82] | 0.76 | 0.70 |
 | T3 | hard puzzles | 1,674 / 335 | 0.55 [0.52, 0.58] | 0.88 | **0.94** |
 | BT3 | engine games | 285 / 185 | **0.75** [0.70, 0.81] | 0.75 | 0.72 |
 | BT3 | hard puzzles | 1,704 / 232 | 0.43 [0.38, 0.48] | 0.86 | **0.93** |
 
-**Supporting details (T82).**
+**Supporting details (lc0-original).**
 - In games, the mean brake is 0.75 on unsound vs 0.22 on sound sacrifices (difference 0.53
   [0.47, 0.59]). In hard puzzles it is 0.42 vs 0.43.
 - The game result holds at 100 and 200 cp thresholds (AUC 0.84 and 0.82).
@@ -304,7 +315,7 @@ was a few targeted searches, not a systematic review.
   brake may detect *shallow* unsoundness.
 - **Exp 30 uses first-move definitions.** These differ from the paper's full-PV "forgotten" set.
 - **Small sets.** BT3 has only 107 held-out forgotten moves.
-- **Drivers untested elsewhere.** The FFN13 driver population was characterised only in T82.
+- **Drivers untested elsewhere.** The FFN13 driver population was characterised only in lc0-original.
 - **Partial test.** The brake is measured at the move's target square only.
 - **Noisy costs.** Normal-play costs carry about 0.3 cp of run-to-run Stockfish noise.
 - **Different pools.** The fresh puzzle pool is harder than the 10k set (filtered by the paper's
@@ -315,11 +326,14 @@ was a few targeted searches, not a systematic review.
 1. **Human games.** Repeat Exp 31 on Lichess game positions. The brake should be accurate there if it
    reflects "game sacrifices".
 2. **Why it's blind on puzzles.** Split puzzle sacrifices by tactic depth and theme, and test whether
-   the brake tracks depth-1 soundness.
+   the brake tracks depth-1 soundness. *Done in D6.1 (`research/d6`): by Stockfish judgement depth, game
+   AUC is 0.96 (depth 1–2), 0.85 (3–6), 0.77 (7–16); puzzle AUC is at chance in every band.*
 3. **Driver universality.** Find the FFN(L−2) sacrifice-detector units in the other four networks.
 4. **Full-PV forgotten sets per network.** Rebuild the paper's definition for each network and
    confirm Exp 30.
-5. **Fix on all networks.** Run brake release + value check on the other networks.
+5. **Fix on all networks.** Run brake release + value check on the other networks. *D6.2
+   (`research/d6`) ran D5's value-margin gate, without brake release, unchanged on all five networks:
+   +5 to +11 pts full-PV on the 10k set and +12 to +31 on fresh puzzles, at a CCRL cost whose CI includes 0.*
 6. **Literature review.** A systematic search before drafting.
 7. **Write-up.** Working title: *"How a chess network's safety prior is built: one small circuit in
    five networks, accurate in games, blind on puzzles."*

@@ -247,7 +247,7 @@ class S06FiveNets(Scene):
     def construct(self):
         header(self, "Direction 1 + 3", "Every network has one")
         rows = [(n, [(a, BRAKE), (r, MUTED)]) for n, a, r in
-                [("T82", 72, 9), ("BT3", 72, 10), ("T3", 77, 8), ("T1-512", 75, 2), ("T1-256", 71, 9)]]
+                [("D1 net", 72, 9), ("BT3", 72, 10), ("T3", 77, 8), ("T1-512", 75, 2), ("T1-256", 71, 9)]]
         g, bars, labels, _ = hbars(rows, maxv=100, width=5.5, fmt="{:.0f}", unit="%", bar_h=0.22, gap=0.06, group_gap=0.12)
         g.scale(0.8).move_to([-2.9, -0.95, 0])
         lg = legend([("its 30 brake neurons off", BRAKE), ("30 random off", MUTED)]).scale(0.85).next_to(g, UP, buff=0.2)

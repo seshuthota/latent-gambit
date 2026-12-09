@@ -2,7 +2,7 @@
 straight from RESULTS.md, marked as new."""
 
 INTRO = """
-<p class="lede">Leela (T82) is a chess network that usually finds the right tactical move in its
+<p class="lede">Leela (the D1 network, lc0-original) is a chess network that usually finds the right tactical move in its
 second-to-last layer, then <b>talks itself out of it</b> in the last layer. Sandmann et al. (2025) call
 these <i>forgotten puzzles</i>. They fixed many of them with a steering vector built from Stockfish's
 "opponent threats" concept. <b>This project asks which parts of the network do the overriding, and
@@ -58,7 +58,7 @@ STORY = [
      "Without using the answer, overrides in the last layers are mostly right too: 46% vs 8% in normal "
      "games (Exp 22)."),
     ("Not just one network",
-     "All five Leela networks we could load (T82, BT3, T3, two T1 sizes including a 10-block one) "
+     "All five Leela networks we could load (lc0-original, BT3, T3, two T1 sizes including a 10-block one) "
      "have the same thing: 30 of 1,024 last-layer neurons whose removal restores 71–77% of first "
      "moves forgotten in the last block (random 30: 2–10%), almost no solved puzzles broken, 77–95% "
      "of the effect on the target square, firing on capturable enemy pieces (Exp 30). The paper "
