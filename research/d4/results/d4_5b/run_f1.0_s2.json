@@ -1,0 +1,1 @@
+{"tag": "f1.0_s2", "frac": 1.0, "seed": 2, "auc_brake_game": 0.6974067327558049, "auc_value_game": 0.7167615520727502, "auc_brake_hardpuzzle": 0.9413904737634441, "auc_value_hardpuzzle": 0.9191473296240191, "solve1_ten": 0.9582, "solve1_heldout": 0.9705}

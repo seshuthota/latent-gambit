@@ -271,3 +271,61 @@ null one.
   set by the training distribution".
 - **Next if pursued:** from-scratch run 3 (`test90`) for first appearance; the run's real self-play
   data for D4.3; D4.5 with several seeds, smaller LR/steps and a dose curve (fraction of puzzle data).
+
+---------------------------------------------------------------------------------------------------
+
+## D4.5b — seeds and dose curve for the fine-tuning test (2026-12-09)
+
+Scripts: `run_d4_5b.py` (one fine-tune per process via `logs/run_d4_5b_loop.sh`, because GPU memory
+leaked across fine-tunes in one process), `analyze_d4_5b.py`. Same recipe as D4.5 (Adam 1e-5,
+batch 32, 2,000 steps, D1 net `lc0-original`). Training set: 20k positions, a fraction f of them
+puzzles (the D4.5 training puzzles) and the rest CCRL; f = 1.0 is all 14k puzzles (= the D4.5 puzzle
+run), f = 0.0 is 20k CCRL (= the D4.5 control). Seeds 0, 1, 2 per f. Brake = the D1 top-30 FFN14 units
+(fixed, not re-ranked). Results: `results/d4_5b_runs.csv` (per run), `d4_5b_byfrac.csv` (mean/SD),
+`d4_5b_auc.csv` (bootstrap CIs), `d4_5b_mcnemar.csv` (exact paired McNemar from per-puzzle arrays).
+Figure: `figs/d4_5b_dose.png`. The base and f = 0 / f = 1 seed-0 runs reproduce D4.5.
+
+Mean (SD over 3 seeds):
+
+| f | brake game AUC | brake puzzle AUC | value game AUC | held-out solve (6k) | 10k solve | CCRL changed | CCRL cost cp/pos |
+|---|---|---|---|---|---|---|---|
+| base | 0.828 | 0.517 | 0.672 | 0.700 | 0.915 | 0 | 0 |
+| 0.0 | 0.734 (0.008) | 0.641 (0.021) | 0.657 | 0.554 (0.024) | 0.865 (0.007) | 0.31 | 4.5 (1.0) |
+| 0.1 | 0.759 (0.002) | 0.929 (0.003) | 0.685 | 0.907 (0.003) | 0.932 (0.001) | 0.30 | 5.5 (0.5) |
+| 0.3 | 0.757 (0.006) | 0.940 (0.003) | 0.690 | 0.940 (0.004) | 0.944 (0.003) | 0.29 | 6.5 (1.0) |
+| 1.0 | 0.693 (0.010) | 0.939 (0.003) | 0.718 | 0.972 (0.001) | 0.958 (0.002) | 0.36 | 33.3 (3.0) |
+
+Bootstrap 95% CI half-widths per run: about ±0.026 for game AUCs and ±0.014 for puzzle AUCs, so seed
+spread (SD ≤ 0.02) is smaller than within-run sampling error. Every solve-rate comparison, both against
+base and between adjacent doses at the same seed, is significant by exact McNemar (largest
+p = 4.9e-6: 10k set, f 0.3 → 1.0, seed 1).
+
+Findings:
+- **Seeds:** D4.5's single-seed result holds; the three seeds agree to within 0.01–0.02 on every
+  metric.
+- **The brake's puzzle reversal saturates at a small dose.** 10% puzzles (2k of 20k) already moves
+  its puzzle AUC 0.52 → 0.93 (f = 1.0: 0.94). Held-out solving 0.70 → 0.91 at f = 0.1, 0.94 at 0.3, 0.97 at
+  1.0.
+- **Its game AUC drop has two parts.** Fine-tuning at all (CCRL only) costs about 0.09 (0.83 → 0.73).
+  Mixing puzzles in does not hurt further and slightly helps (0.76 at f = 0.1–0.3). Only puzzle-only
+  training (f = 1.0) takes it lower (0.69). So the D4.5 drop to 0.70 is mostly generic drift plus the
+  absence of normal-play data, not the puzzles themselves.
+- **The normal-play cost is a threshold effect of removing CCRL, not of adding puzzles.** f ≤ 0.3 costs
+  4.5–6.5 cp per position (the same scale as the CCRL-only control); f = 1.0 costs 33 cp. A 30% mix
+  gets most of the puzzle gain (held-out 0.94 vs 0.97) at a fifth of the cost.
+- The value head's game AUC rises steadily with f (0.66 → 0.72) while its puzzle AUC falls only at
+  f = 1.0 (0.95 → 0.92).
+
+Reading: the brake's sacrifice prior is very cheap to rewrite. A few thousand puzzle positions inside
+a mostly normal-play mix flip it into a puzzle-soundness detector, while normal-play quality stays at
+the control's level. That makes the D4.5 conclusion ("set by the training distribution") stronger and
+shows the 29 cp cost in D4.5 came from dropping normal-play data, not from the brake rewrite itself.
+
+Caveats: one learning rate and step count; f = 1.0 has 14k rather than 20k examples; the CCRL-only
+control's own drift (held-out 0.70 → 0.55) means "base" and "f = 0" are different baselines. Cost uses
+Stockfish depth 16 on the 20k CCRL evaluation positions, clipped at ±1000 cp.
+
+Housekeeping (2026-12-09): the disk was full (it also killed the first D4.5b final pass at `to_csv`;
+rerun cleanly). Regenerable caches were deleted: `nets/run1/*.pb.gz` (download again with
+`fetch_d4.py`), `results/acts/`, D3 `acts_*.pt` and `d3_corr.pt`, D5 `d5_resid_*.pt`, D1
+`exp14_pz_means*.pt`. Scripts that use them will rebuild them if rerun.

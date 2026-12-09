@@ -20,6 +20,8 @@ import sf
 OUT = C.D4 / "results" / "d4_5b"; OUT.mkdir(parents=True, exist_ok=True)
 F.OUT = OUT; R1.RES = OUT
 FRACS = [0.0, 0.1, 0.3, 1.0]; SEEDS = [0, 1, 2]
+import sys
+ONE = "--one" in sys.argv
 
 
 def main():
@@ -34,12 +36,14 @@ def main():
     ctl = F.ccrl_positions()
     w_pz = [F.sac_weight(b, t) for b, t in zip(trb, trT)]
     print(f"data ready ({(time.time() - t00) / 60:.1f} min)", flush=True)
-    runs = []
+    runs = []; new_done = False
     conds = [("base", None, None)] + [(f"f{f}_s{s}", f, s) for f in FRACS for s in SEEDS]
     for tag, f, seed in conds:
         js = OUT / f"run_{tag}.json"
         if js.exists():
             runs.append(json.loads(js.read_text())); continue
+        if ONE and new_done:  # one fine-tune per process (GPU memory leaks across fine-tunes)
+            print("exit: one run per process", flush=True); return
         t0 = time.time()
         model, arch, L, mod, hid = C.load(E.LLL / "lc0-original.onnx")
         if f is not None:
@@ -66,7 +70,7 @@ def main():
             ok = (F.top1(model, b) == Ti).numpy()
             np.save(OUT / f"solved_{name}_{tag}.npy", ok); r[f"solve1_{name}"] = float(ok.mean())
         top = F.top1(model, db); torch.save(top, OUT / f"ccrl_top_{tag}.pt")
-        js.write_text(json.dumps(r, default=float)); runs.append(r)
+        js.write_text(json.dumps(r, default=float)); runs.append(r); new_done = True
         del model; torch.cuda.empty_cache()
         print(r, f"({(time.time() - t0) / 60:.1f} min)", flush=True)
     # CCRL cost vs base
