@@ -1,0 +1,84 @@
+Using device: cuda
+[1] runnerup
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+    margin  -inf: solve rate 0.0074 (73s)
+    margin   0.0: solve rate 0.9381 (80s)
+    margin  0.05: solve rate 0.9396 (2s)
+    margin   0.1: solve rate 0.9396 (2s)
+    margin   0.2: solve rate 0.9351 (2s)
+    margin   inf: solve rate 0.8855 (2s)
+[1] value_top3
+    margin  -inf: solve rate 0.9524 (215s)
+    margin   0.0: solve rate 0.9524 (2s)
+    margin  0.05: solve rate 0.9540 (2s)
+    margin   0.1: solve rate 0.9541 (2s)
+    margin   0.2: solve rate 0.9485 (2s)
+    margin   inf: solve rate 0.8855 (2s)
+[1] random30
+    margin  -inf: solve rate 0.8828 (96s)
+    margin   0.0: solve rate 0.8880 (3s)
+    margin  0.05: solve rate 0.8879 (1s)
+    margin   0.1: solve rate 0.8878 (1s)
+    margin   0.2: solve rate 0.8876 (1s)
+    margin   inf: solve rate 0.8855 (2s)
+[1] random100
+    margin  -inf: solve rate 0.8795 (95s)
+    margin   0.0: solve rate 0.8910 (2s)
+    margin  0.05: solve rate 0.8909 (1s)
+    margin   0.1: solve rate 0.8910 (1s)
+    margin   0.2: solve rate 0.8898 (1s)
+    margin   inf: solve rate 0.8855 (1s)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+    stockfish: 13594 evals in 773s
+  proposer  margin  solve_rate  gained  lost
+  runnerup    -inf      0.0074      12  8793
+  runnerup    0.00      0.9381     622    96
+  runnerup    0.05      0.9396     602    61
+  runnerup    0.10      0.9396     578    37
+  runnerup    0.20      0.9351     519    23
+  runnerup     inf      0.8855       0     0
+value_top3    -inf      0.9524     786   117
+value_top3    0.00      0.9524     786   117
+value_top3    0.05      0.9540     763    78
+value_top3    0.10      0.9541     735    49
+value_top3    0.20      0.9485     657    27
+value_top3     inf      0.8855       0     0
+  random30    -inf      0.8828      34    61
+  random30    0.00      0.8880      30     5
+  random30    0.05      0.8879      29     5
+  random30    0.10      0.8878      26     3
+  random30    0.20      0.8876      24     3
+  random30     inf      0.8855       0     0
+ random100    -inf      0.8795      63   123
+ random100    0.00      0.8910      61     6
+ random100    0.05      0.8909      60     6
+ random100    0.10      0.8910      58     3
+ random100    0.20      0.8898      46     3
+ random100     inf      0.8855       0     0
+  proposer  margin  changed_frac  cp_per_position  worse_100cp_frac_of_changed
+  runnerup    -inf        1.0000         -56.6933                       0.1668
+  runnerup    0.00        0.2637           0.4885                       0.0537
+  runnerup    0.05        0.0745           1.6513                       0.0649
+  runnerup    0.10        0.0360           1.6437                       0.0648
+  runnerup    0.20        0.0112           0.7095                       0.0597
+  runnerup     inf        0.0000           0.0000                       0.0000
+value_top3    -inf        0.3303          -0.3562                       0.0580
+value_top3    0.00        0.3303          -0.3562                       0.0580
+value_top3    0.05        0.0933           1.1970                       0.0804
+value_top3    0.10        0.0478           1.3450                       0.0976
+value_top3    0.20        0.0153           0.4043                       0.1522
+value_top3     inf        0.0000           0.0000                       0.0000
+  random30    -inf        0.0453          -0.2512                       0.0735
+  random30    0.00        0.0205           0.2147                       0.0244
+  random30    0.05        0.0070           0.1953                       0.0476
+  random30    0.10        0.0035           0.1568                       0.0476
+  random30    0.20        0.0010           0.1068                       0.0000
+  random30     inf        0.0000           0.0000                       0.0000
+ random100    -inf        0.0828           0.1830                       0.0503
+ random100    0.00        0.0378           0.6618                       0.0220
+ random100    0.05        0.0103           0.4465                       0.0323
+ random100    0.10        0.0055           0.3487                       0.0303
+ random100    0.20        0.0015           0.1965                       0.0000
+ random100     inf        0.0000           0.0000                       0.0000

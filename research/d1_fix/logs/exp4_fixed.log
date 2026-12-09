@@ -1,0 +1,118 @@
+Using device: cuda
+[1] top10
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+    margin  -inf: solve rate 0.9037 (101s)
+    margin   0.0: solve rate 0.9049 (1s)
+    margin  0.05: solve rate 0.9047 (1s)
+    margin   0.1: solve rate 0.9043 (4s)
+    margin   0.2: solve rate 0.9036 (1s)
+    margin   inf: solve rate 0.8855 (1s)
+[1] top30
+    margin  -inf: solve rate 0.9136 (107s)
+    margin   0.0: solve rate 0.9173 (2s)
+    margin  0.05: solve rate 0.9167 (2s)
+    margin   0.1: solve rate 0.9162 (3s)
+    margin   0.2: solve rate 0.9145 (1s)
+    margin   inf: solve rate 0.8855 (1s)
+[1] top100
+    margin  -inf: solve rate 0.9192 (107s)
+    margin   0.0: solve rate 0.9319 (4s)
+    margin  0.05: solve rate 0.9310 (1s)
+    margin   0.1: solve rate 0.9304 (1s)
+    margin   0.2: solve rate 0.9274 (2s)
+    margin   inf: solve rate 0.8855 (1s)
+[1] steering
+    margin  -inf: solve rate 0.9246 (136s)
+    margin   0.0: solve rate 0.9320 (3s)
+    margin  0.05: solve rate 0.9318 (1s)
+    margin   0.1: solve rate 0.9304 (1s)
+    margin   0.2: solve rate 0.9273 (1s)
+    margin   inf: solve rate 0.8855 (2s)
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+proposer  margin  solve_rate  gained  lost
+   top10    -inf      0.9037     201    19
+   top10    0.00      0.9049     195     1
+   top10    0.05      0.9047     193     1
+   top10    0.10      0.9043     189     1
+   top10    0.20      0.9036     182     1
+   top10     inf      0.8855       0     0
+   top30    -inf      0.9136     334    53
+   top30    0.00      0.9173     324     6
+   top30    0.05      0.9167     317     5
+   top30    0.10      0.9162     311     4
+   top30    0.20      0.9145     293     3
+   top30     inf      0.8855       0     0
+  top100    -inf      0.9192     498   161
+  top100    0.00      0.9319     479    15
+  top100    0.05      0.9310     467    12
+  top100    0.10      0.9304     456     7
+  top100    0.20      0.9274     424     5
+  top100     inf      0.8855       0     0
+steering    -inf      0.9246     519   128
+steering    0.00      0.9320     477    12
+steering    0.05      0.9318     468     5
+steering    0.10      0.9304     453     4
+steering    0.20      0.9273     421     3
+steering     inf      0.8855       0     0
+proposer  margin  changed_frac  missing_sf  cp_per_position  worse_100cp_frac_of_changed
+   top10    -inf        0.0193           0          -1.0955                       0.2845
+   top10    0.00        0.0093           0          -0.0608                       0.1607
+   top10    0.05        0.0047           0           0.0925                       0.1429
+   top10    0.10        0.0033           0           0.1767                       0.1500
+   top10    0.20        0.0007           0          -0.0330                       0.5000
+   top10     inf        0.0000           0           0.0000                       0.0000
+   top30    -inf        0.0680           0          -2.9682                       0.1740
+   top30    0.00        0.0295           0          -0.2755                       0.0960
+   top30    0.05        0.0112           0          -0.0788                       0.1493
+   top30    0.10        0.0063           0           0.0358                       0.1842
+   top30    0.20        0.0018           0          -0.0705                       0.2727
+   top30     inf        0.0000           0           0.0000                       0.0000
+  top100    -inf        0.1850           0          -9.9572                       0.1919
+  top100    0.00        0.0687           0          -1.1835                       0.0971
+  top100    0.05        0.0258           0          -0.6690                       0.1871
+  top100    0.10        0.0148           0          -0.2550                       0.2022
+  top100    0.20        0.0063           0          -0.2377                       0.2632
+  top100     inf        0.0000           0           0.0000                       0.0000
+steering    -inf        0.2052           0          -9.0038                       0.1747
+steering    0.00        0.0790           0          -0.9147                       0.0970
+steering    0.05        0.0283           0          -0.3780                       0.1706
+steering    0.10        0.0142           0          -0.1675                       0.2000
+steering    0.20        0.0053           0          -0.0907                       0.2500
+steering     inf        0.0000           0           0.0000                       0.0000
+ group proposer  margin  proposes_T  flip_gated  gate_accepts_T
+A_eval    top10    0.00       0.527       0.517           0.981
+A_eval    top10    0.05       0.527       0.515           0.977
+A_eval    top10    0.10       0.527       0.510           0.969
+A_eval    top10    0.20       0.527       0.499           0.948
+A_eval    top30    0.00       0.745       0.729           0.979
+A_eval    top30    0.05       0.745       0.725           0.973
+A_eval    top30    0.10       0.745       0.719           0.965
+A_eval    top30    0.20       0.745       0.700           0.940
+A_eval   top100    0.00       0.885       0.863           0.975
+A_eval   top100    0.05       0.885       0.856           0.968
+A_eval   top100    0.10       0.885       0.847           0.957
+A_eval   top100    0.20       0.885       0.820           0.927
+A_eval steering    0.00       0.876       0.854           0.975
+A_eval steering    0.05       0.876       0.847           0.967
+A_eval steering    0.10       0.876       0.839           0.958
+A_eval steering    0.20       0.876       0.814           0.930
+     B    top10    0.00       0.267       0.264           0.988
+     B    top10    0.05       0.267       0.263           0.983
+     B    top10    0.10       0.267       0.261           0.978
+     B    top10    0.20       0.267       0.256           0.959
+     B    top30    0.00       0.450       0.443           0.984
+     B    top30    0.05       0.450       0.439           0.976
+     B    top30    0.10       0.450       0.436           0.969
+     B    top30    0.20       0.450       0.427           0.948
+     B   top100    0.00       0.700       0.681           0.973
+     B   top100    0.05       0.700       0.676           0.966
+     B   top100    0.10       0.700       0.672           0.960
+     B   top100    0.20       0.700       0.654           0.935
+     B steering    0.00       0.601       0.587           0.976
+     B steering    0.05       0.601       0.582           0.969
+     B steering    0.10       0.601       0.578           0.962
+     B steering    0.20       0.601       0.563           0.936
