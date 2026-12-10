@@ -99,3 +99,89 @@ the forgotten puzzles are easy for search (all solved by 64 nodes), easier than 
 brake is never significantly better or worse at any budget (all CIs include 0; point estimate −21 Elo at 1 node on lc0-original).
 So the brake buys no measurable game strength at these budgets and costs none either; its cost is confined to unusual tactical
 positions, which search repairs. Consistent with D6.4 (gate) and D7.2 (game-statistics prior). Caveat: 400 games resolve only ~±25 Elo.
+
+### D7.1 reading — correction (2026-12-10)
+"Removing it costs none" overstates the 1-node column. At 1 node the brake-off point estimate is negative on both networks
+(−21 [−49, +6] lc0-original; −10 [−32, +13] t82-swa) while both random-30 controls sit near zero (−4, +5). This matches
+Exp 3's ~50 cp loss on changed normal-game moves; 400 games cannot separate a ~10–20 Elo penalty from zero.
+Corrected framing: at 1 node, point estimates are negative on both networks, consistent with Exp 3's centipawn cost, but the
+test is underpowered to confirm a ~15 Elo effect. Under search (32–256 nodes), MCTS solves 100% of brake-forgotten puzzles by
+64 nodes, and at 256 nodes the game-play Elo difference is bounded within roughly ±13–16 Elo of zero on both networks.
+
+## D7.3 — reviewer-proofing batch (2026-12-10): six-node MCTS, k-sweep, test90 emergence
+
+Script `run_d7_3_batch.py` (parts S, K, E). Outputs `results/d7_3_six.csv`, `results/d7_3_ksweep.csv`, `results/d7_3_emerge.csv`.
+After this batch, experiments are frozen for paper v0.4.
+
+### S. Gate vs a matched MCTS budget (same 1,500 fresh puzzles as D7.1; full-line solve)
+
+| net | policy | MCTS 2 | MCTS 4 | MCTS 6 | MCTS 8 | MCTS 16 | gate (≤6 passes) |
+|---|---|---|---|---|---|---|---|
+| lc0-original | 72.7 | 85.9 | 86.5 | 86.7 [84.9, 88.5] | 87.3 | 91.9 | **95.6** [94.5, 96.6] |
+| t82-swa | 74.8 | 85.7 | 85.7 | 85.8 [83.9, 87.6] | 87.0 | 91.5 | **96.1** [95.1, 97.0] |
+
+McNemar, gate vs MCTS-6: lc0 145 gate-only / 11 MCTS-only (p ≈ 5e-31); t82 162 / 8 (p ≈ 2e-38).
+Gate vs MCTS-16: lc0 71 / 15 (p ≈ 7e-10); t82 82 / 14 (p ≈ 7e-13).
+Reading: the gate's gain is not "just more compute". At its own budget of up to 6 forward passes it beats 6-node MCTS by about 9–10 points,
+and it still beats 16-node MCTS. Search spends its nodes on the policy's favourite; the gate spends them on the move the prior vetoed.
+
+### K. k-sweep (zero top-k brake units vs k random units drawn from rank ≥ 200; 1 node)
+
+| net | set | fresh solve gain (pts) | fixed/broken | CCRL moves changed | attribution share |
+|---|---|---|---|---|---|
+| lc0-original | top30 | +15.9 | 239/0 | 7.1% | 0.41 |
+| lc0-original | top60 | +19.9 | 301/2 | 13.1% | 0.58 |
+| lc0-original | top100 | +21.4 | 324/3 | 20.6% | 0.72 |
+| lc0-original | top200 | +22.3 | 341/6 | 28.2% | 0.89 |
+| lc0-original | rand30/60/100 | +0.1 / 0.0 / 0.0 | — | 4.2 / 7.3 / 8.3% | — |
+| lc0-original | rand200 | −9.9 | 2/151 | 16.9% | — |
+| t82-swa | top30 | +6.1 | 97/6 | 7.1% | 0.39 |
+| t82-swa | top60 | +10.4 | 162/6 | 9.8% | 0.55 |
+| t82-swa | top100 | +11.2 | 190/22 | 12.5% | 0.67 |
+| t82-swa | top200 | +14.4 | 232/16 | 16.0% | 0.85 |
+| t82-swa | rand30/60/100 | −0.7 / −1.1 / −1.5 | — | 2.7% (k=30) | — |
+| t82-swa | rand200 | −7.8 | 0/117 | 10.4% | — |
+
+Reading: on lc0-original the brake is concentrated (most of the gain at top 30, levelling off by 60–100). On t82-swa it is more spread
+out: the gain keeps rising with k, and even top 200 (+14.4) does not reach lc0's top 30 (+15.9). At equal disturbance (7.1% of normal
+moves changed at top 30) lc0 gains +16 vs t82 +6. Random sets never help; at k=200 they hurt. The t82 "smaller effect" of D6.3 is
+partly a localization difference, not only a weaker brake.
+
+### E. When does look-ahead appear relative to the brake? (test90 run 3, from scratch)
+
+Look-ahead probe: per-square linear probe for the third move's target square (Jenner et al. style), trained md5-even, tested md5-odd;
+the best layer is reported (prior/majority 0.059). Relay cut: D6.5 protocol, cutting t1→t3 relay heads after softmax vs cutting another
+key; Δgap is the change in the logit gap to the solution move on puzzles the net solves first-move.
+
+| checkpoint | D4.6 brake stage | solve (first) | probe best | relay Δgap | control Δgap | n |
+|---|---|---|---|---|---|---|
+| #900015 | none | 0.090 | 0.174 | 0.000 | 0.001 | 188 |
+| #900060 | none | 0.136 | 0.199 | 0.003 | 0.016 | 283 |
+| #900105 | none | 0.133 | 0.172 | −0.000 | 0.004 | 258 |
+| #900135 | diffuse veto | 0.292 | 0.233 | −0.002 | −0.013 | 575 |
+| #900150 | diffuse veto | 0.345 | 0.177 | −0.000 | −0.001 | 681 |
+| #900165 | diffuse veto | 0.315 | 0.189 | 0.001 | 0.011 | 623 |
+| #900180 | diffuse veto | 0.221 | 0.204 | 0.002 | 0.038 | 434 |
+| #900200 | diffuse veto | 0.160 | 0.220 | 0.001 | 0.015 | 312 |
+| #900225 | localized brake | 0.135 | 0.225 | 0.002 | 0.034 | 281 |
+| #900255 | over-braking dip | 0.118 | 0.459 | −0.007 | 0.009 | 243 |
+| #900285 | localized | 0.142 | 0.512 | −0.126 | −0.031 | 281 |
+| #900320 | localized | 0.241 | 0.543 | −0.734 | −0.106 | 464 |
+| #900370 | localized | 0.275 | 0.557 | −0.799 | −0.126 | 535 |
+| #900434 | localized | 0.366 | 0.579 | −0.667 | −0.122 | 705 |
+| #900000 (pretrained ref) | — | 0.889 | 0.926 | −1.207 | −0.055 | 1762 |
+| lc0-original (ref) | — | 0.701 | 0.789 | −1.008 | −0.273 | 1358 |
+| t82-swa (ref) | — | 0.723 | 0.826 | −1.266 | −0.200 | 1408 |
+
+Reading:
+1. The diffuse veto (#900135–#900200) appears before any look-ahead: the probe stays at its ~0.17–0.23 floor and the relay cut does nothing.
+   The earliest brake cannot be suppressing look-ahead, because there is none to suppress; it acts on surface statistics.
+2. The localized, sacrifice-selective brake (#900225) appears at about the same time as look-ahead. The probe jumps at #900255
+   (0.23 → 0.46); the relay heads become causal at #900285 and reach about 6× the control by #900320. The over-braking dip (#900255)
+   falls exactly at the probe jump. Checkpoint spacing (15–50k steps) cannot order these two events.
+3. All three trained references show a strong probe (0.79–0.93) and a relay effect 4–20× the control, so the look-ahead signature
+   is present in every network that carries the brake.
+Interpretation: the brake begins as a game-statistics prior learned before the network can look ahead; it becomes localized
+just as look-ahead arrives, consistent with the prior being re-expressed as a veto on candidate lines the new look-ahead proposes.
+The batch stalled for ~75 min in its own GPU-memory wait before the last net (t82-swa); it was stopped and resumed with part E only
+(the script skips finished nets). No results were affected.

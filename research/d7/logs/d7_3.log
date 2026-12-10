@@ -1,0 +1,679 @@
+19:20:06 S lc0-original: 1500 fresh puzzles at 2/4/6/8 nodes
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:20:22   s_lc0-original_orig.csv: 200 puzzles, 16s
+19:20:37   s_lc0-original_orig.csv: 400 puzzles, 30s
+19:20:52   s_lc0-original_orig.csv: 600 puzzles, 46s
+19:21:08   s_lc0-original_orig.csv: 800 puzzles, 62s
+19:21:23   s_lc0-original_orig.csv: 1000 puzzles, 77s
+19:21:38   s_lc0-original_orig.csv: 1200 puzzles, 92s
+19:21:53   s_lc0-original_orig.csv: 1400 puzzles, 107s
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:22:52 S t82-swa-7464000: 1500 fresh puzzles at 2/4/6/8 nodes
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:23:09   s_t82-swa-7464000_orig.csv: 200 puzzles, 17s
+19:23:24   s_t82-swa-7464000_orig.csv: 400 puzzles, 32s
+19:23:40   s_t82-swa-7464000_orig.csv: 600 puzzles, 48s
+19:23:56   s_t82-swa-7464000_orig.csv: 800 puzzles, 64s
+19:24:12   s_t82-swa-7464000_orig.csv: 1000 puzzles, 80s
+19:24:28   s_t82-swa-7464000_orig.csv: 1200 puzzles, 96s
+19:24:43   s_t82-swa-7464000_orig.csv: 1400 puzzles, 110s
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+                net              method     n   full  first     lo     hi  gate_only  method_only  p_vs_gate
+0      lc0-original        MCTS 2 nodes  1500  0.859  0.861  0.841  0.875        154            8        0.0
+1      lc0-original        MCTS 4 nodes  1500  0.865  0.867  0.847  0.882        145            8        0.0
+2      lc0-original        MCTS 6 nodes  1500  0.867  0.868  0.849  0.885        145           11        0.0
+3      lc0-original        MCTS 8 nodes  1500  0.873  0.874  0.856  0.889        136           12        0.0
+4      lc0-original        MCTS 1 nodes  1500  0.727  0.727  0.705  0.749        348            5        0.0
+5      lc0-original       MCTS 16 nodes  1500  0.919  0.920  0.905  0.932         71           15        0.0
+6      lc0-original     policy (1 pass)  1500  0.727  0.727  0.704  0.749        349            5        0.0
+7      lc0-original  gate (<= 6 passes)  1500  0.956  0.959  0.945  0.966          0            0        1.0
+8   t82-swa-7464000        MCTS 2 nodes  1500  0.857  0.860  0.839  0.874        162            6        0.0
+9   t82-swa-7464000        MCTS 4 nodes  1500  0.857  0.860  0.839  0.874        162            6        0.0
+10  t82-swa-7464000        MCTS 6 nodes  1500  0.858  0.861  0.839  0.876        162            8        0.0
+11  t82-swa-7464000        MCTS 8 nodes  1500  0.870  0.873  0.853  0.887        144            8        0.0
+12  t82-swa-7464000        MCTS 1 nodes  1500  0.747  0.749  0.725  0.769        328            8        0.0
+13  t82-swa-7464000       MCTS 16 nodes  1500  0.915  0.918  0.901  0.929         82           14        0.0
+14  t82-swa-7464000     policy (1 pass)  1500  0.748  0.749  0.726  0.770        327            8        0.0
+15  t82-swa-7464000  gate (<= 6 passes)  1500  0.961  0.963  0.951  0.970          0            0        1.0
+19:25:49 K lc0-original orig
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:25:52   k_lc0-original_orig.csv: 200 puzzles, 3s
+19:25:54   k_lc0-original_orig.csv: 400 puzzles, 5s
+19:25:56   k_lc0-original_orig.csv: 600 puzzles, 6s
+19:25:57   k_lc0-original_orig.csv: 800 puzzles, 8s
+19:25:59   k_lc0-original_orig.csv: 1000 puzzles, 10s
+19:26:01   k_lc0-original_orig.csv: 1200 puzzles, 12s
+19:26:03   k_lc0-original_orig.csv: 1400 puzzles, 14s
+19:26:05   k_lc0-original_orig.csv: 1600 puzzles, 16s
+19:26:07   k_lc0-original_orig.csv: 1800 puzzles, 18s
+19:26:09   k_lc0-original_orig.csv: 2000 puzzles, 20s
+19:26:11   k_lc0-original_orig.csv: 2200 puzzles, 21s
+19:26:13   k_lc0-original_orig.csv: 2400 puzzles, 23s
+19:26:23 K lc0-original top30
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:26:27   k_lc0-original_top30.csv: 200 puzzles, 4s
+19:26:29   k_lc0-original_top30.csv: 400 puzzles, 5s
+19:26:30   k_lc0-original_top30.csv: 600 puzzles, 7s
+19:26:32   k_lc0-original_top30.csv: 800 puzzles, 9s
+19:26:34   k_lc0-original_top30.csv: 1000 puzzles, 11s
+19:26:36   k_lc0-original_top30.csv: 1200 puzzles, 13s
+19:26:38   k_lc0-original_top30.csv: 1400 puzzles, 15s
+19:26:40   k_lc0-original_top30.csv: 1600 puzzles, 17s
+19:26:42   k_lc0-original_top30.csv: 1800 puzzles, 19s
+19:26:44   k_lc0-original_top30.csv: 2000 puzzles, 21s
+19:26:46   k_lc0-original_top30.csv: 2200 puzzles, 23s
+19:26:48   k_lc0-original_top30.csv: 2400 puzzles, 24s
+19:26:58 K lc0-original top60
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:27:02   k_lc0-original_top60.csv: 200 puzzles, 4s
+19:27:04   k_lc0-original_top60.csv: 400 puzzles, 6s
+19:27:06   k_lc0-original_top60.csv: 600 puzzles, 8s
+19:27:08   k_lc0-original_top60.csv: 800 puzzles, 10s
+19:27:09   k_lc0-original_top60.csv: 1000 puzzles, 11s
+19:27:11   k_lc0-original_top60.csv: 1200 puzzles, 13s
+19:27:13   k_lc0-original_top60.csv: 1400 puzzles, 15s
+19:27:15   k_lc0-original_top60.csv: 1600 puzzles, 17s
+19:27:17   k_lc0-original_top60.csv: 1800 puzzles, 19s
+19:27:19   k_lc0-original_top60.csv: 2000 puzzles, 21s
+19:27:21   k_lc0-original_top60.csv: 2200 puzzles, 23s
+19:27:23   k_lc0-original_top60.csv: 2400 puzzles, 25s
+19:27:34 K lc0-original top100
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:27:37   k_lc0-original_top100.csv: 200 puzzles, 4s
+19:27:39   k_lc0-original_top100.csv: 400 puzzles, 6s
+19:27:41   k_lc0-original_top100.csv: 600 puzzles, 8s
+19:27:43   k_lc0-original_top100.csv: 800 puzzles, 9s
+19:27:45   k_lc0-original_top100.csv: 1000 puzzles, 11s
+19:27:47   k_lc0-original_top100.csv: 1200 puzzles, 13s
+19:27:49   k_lc0-original_top100.csv: 1400 puzzles, 15s
+19:27:51   k_lc0-original_top100.csv: 1600 puzzles, 17s
+19:27:53   k_lc0-original_top100.csv: 1800 puzzles, 19s
+19:27:55   k_lc0-original_top100.csv: 2000 puzzles, 21s
+19:27:56   k_lc0-original_top100.csv: 2200 puzzles, 23s
+19:27:58   k_lc0-original_top100.csv: 2400 puzzles, 25s
+19:28:09 K lc0-original top200
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:28:13   k_lc0-original_top200.csv: 200 puzzles, 4s
+19:28:15   k_lc0-original_top200.csv: 400 puzzles, 5s
+19:28:17   k_lc0-original_top200.csv: 600 puzzles, 7s
+19:28:18   k_lc0-original_top200.csv: 800 puzzles, 9s
+19:28:20   k_lc0-original_top200.csv: 1000 puzzles, 11s
+19:28:22   k_lc0-original_top200.csv: 1200 puzzles, 13s
+19:28:24   k_lc0-original_top200.csv: 1400 puzzles, 15s
+19:28:26   k_lc0-original_top200.csv: 1600 puzzles, 16s
+19:28:28   k_lc0-original_top200.csv: 1800 puzzles, 18s
+19:28:30   k_lc0-original_top200.csv: 2000 puzzles, 20s
+19:28:32   k_lc0-original_top200.csv: 2200 puzzles, 22s
+19:28:33   k_lc0-original_top200.csv: 2400 puzzles, 24s
+19:28:45 K lc0-original rand30
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:28:48   k_lc0-original_rand30.csv: 200 puzzles, 3s
+19:28:50   k_lc0-original_rand30.csv: 400 puzzles, 5s
+19:28:52   k_lc0-original_rand30.csv: 600 puzzles, 7s
+19:28:54   k_lc0-original_rand30.csv: 800 puzzles, 9s
+19:28:55   k_lc0-original_rand30.csv: 1000 puzzles, 10s
+19:28:57   k_lc0-original_rand30.csv: 1200 puzzles, 12s
+19:28:59   k_lc0-original_rand30.csv: 1400 puzzles, 14s
+19:29:01   k_lc0-original_rand30.csv: 1600 puzzles, 16s
+19:29:03   k_lc0-original_rand30.csv: 1800 puzzles, 18s
+19:29:05   k_lc0-original_rand30.csv: 2000 puzzles, 20s
+19:29:07   k_lc0-original_rand30.csv: 2200 puzzles, 22s
+19:29:09   k_lc0-original_rand30.csv: 2400 puzzles, 24s
+19:29:19 K lc0-original rand60
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:29:23   k_lc0-original_rand60.csv: 200 puzzles, 4s
+19:29:25   k_lc0-original_rand60.csv: 400 puzzles, 5s
+19:29:26   k_lc0-original_rand60.csv: 600 puzzles, 7s
+19:29:28   k_lc0-original_rand60.csv: 800 puzzles, 9s
+19:29:30   k_lc0-original_rand60.csv: 1000 puzzles, 11s
+19:29:32   k_lc0-original_rand60.csv: 1200 puzzles, 13s
+19:29:34   k_lc0-original_rand60.csv: 1400 puzzles, 14s
+19:29:36   k_lc0-original_rand60.csv: 1600 puzzles, 16s
+19:29:38   k_lc0-original_rand60.csv: 1800 puzzles, 18s
+19:29:40   k_lc0-original_rand60.csv: 2000 puzzles, 20s
+19:29:42   k_lc0-original_rand60.csv: 2200 puzzles, 22s
+19:29:44   k_lc0-original_rand60.csv: 2400 puzzles, 24s
+19:29:55 K lc0-original rand100
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:29:58   k_lc0-original_rand100.csv: 200 puzzles, 3s
+19:30:00   k_lc0-original_rand100.csv: 400 puzzles, 5s
+19:30:02   k_lc0-original_rand100.csv: 600 puzzles, 7s
+19:30:04   k_lc0-original_rand100.csv: 800 puzzles, 9s
+19:30:06   k_lc0-original_rand100.csv: 1000 puzzles, 11s
+19:30:08   k_lc0-original_rand100.csv: 1200 puzzles, 13s
+19:30:09   k_lc0-original_rand100.csv: 1400 puzzles, 15s
+19:30:11   k_lc0-original_rand100.csv: 1600 puzzles, 16s
+19:30:13   k_lc0-original_rand100.csv: 1800 puzzles, 18s
+19:30:15   k_lc0-original_rand100.csv: 2000 puzzles, 20s
+19:30:17   k_lc0-original_rand100.csv: 2200 puzzles, 22s
+19:30:19   k_lc0-original_rand100.csv: 2400 puzzles, 24s
+19:30:30 K lc0-original rand200
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:30:33   k_lc0-original_rand200.csv: 200 puzzles, 3s
+19:30:35   k_lc0-original_rand200.csv: 400 puzzles, 5s
+19:30:37   k_lc0-original_rand200.csv: 600 puzzles, 7s
+19:30:39   k_lc0-original_rand200.csv: 800 puzzles, 9s
+19:30:41   k_lc0-original_rand200.csv: 1000 puzzles, 11s
+19:30:43   k_lc0-original_rand200.csv: 1200 puzzles, 13s
+19:30:44   k_lc0-original_rand200.csv: 1400 puzzles, 15s
+19:30:46   k_lc0-original_rand200.csv: 1600 puzzles, 16s
+19:30:48   k_lc0-original_rand200.csv: 1800 puzzles, 18s
+19:30:50   k_lc0-original_rand200.csv: 2000 puzzles, 20s
+19:30:52   k_lc0-original_rand200.csv: 2200 puzzles, 22s
+19:30:54   k_lc0-original_rand200.csv: 2400 puzzles, 24s
+19:30:58 K t82-swa-7464000 orig
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:31:02   k_t82-swa-7464000_orig.csv: 200 puzzles, 4s
+19:31:04   k_t82-swa-7464000_orig.csv: 400 puzzles, 6s
+19:31:06   k_t82-swa-7464000_orig.csv: 600 puzzles, 8s
+19:31:08   k_t82-swa-7464000_orig.csv: 800 puzzles, 9s
+19:31:09   k_t82-swa-7464000_orig.csv: 1000 puzzles, 11s
+19:31:11   k_t82-swa-7464000_orig.csv: 1200 puzzles, 13s
+19:31:13   k_t82-swa-7464000_orig.csv: 1400 puzzles, 15s
+19:31:15   k_t82-swa-7464000_orig.csv: 1600 puzzles, 17s
+19:31:17   k_t82-swa-7464000_orig.csv: 1800 puzzles, 19s
+19:31:19   k_t82-swa-7464000_orig.csv: 2000 puzzles, 21s
+19:31:21   k_t82-swa-7464000_orig.csv: 2200 puzzles, 23s
+19:31:23   k_t82-swa-7464000_orig.csv: 2400 puzzles, 25s
+19:31:34 K t82-swa-7464000 top30
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:31:38   k_t82-swa-7464000_top30.csv: 200 puzzles, 3s
+19:31:40   k_t82-swa-7464000_top30.csv: 400 puzzles, 5s
+19:31:42   k_t82-swa-7464000_top30.csv: 600 puzzles, 7s
+19:31:44   k_t82-swa-7464000_top30.csv: 800 puzzles, 9s
+19:31:45   k_t82-swa-7464000_top30.csv: 1000 puzzles, 11s
+19:31:47   k_t82-swa-7464000_top30.csv: 1200 puzzles, 13s
+19:31:49   k_t82-swa-7464000_top30.csv: 1400 puzzles, 15s
+19:31:51   k_t82-swa-7464000_top30.csv: 1600 puzzles, 17s
+19:31:53   k_t82-swa-7464000_top30.csv: 1800 puzzles, 19s
+19:31:55   k_t82-swa-7464000_top30.csv: 2000 puzzles, 21s
+19:31:57   k_t82-swa-7464000_top30.csv: 2200 puzzles, 23s
+19:31:59   k_t82-swa-7464000_top30.csv: 2400 puzzles, 25s
+19:32:10 K t82-swa-7464000 top60
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:32:14   k_t82-swa-7464000_top60.csv: 200 puzzles, 4s
+19:32:16   k_t82-swa-7464000_top60.csv: 400 puzzles, 6s
+19:32:17   k_t82-swa-7464000_top60.csv: 600 puzzles, 7s
+19:32:19   k_t82-swa-7464000_top60.csv: 800 puzzles, 9s
+19:32:21   k_t82-swa-7464000_top60.csv: 1000 puzzles, 11s
+19:32:23   k_t82-swa-7464000_top60.csv: 1200 puzzles, 13s
+19:32:25   k_t82-swa-7464000_top60.csv: 1400 puzzles, 15s
+19:32:27   k_t82-swa-7464000_top60.csv: 1600 puzzles, 17s
+19:32:29   k_t82-swa-7464000_top60.csv: 1800 puzzles, 19s
+19:32:31   k_t82-swa-7464000_top60.csv: 2000 puzzles, 21s
+19:32:33   k_t82-swa-7464000_top60.csv: 2200 puzzles, 22s
+19:32:34   k_t82-swa-7464000_top60.csv: 2400 puzzles, 24s
+19:32:47 K t82-swa-7464000 top100
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:32:50   k_t82-swa-7464000_top100.csv: 200 puzzles, 3s
+19:32:52   k_t82-swa-7464000_top100.csv: 400 puzzles, 5s
+19:32:54   k_t82-swa-7464000_top100.csv: 600 puzzles, 7s
+19:32:56   k_t82-swa-7464000_top100.csv: 800 puzzles, 9s
+19:32:57   k_t82-swa-7464000_top100.csv: 1000 puzzles, 11s
+19:32:59   k_t82-swa-7464000_top100.csv: 1200 puzzles, 13s
+19:33:01   k_t82-swa-7464000_top100.csv: 1400 puzzles, 15s
+19:33:03   k_t82-swa-7464000_top100.csv: 1600 puzzles, 17s
+19:33:05   k_t82-swa-7464000_top100.csv: 1800 puzzles, 19s
+19:33:07   k_t82-swa-7464000_top100.csv: 2000 puzzles, 20s
+19:33:09   k_t82-swa-7464000_top100.csv: 2200 puzzles, 22s
+19:33:11   k_t82-swa-7464000_top100.csv: 2400 puzzles, 24s
+19:33:24 K t82-swa-7464000 top200
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:33:27   k_t82-swa-7464000_top200.csv: 200 puzzles, 4s
+19:33:29   k_t82-swa-7464000_top200.csv: 400 puzzles, 6s
+19:33:31   k_t82-swa-7464000_top200.csv: 600 puzzles, 8s
+19:33:33   k_t82-swa-7464000_top200.csv: 800 puzzles, 9s
+19:33:35   k_t82-swa-7464000_top200.csv: 1000 puzzles, 11s
+19:33:37   k_t82-swa-7464000_top200.csv: 1200 puzzles, 13s
+19:33:39   k_t82-swa-7464000_top200.csv: 1400 puzzles, 15s
+19:33:41   k_t82-swa-7464000_top200.csv: 1600 puzzles, 17s
+19:33:43   k_t82-swa-7464000_top200.csv: 1800 puzzles, 19s
+19:33:45   k_t82-swa-7464000_top200.csv: 2000 puzzles, 21s
+19:33:47   k_t82-swa-7464000_top200.csv: 2200 puzzles, 23s
+19:33:49   k_t82-swa-7464000_top200.csv: 2400 puzzles, 25s
+19:33:59 K t82-swa-7464000 rand30
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:34:03   k_t82-swa-7464000_rand30.csv: 200 puzzles, 4s
+19:34:05   k_t82-swa-7464000_rand30.csv: 400 puzzles, 6s
+19:34:07   k_t82-swa-7464000_rand30.csv: 600 puzzles, 7s
+19:34:08   k_t82-swa-7464000_rand30.csv: 800 puzzles, 9s
+19:34:10   k_t82-swa-7464000_rand30.csv: 1000 puzzles, 11s
+19:34:12   k_t82-swa-7464000_rand30.csv: 1200 puzzles, 13s
+19:34:14   k_t82-swa-7464000_rand30.csv: 1400 puzzles, 15s
+19:34:16   k_t82-swa-7464000_rand30.csv: 1600 puzzles, 17s
+19:34:18   k_t82-swa-7464000_rand30.csv: 1800 puzzles, 19s
+19:34:20   k_t82-swa-7464000_rand30.csv: 2000 puzzles, 21s
+19:34:22   k_t82-swa-7464000_rand30.csv: 2200 puzzles, 22s
+19:34:24   k_t82-swa-7464000_rand30.csv: 2400 puzzles, 24s
+19:34:35 K t82-swa-7464000 rand60
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:34:39   k_t82-swa-7464000_rand60.csv: 200 puzzles, 4s
+19:34:41   k_t82-swa-7464000_rand60.csv: 400 puzzles, 6s
+19:34:42   k_t82-swa-7464000_rand60.csv: 600 puzzles, 8s
+19:34:44   k_t82-swa-7464000_rand60.csv: 800 puzzles, 9s
+19:34:46   k_t82-swa-7464000_rand60.csv: 1000 puzzles, 11s
+19:34:48   k_t82-swa-7464000_rand60.csv: 1200 puzzles, 13s
+19:34:50   k_t82-swa-7464000_rand60.csv: 1400 puzzles, 15s
+19:34:52   k_t82-swa-7464000_rand60.csv: 1600 puzzles, 17s
+19:34:54   k_t82-swa-7464000_rand60.csv: 1800 puzzles, 19s
+19:34:56   k_t82-swa-7464000_rand60.csv: 2000 puzzles, 21s
+19:34:58   k_t82-swa-7464000_rand60.csv: 2200 puzzles, 23s
+19:35:00   k_t82-swa-7464000_rand60.csv: 2400 puzzles, 25s
+19:35:11 K t82-swa-7464000 rand100
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:35:15   k_t82-swa-7464000_rand100.csv: 200 puzzles, 4s
+19:35:17   k_t82-swa-7464000_rand100.csv: 400 puzzles, 5s
+19:35:19   k_t82-swa-7464000_rand100.csv: 600 puzzles, 7s
+19:35:21   k_t82-swa-7464000_rand100.csv: 800 puzzles, 9s
+19:35:22   k_t82-swa-7464000_rand100.csv: 1000 puzzles, 11s
+19:35:24   k_t82-swa-7464000_rand100.csv: 1200 puzzles, 13s
+19:35:26   k_t82-swa-7464000_rand100.csv: 1400 puzzles, 15s
+19:35:28   k_t82-swa-7464000_rand100.csv: 1600 puzzles, 16s
+19:35:30   k_t82-swa-7464000_rand100.csv: 1800 puzzles, 18s
+19:35:32   k_t82-swa-7464000_rand100.csv: 2000 puzzles, 20s
+19:35:34   k_t82-swa-7464000_rand100.csv: 2200 puzzles, 22s
+19:35:36   k_t82-swa-7464000_rand100.csv: 2400 puzzles, 24s
+19:35:48 K t82-swa-7464000 rand200
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+19:35:51   k_t82-swa-7464000_rand200.csv: 200 puzzles, 3s
+19:35:53   k_t82-swa-7464000_rand200.csv: 400 puzzles, 5s
+19:35:55   k_t82-swa-7464000_rand200.csv: 600 puzzles, 7s
+19:35:57   k_t82-swa-7464000_rand200.csv: 800 puzzles, 9s
+19:35:59   k_t82-swa-7464000_rand200.csv: 1000 puzzles, 11s
+19:36:01   k_t82-swa-7464000_rand200.csv: 1200 puzzles, 13s
+19:36:03   k_t82-swa-7464000_rand200.csv: 1400 puzzles, 15s
+19:36:05   k_t82-swa-7464000_rand200.csv: 1600 puzzles, 17s
+19:36:07   k_t82-swa-7464000_rand200.csv: 1800 puzzles, 19s
+19:36:09   k_t82-swa-7464000_rand200.csv: 2000 puzzles, 21s
+19:36:11   k_t82-swa-7464000_rand200.csv: 2200 puzzles, 23s
+19:36:12   k_t82-swa-7464000_rand200.csv: 2400 puzzles, 25s
+/home/curious/Documents/hermes-projects/latent-gambit/research/d7/run_d7_3_batch.py:140: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  r["attr_share"] = float(mA[rk["rank"][:r["k"]]].sum() / mA.sum())
+                net  variant    k  fresh_full  fresh_gain  fresh_fixed  fresh_broken  fresh_p  ten_full  ten_gain  ten_fixed  ten_broken  ten_p  ccrl_changed  attr_share
+0      lc0-original     orig    0       0.727       0.000            0             0    1.000     0.877     0.000          0           0  1.000         0.000         NaN
+1      lc0-original    top30   30       0.887       0.159          239             0    0.000     0.912     0.035         35           0  0.000         0.071       0.414
+2      lc0-original   rand30   30       0.728       0.001            3             2    1.000     0.879     0.002          5           3  0.727         0.042         NaN
+3      lc0-original    top60   60       0.927       0.199          301             2    0.000     0.910     0.033         42           9  0.000         0.131       0.583
+4      lc0-original   rand60   60       0.727       0.000            2             2    1.000     0.868    -0.009          4          13  0.049         0.073         NaN
+5      lc0-original   top100  100       0.941       0.214          324             3    0.000     0.915     0.038         52          14  0.000         0.206       0.720
+6      lc0-original  rand100  100       0.727       0.000            4             4    1.000     0.871    -0.006          4          10  0.180         0.083         NaN
+7      lc0-original   top200  200       0.951       0.223          341             6    0.000     0.906     0.029         54          25  0.001         0.282       0.891
+8      lc0-original  rand200  200       0.628      -0.099            2           151    0.000     0.813    -0.064         10          74  0.000         0.169         NaN
+9   t82-swa-7464000     orig    0       0.747       0.000            0             0    1.000     0.880     0.000          0           0  1.000         0.000         NaN
+10  t82-swa-7464000    top30   30       0.808       0.061           97             6    0.000     0.889     0.009         23          14  0.188         0.071       0.393
+11  t82-swa-7464000   rand30   30       0.741      -0.007            1            11    0.006     0.875    -0.005          2           7  0.180         0.027         NaN
+12  t82-swa-7464000    top60   60       0.851       0.104          162             6    0.000     0.897     0.017         33          16  0.021         0.098       0.545
+13  t82-swa-7464000   rand60   60       0.736      -0.011            2            19    0.000     0.875    -0.005          5          10  0.302         0.042         NaN
+14  t82-swa-7464000   top100  100       0.859       0.112          190            22    0.000     0.890     0.010         36          26  0.253         0.125       0.674
+15  t82-swa-7464000  rand100  100       0.733      -0.015            1            23    0.000     0.870    -0.010          4          14  0.031         0.058         NaN
+16  t82-swa-7464000   top200  200       0.891       0.144          232            16    0.000     0.898     0.018         47          29  0.050         0.160       0.848
+17  t82-swa-7464000  rand200  200       0.669      -0.078            0           117    0.000     0.846    -0.034          6          40  0.000         0.104         NaN
+19:36:24 E: 4000 puzzles, 2002 in the odd (test) half
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:39:28 E run3_900000: solve 0.889 probe best 0.926 (prior 0.059) relay dgap -1.207 ctrl -0.055 n=1762  3.1 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:42:07 E run3_900015: solve 0.090 probe best 0.174 (prior 0.059) relay dgap 0.000 ctrl 0.001 n=188  2.7 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:44:49 E run3_900060: solve 0.136 probe best 0.199 (prior 0.059) relay dgap 0.003 ctrl 0.016 n=283  2.7 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:47:43 E run3_900105: solve 0.133 probe best 0.172 (prior 0.059) relay dgap -0.000 ctrl 0.004 n=258  2.9 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:50:34 E run3_900135: solve 0.292 probe best 0.233 (prior 0.059) relay dgap -0.002 ctrl -0.013 n=575  2.9 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:53:24 E run3_900150: solve 0.345 probe best 0.177 (prior 0.059) relay dgap -0.000 ctrl -0.001 n=681  2.8 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:56:15 E run3_900165: solve 0.315 probe best 0.189 (prior 0.059) relay dgap 0.001 ctrl 0.011 n=623  2.8 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+19:59:02 E run3_900180: solve 0.221 probe best 0.204 (prior 0.059) relay dgap 0.002 ctrl 0.038 n=434  2.8 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+20:02:05 E run3_900200: solve 0.160 probe best 0.220 (prior 0.059) relay dgap 0.001 ctrl 0.015 n=312  3.0 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+20:04:58 E run3_900225: solve 0.135 probe best 0.225 (prior 0.059) relay dgap 0.002 ctrl 0.034 n=281  2.9 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+20:07:53 E run3_900255: solve 0.118 probe best 0.459 (prior 0.059) relay dgap -0.007 ctrl 0.009 n=243  2.9 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+20:10:40 E run3_900285: solve 0.142 probe best 0.512 (prior 0.059) relay dgap -0.126 ctrl -0.031 n=281  2.8 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+20:13:36 E run3_900320: solve 0.241 probe best 0.543 (prior 0.059) relay dgap -0.734 ctrl -0.106 n=464  2.9 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+20:16:39 E run3_900370: solve 0.275 probe best 0.557 (prior 0.059) relay dgap -0.799 ctrl -0.126 n=535  3.0 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+20:19:42 E run3_900434: solve 0.366 probe best 0.579 (prior 0.059) relay dgap -0.667 ctrl -0.122 n=705  3.1 min
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+20:21:41 E lc0-original: solve 0.701 probe best 0.789 (prior 0.059) relay dgap -1.008 ctrl -0.273 n=1358  2.0 min
+20:21:41 waiting for 2048 MB free GPU memory (now 1745)
+20:22:41 waiting for 2048 MB free GPU memory (now 1806)
+20:23:41 waiting for 2048 MB free GPU memory (now 1788)
+20:24:41 waiting for 2048 MB free GPU memory (now 1801)
+20:25:41 waiting for 2048 MB free GPU memory (now 1726)
+20:26:41 waiting for 2048 MB free GPU memory (now 1730)
+20:27:41 waiting for 2048 MB free GPU memory (now 1781)
+20:28:41 waiting for 2048 MB free GPU memory (now 1747)
+20:29:41 waiting for 2048 MB free GPU memory (now 1778)
+20:30:41 waiting for 2048 MB free GPU memory (now 1815)
+20:31:41 waiting for 2048 MB free GPU memory (now 1807)
+20:32:41 waiting for 2048 MB free GPU memory (now 1780)
+20:33:41 waiting for 2048 MB free GPU memory (now 1706)
+20:34:41 waiting for 2048 MB free GPU memory (now 1762)
+20:35:41 waiting for 2048 MB free GPU memory (now 1753)
+20:36:41 waiting for 2048 MB free GPU memory (now 1793)
+20:37:41 waiting for 2048 MB free GPU memory (now 1798)
+20:38:41 waiting for 2048 MB free GPU memory (now 1820)
+20:39:41 waiting for 2048 MB free GPU memory (now 1703)
+20:40:41 waiting for 2048 MB free GPU memory (now 1727)
+20:41:41 waiting for 2048 MB free GPU memory (now 1711)
+20:42:41 waiting for 2048 MB free GPU memory (now 1762)
+20:43:41 waiting for 2048 MB free GPU memory (now 1827)
+20:44:42 waiting for 2048 MB free GPU memory (now 1838)
+20:45:42 waiting for 2048 MB free GPU memory (now 1840)
+20:46:42 waiting for 2048 MB free GPU memory (now 1855)
+20:47:42 waiting for 2048 MB free GPU memory (now 1866)
+20:48:42 waiting for 2048 MB free GPU memory (now 1882)
+20:49:42 waiting for 2048 MB free GPU memory (now 1893)
+20:50:42 waiting for 2048 MB free GPU memory (now 1894)
+20:51:42 waiting for 2048 MB free GPU memory (now 1892)
+20:52:42 waiting for 2048 MB free GPU memory (now 1889)
+20:53:42 waiting for 2048 MB free GPU memory (now 1887)
+20:54:42 waiting for 2048 MB free GPU memory (now 1915)
+20:55:42 waiting for 2048 MB free GPU memory (now 1897)
+20:56:42 waiting for 2048 MB free GPU memory (now 1867)
+20:57:42 waiting for 2048 MB free GPU memory (now 1866)
+20:58:42 waiting for 2048 MB free GPU memory (now 1866)
+20:59:42 waiting for 2048 MB free GPU memory (now 1865)
+21:00:42 waiting for 2048 MB free GPU memory (now 1782)
+21:01:42 waiting for 2048 MB free GPU memory (now 1669)
+21:02:42 waiting for 2048 MB free GPU memory (now 1736)
+21:03:42 waiting for 2048 MB free GPU memory (now 1687)
+21:04:42 waiting for 2048 MB free GPU memory (now 1679)
+21:05:42 waiting for 2048 MB free GPU memory (now 1704)
+21:06:42 waiting for 2048 MB free GPU memory (now 1703)
+21:07:42 waiting for 2048 MB free GPU memory (now 1606)
+21:08:43 waiting for 2048 MB free GPU memory (now 1635)
+21:09:43 waiting for 2048 MB free GPU memory (now 1725)
+21:10:43 waiting for 2048 MB free GPU memory (now 1779)
+21:11:43 waiting for 2048 MB free GPU memory (now 1779)
+21:12:43 waiting for 2048 MB free GPU memory (now 1779)
+21:13:43 waiting for 2048 MB free GPU memory (now 1779)
+21:14:43 waiting for 2048 MB free GPU memory (now 1773)
+21:15:43 waiting for 2048 MB free GPU memory (now 1834)
+21:16:43 waiting for 2048 MB free GPU memory (now 1834)
+21:17:43 waiting for 2048 MB free GPU memory (now 1823)
+21:18:43 waiting for 2048 MB free GPU memory (now 1824)
+21:19:43 waiting for 2048 MB free GPU memory (now 1810)
+21:20:43 waiting for 2048 MB free GPU memory (now 1765)
+21:21:43 waiting for 2048 MB free GPU memory (now 1705)
+21:22:43 waiting for 2048 MB free GPU memory (now 1696)
+21:23:43 waiting for 2048 MB free GPU memory (now 1725)
+21:24:43 waiting for 2048 MB free GPU memory (now 1732)
+21:25:43 waiting for 2048 MB free GPU memory (now 1783)
+21:26:43 waiting for 2048 MB free GPU memory (now 1667)
+21:27:43 waiting for 2048 MB free GPU memory (now 1720)
+21:28:43 waiting for 2048 MB free GPU memory (now 1717)
+21:29:43 waiting for 2048 MB free GPU memory (now 1738)
+21:30:43 waiting for 2048 MB free GPU memory (now 1738)
+21:31:43 waiting for 2048 MB free GPU memory (now 1003)
+21:32:43 waiting for 2048 MB free GPU memory (now 1035)
+21:33:43 waiting for 2048 MB free GPU memory (now 1036)
+21:34:29 E: 4000 puzzles, 2002 in the odd (test) half
+/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Using device: cuda
+21:36:24 E t82-swa-7464000: solve 0.723 probe best 0.826 (prior 0.059) relay dgap -1.266 ctrl -0.200 n=1408  1.9 min
+21:36:24 done
