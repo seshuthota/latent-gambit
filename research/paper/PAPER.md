@@ -1,12 +1,12 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Draft v0.3, 2026-12-10. Internal review copy. Not for distribution."
+date: "Draft v0.4, 2026-12-10. Internal review copy. Not for distribution."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
 
-*Draft v0.3 (2026-12-10). Internal review copy; not for distribution. Authors: [to be added]. Changes from v0.1
-and v0.2 are listed at the end.*
+*Draft v0.4 (2026-12-10). Internal review copy; not for distribution. Authors: [to be added]. Changes from v0.1,
+v0.2 and v0.3 are listed at the end.*
 
 ## Abstract
 
@@ -34,9 +34,12 @@ fail *quickly*.
   figures are 0.73 and 0.60.
 - On hard puzzles, which are selected for sacrifices that look like failures yet work, it is at chance at every
   depth.
+- The moves it suppresses are moves humans rarely play: brake pressure tracks how unlikely a human-imitation
+  model finds the solution (partial coefficient −0.25), and forgotten puzzles are 6× enriched in sacrifices.
 
-**The data sets it.** Fine-tuning on 10% puzzle data for 2,000 steps rewrites the same units into a puzzle
-detector: puzzle AUC rises from 0.52 to 0.93.
+**The data sets it.** Fine-tuning on 10% puzzle data for 2,000 steps recalibrates the brake's output: on puzzles,
+the same units' AUC rises from 0.52 to 0.93. In a from-scratch training run, a diffuse veto forms before any
+look-ahead is detectable; the target-square brake localises when look-ahead appears.
 
 **A fix.** The value head is right where the brake is blind. A search-free gate plays the value head's preferred
 move among the policy's top 5 only when its value margin exceeds 0.05.
@@ -46,6 +49,9 @@ move among the policy's top 5 only when its value margin exceeds 0.05.
 - It changes 9–13% of moves in engine-game positions, at a cost indistinguishable from zero.
 - In 400 no-search games per network it beats the plain policy by +97 Elo [72, 123] on the main network and
   +70 Elo [47, 92] on Sandmann et al.'s.
+- At a matched budget it beats Lc0's own search: 95.6% vs 86.7% for 6-node MCTS on fresh hard puzzles.
+- With search, the brake matters little: MCTS solves every brake-forgotten puzzle by 64 nodes, and removing the
+  brake changes game strength by no more than about ±15 Elo at 32–256 nodes.
 
 ---
 
@@ -78,11 +84,13 @@ Our contributions:
      at chance on puzzles at every search depth.
    - In engine games it is more informative than the value head in every depth stratum on our main network.
      On Sandmann et al.'s network the advantage is smaller and depends on the candidate filter.
-4. **The data sets it (Section 7).** A small amount of puzzle data in fine-tuning rewrites the same units into a
-   puzzle detector at small cost in normal play.
+4. **The data sets it (Section 7).** The suppressed moves are the ones humans rarely play. A small amount of
+   puzzle data in fine-tuning recalibrates the brake's output at small cost in normal play. In a from-scratch
+   run a diffuse veto forms before look-ahead, and the brake localises as look-ahead appears.
 5. **A transferable fix (Section 8).** A confidence-gated value check exploits the complementary blind spots of
-   the policy brake and the value head. It transfers across six networks without retuning, and wins games
-   against the plain policy.
+   the policy brake and the value head. It transfers across six networks without retuning, wins games against
+   the plain policy, and beats Lc0's MCTS at a matched budget. With modest search the brake's puzzle cost
+   disappears.
 
 Every number in this paper comes from a script and a results file in the accompanying repository (Appendix A).
 
@@ -101,7 +109,11 @@ Every number in this paper comes from a script and a results file in the accompa
   set can carry a selective causal effect.
 
 **Training dynamics.** McGrath et al. (2022) probed concept acquisition in AlphaZero. Our fine-tuning result is
-a causal complement for one circuit.
+a causal complement for one circuit, and our from-scratch timeline orders the circuit against the emergence of
+look-ahead.
+
+**Human-like play.** Maia (McIlroy-Young et al., 2020) imitates human moves at a given rating. We use it as a
+behavioural yardstick for which moves are unusual in human play.
 
 **Suppression neurons.** Gurnee et al. (2024) describe late-layer suppression neurons in GPT-2 and neurons
 universal across seeds. The brake is a suppression-like set whose *function*, not its units, recurs across
@@ -212,6 +224,24 @@ What the table shows:
   targets rather than quiet ones.
 - On Sandmann et al.'s network the brake has the same signature at about half the logit strength.
 
+**How many units? (D7.3, k-sweep.)** We zeroed the top k units (k = 30, 60, 100, 200) and k random units
+ranked below 200, and solved 1,500 fresh hard puzzles at 1 node in Lc0 itself (full line).
+
+| k | main: solve gain (fixed/broken) | main: normal moves changed | t82-swa: solve gain (fixed/broken) | t82-swa: normal moves changed |
+|---|---|---|---|---|
+| 30 | +15.9 pts (239/0) | 7.1% | +6.1 pts (97/6) | 7.1% |
+| 60 | +19.9 (301/2) | 13.1% | +10.4 (162/6) | 9.8% |
+| 100 | +21.4 (324/3) | 20.6% | +11.2 (190/22) | 12.5% |
+| 200 | +22.3 (341/6) | 28.2% | +14.4 (232/16) | 16.0% |
+| random 30 / 200 | +0.1 / −9.9 | 4.2% / 16.9% | −0.7 / −7.8 | 2.7% / 10.4% |
+
+- On the main network the brake is concentrated: most of the gain comes from the top 30 units and it levels off
+  by 60–100.
+- On t82-swa the gain keeps rising with k, but even 200 units (+14.4) do not reach the main network's top 30.
+  At equal disturbance (7.1% of normal moves changed) the main network gains 16 points and t82-swa 6.
+- The weaker t82-swa brake is therefore partly a matter of localisation: its brake is spread over more units.
+- Random units never help, and at k = 200 they break about 150 solved puzzles.
+
 **The mechanism on Sandmann et al.'s network (D6.5).** We used the same protocol on both networks. Every choice
 was made on a selection half and evaluated on held-out puzzles.
 
@@ -302,26 +332,81 @@ training distribution when nothing arbitrates between it and the value head.
 
 ## 7. The data sets the prior
 
-**Fine-tuning rewrites the same units (D4.5, D4.5b; Fig. 4).**
+**The suppressed moves are moves humans rarely play (D7.2).**
+- Method: 15,000 puzzles, first solution move. *Brake pressure* is log p(solution | brake off) − log p(solution |
+  brake on). We compare it with Maia (McIlroy-Young et al., 2020), a network trained to imitate human players of
+  a given rating, and with the puzzle's Lichess rating. Controls: the brake-free policy's probability for the
+  move, solution length, number of legal moves, and puzzle set. 95% bootstrap CIs over puzzles.
+
+| | main network | t82-swa |
+|---|---|---|
+| Spearman(pressure, log P_Maia-1500(solution)) | −0.55 [−0.56, −0.54] | −0.27 [−0.28, −0.25] |
+| same, with controls (std. coefficient) | −0.25 [−0.27, −0.24] | −0.17 [−0.19, −0.15] |
+| Spearman(pressure, Lichess rating), raw / with controls | +0.24 / −0.01 | +0.23 / −0.04 |
+| rating gap, brake-forgotten − solved (adjusted) | +91 [58, 123] | +34 [−5, 72] |
+
+- The brake pushes hardest on moves that a human would not play in a game. This holds after controlling for how
+  likely the network finds the move without the brake, and for Maia at 1100, 1500 and 1900 alike.
+- Brake-forgotten moves are *game-unusual*, not merely hard. On the main network Maia-1500 plays them as its top
+  choice 11% of the time, less often than the moves of puzzles the network fails for other reasons (16%), even
+  though those puzzles are rated 250 points harder.
+- Puzzle difficulty for solvers, who know a tactic exists, is only weakly tied to the brake: the raw correlation
+  disappears with controls.
+- Themes (selected on one half of the puzzles, odds ratios on the other): brake-forgotten puzzles are enriched in
+  sacrifices (6.3× main / 5.7× t82-swa), attraction (5.5× / 3.9×) and mates in 3–4 (4–6×). They are depleted in
+  hanging pieces (0.10×) and short tactics (0.48×).
+- Maia learned from human games and Lc0 from self-play. "Human-like" here means that both share the same
+  game-statistics prior, not that Lc0 learned from humans. This replaces our earlier weak null on Maia-1's CNN
+  channels (v0.3, Appendix E), which compared components rather than behaviour.
+
+**Fine-tuning recalibrates the brake's output (D4.5, D4.5b; Fig. 4).**
 - Method: fine-tune the main network for 2,000 steps on CCRL positions mixed with a puzzle fraction f. Three
   seeds; f from 0 to 1; policy loss only.
-- With f = 0.1, the *same* 30 units become a puzzle detector: puzzle AUC rises from 0.52 to 0.93, and held-out
-  puzzle solving from 0.70 to 0.91.
+- With f = 0.1, fine-tuning recalibrates the output of the *same* 30 units: their puzzle AUC rises from 0.52 to
+  0.93, and held-out puzzle solving from 0.70 to 0.91.
 - Normal-play cost: 6.5 cp per position at f = 0.3, against 4.5 cp for CCRL-only fine-tuning. Dropping normal
   data entirely (f = 1) costs 33 cp and lowers the brake's game AUC to 0.69.
 - Seeds agree within 0.02; all McNemar p < 5×10⁻⁶.
 - The brake encodes "sacrifices like this usually fail" because that is true of the data, and a little
-  different data rewrites it.
+  different data shifts it.
 
 ![Fig. 4. Fine-tuning dose curve (3 seeds): brake puzzle and game AUC, held-out solving and normal-play cost vs puzzle fraction.](figs/f4_dose.png)
 
-**Along training (exploratory; Appendix D).**
-- In a pretrained-start run (`test80`, 12 checkpoints) the brake is present throughout. Its game accuracy tracks
-  how narrowly it fires on sacrifice squares, not training time.
-- In the one public from-scratch run (`test90`) it is absent at initialisation and appears in two stages: a
-  diffuse veto, then the target-square brake.
-- That run is a single seed ending at a weak network. We report it as exploratory: Lc0 has published no second
-  from-scratch run, and training one is beyond our compute.
+**The brake forms before look-ahead, and localises as look-ahead appears (D4.6, D7.3; Fig. 5).**
+- Run: `test90`, Lc0's one public from-scratch run (BT4, 15 layers), 14 checkpoints plus a pretrained reference.
+- Brake stages (D4.6): none at initialisation (#900015–#900105); a diffuse veto with game AUC 0.67–0.72
+  (#900135–#900200); a localised, target-square brake from #900225 (enrichment 1 → 3.3), with an over-braking
+  dip at #900255.
+- Look-ahead was measured at every checkpoint in two ways. A linear probe for the target square of the third
+  move, in the style of Jenner et al. (per square, best layer, trained and tested on disjoint puzzles; majority
+  baseline 0.06). And the relay-head protocol of Section 5: cutting t1→t3 attention in the checkpoint's own relay
+  heads vs cutting another key.
+
+| checkpoint | brake stage | first-move solve | look-ahead probe | relay cut Δgap | control cut |
+|---|---|---|---|---|---|
+| #900015–#900105 | none | 0.09–0.14 | 0.17–0.20 | 0.00 | 0.00–0.02 |
+| #900135–#900200 | diffuse veto | 0.16–0.35 | 0.18–0.23 | 0.00 | −0.01–0.04 |
+| #900225 | localised | 0.135 | 0.225 | 0.00 | 0.03 |
+| #900255 | over-braking dip | 0.118 | **0.459** | −0.01 | 0.01 |
+| #900285 | localised | 0.142 | 0.512 | −0.13 | −0.03 |
+| #900320–#900434 | localised | 0.24–0.37 | 0.54–0.58 | **−0.67 to −0.80** | −0.11 to −0.13 |
+| references: lc0-original / t82-swa / #900000 | | 0.70 / 0.72 / 0.89 | 0.79 / 0.83 / 0.93 | −1.01 / −1.27 / −1.21 | −0.27 / −0.20 / −0.06 |
+
+- **The diffuse veto precedes look-ahead.** Through #900200 the probe stays at its early floor and cutting the
+  relay heads does nothing. The first brake cannot be suppressing look-ahead, because there is none yet: it acts
+  on surface statistics of the move.
+- **The localised brake and look-ahead appear together.** The probe jumps at #900255, the relay heads become
+  causal at #900285, and by #900320 their effect is about 6× the control. The over-braking dip falls exactly at
+  the probe jump. Checkpoints are 15–50k steps apart, so we cannot say which comes first.
+- Every trained reference network shows both a strong probe and a strong relay effect.
+- A reading consistent with these data: the prior is learned first as a statistic about moves, then re-expressed
+  at the target square once look-ahead begins to propose forcing lines for it to veto.
+- In a pretrained-start run (`test80`, 12 checkpoints; Appendix D) the brake is present throughout, and its game
+  accuracy tracks how narrowly it fires on sacrifice squares, not training time.
+- This is one seed ending at a weak network (solve 0.37). Lc0 has published no second from-scratch run, and
+  training one is beyond our compute.
+
+![Fig. 5. From-scratch run test90: look-ahead probe and first-move solve (left), and the effect of cutting the relay heads vs a control cut (right), across checkpoints. Shading: diffuse veto (amber), localised brake (blue).](figs/f7_emerge.png)
 
 ## 8. A fix: a confidence-gated value check
 
@@ -365,11 +450,48 @@ How to read the table:
 | t82-swa | 150 / 179 / 71 | 0.599 [0.568, 0.630] | **+70** [+47, +92] | 6.8% |
 
 - The gate is not merely free in normal play: in games it is clearly stronger than the policy it corrects.
-- Two caveats:
-  - The gate spends up to 6 forward passes per move against 1.
-  - Searchless self-play Elo says nothing about Lc0 with MCTS, where the policy is only a prior.
+- It spends up to 6 forward passes per move against 1; the next comparison matches that budget.
 
 ![Fig. 6. Full-solution solve rate, policy vs gate, and normal-play cost of always-V vs the gate, per network.](figs/f6_gate.png)
+
+**The gate against search at a matched budget (D7.3).** Is the gain simply more compute? We ran Lc0's own MCTS
+(Lc0 0.33, CUDA) on the same 1,500 fresh hard puzzles, full-solution scoring.
+
+| network | policy | MCTS 2 | MCTS 4 | MCTS 6 | MCTS 8 | MCTS 16 | gate (≤ 6 passes) |
+|---|---|---|---|---|---|---|---|
+| lc0-original | 72.7% | 85.9% | 86.5% | 86.7% [84.9, 88.5] | 87.3% | 91.9% | **95.6%** [94.5, 96.6] |
+| t82-swa | 74.8% | 85.7% | 85.7% | 85.8% [83.9, 87.6] | 87.0% | 91.5% | **96.1%** [95.1, 97.0] |
+
+- Against 6-node MCTS the gate solves 145 puzzles that search misses and misses 11 that search solves on the main
+  network (McNemar p ≈ 5×10⁻³¹); on t82-swa, 162 vs 8 (p ≈ 2×10⁻³⁸).
+- It still beats 16-node MCTS: 71 vs 15 (p ≈ 7×10⁻¹⁰) and 82 vs 14 (p ≈ 7×10⁻¹³).
+- Search spends its early nodes below the policy's favourite, the move the brake has left on top. The gate spends
+  its passes on the value head's verdict for the move the brake pushed down.
+
+**What search does with the brake (D7.1).** We removed the brake from the weights themselves (top-30 units zeroed
+in the second FFN matrix; matches the hooked model to ≤ 1.7×10⁻³ in logits) and ran the edited networks in Lc0.
+
+| nodes | main: original → brake off | t82-swa: original → brake off |
+|---|---|---|
+| 1 | 72.7 → 88.7% (+15.9; 239 fixed / 0 broken) | 74.8 → 81.0% (+6.2; 98 / 5) |
+| 16 | 91.9 → 96.3% (+4.4) | 91.8 → 95.1% (+3.3) |
+| 64 | 97.1 → 98.8% (+1.7) | 97.1 → 98.3% (+1.2) |
+| 256 | 99.1 → 99.5% (+0.4, p = 0.07) | 99.1 → 99.4% (+0.3, p = 0.22) |
+
+- Search repairs the brake's damage quickly. MCTS solves every brake-forgotten puzzle by 64 nodes: they are easier
+  for search than the network's other failures.
+- Games (brake-off vs original, 200 colour-swapped CCRL starts, 400 games, adjudication at 200 plies):
+
+| network | 1 node | 32 nodes | 256 nodes | random-30 control, 1 / 256 nodes |
+|---|---|---|---|---|
+| lc0-original | −21 [−49, +6] | +10 [−9, +30] | −2 [−16, +10] | −4 [−26, +17] / 0 [−19, +19] |
+| t82-swa | −10 [−32, +13] | +5 [−13, +23] | +9 [−4, +22] | +5 [−10, +21] / +3 [−10, +19] |
+
+- At 1 node the point estimates are negative on both networks, consistent with the ~50 cp cost of removing the
+  brake on normal moves (Exp 3), though 400 games are too few to confirm an effect of about 15 Elo.
+- Under search (32–256 nodes) any game-play Elo difference is bounded within roughly ±15 Elo.
+- So the brake is a searchless-policy phenomenon. Without search it may earn a little in play (removing it gives
+  negative point estimates) and costs puzzles; once Lc0 searches it is nearly irrelevant. The gate is a fix for the policy, not for the engine.
 
 ## 9. Limitations
 
@@ -381,13 +503,32 @@ How to read the table:
 - **Engine labels.** "Works" is relative to Stockfish at depth 16 and 50 cp. Section 6 tests depths 1–20 and 100
   and 200 cp, but the labels remain engine-relative.
 - **Small sets.** The held-out forgotten sets for BT3 and t82-swa have 107 and 89 moves.
-- **Training dynamics.** The from-scratch evidence is one seed. The fine-tuning uses one learning rate and step
-  count.
-- **Playing strength.** Strength is measured in searchless self-play with unequal compute, not under MCTS.
+- **Training dynamics.** The from-scratch evidence is one seed, at 15–50k-step checkpoint spacing, ending at a
+  weak network. The fine-tuning uses one learning rate and step count.
+- **Playing strength.** The gate's Elo is measured in searchless self-play. Its puzzle advantage over MCTS is
+  measured at matched compute (2–16 nodes), but we did not play the gate inside MCTS. Brake removal under MCTS
+  is tested in games only up to 256 nodes and 400 games per setting, which resolves about ±15 Elo.
+- **Human comparison.** Maia is one family of human-imitation models, trained on Lichess games; the comparison is
+  behavioural and says nothing about components.
 
-## 10. Conclusion
+## 10. Discussion and conclusion
 
-The safety prior behind forgotten puzzles is a small, identifiable last-layer circuit:
+**Capability present but unused.** On a forgotten puzzle the network already holds everything needed to
+solve it:
+- the middle layers rank the solution first;
+- look-ahead representations of the line are present and causal (Section 5);
+- the value head prefers the solution (97% of policy–value disagreements on puzzles);
+- two nodes of search already add 13 points (72.7% → 85.9% on the main network).
+
+What fails is arbitration. The last layer applies a prior about which moves work in games, and nothing in a
+single forward pass asks whether this position is an exception. This changes what "the network can't see the
+tactic" means. The tactic is computed and then overruled. Diagnostics that look only at outputs will
+under-estimate what such networks know, and fixes are cheap when they route an existing signal (the value head)
+rather than teach a new one. The training run fits the same picture. The veto is learned before the network can
+look ahead, so it starts as a prior about moves rather than a reaction to computed lines. Once look-ahead
+appears, the brake localises onto the squares that look-ahead points at.
+
+**Conclusion.** The safety prior behind forgotten puzzles is a small, identifiable last-layer circuit:
 - fired by the network's own sacrifice-like forcing moves;
 - acting on that move's target square;
 - sharing the token with look-ahead.
@@ -413,6 +554,9 @@ All code and results are in the repository under `research/`.
 | 7, App. D | D4.1–D4.6 | `d4/` | `d4/RESULTS.md` |
 | 8, App. E | D5, D6.2, D6.3b, D6.4 | `d5/`, `d6/run_d6_2.py`, `d6/run_d6_3.py`, `d6/run_d6_4_match.py` | `d5/RESULTS.md`, `d6/RESULTS.md` |
 | 5 (t82-swa mechanism, definitions) | D6.5, D6.6 | `d6/run_d6_5_mech.py`, `d6/run_d6_6_fullpv.py` | `d6/RESULTS.md` |
+| 5 (k-sweep), 7 (emergence), 8 (matched MCTS) | D7.3 | `d7/run_d7_3_batch.py` | `d7/results/d7_3_*.csv`, `d7/RESULTS.md` |
+| 7 (human-likeness) | D7.2 | `d7/run_d7_2_human.py`, `d7/analyze_d7_2.py` | `d7/RESULTS.md` |
+| 8 (search with the brake removed) | D7.1 | `d7/brake_net.py`, `d7/run_d7_1_search.py`, `d7/analyze_d7_1.py` | `d7/results/d7_1*`, `d7/RESULTS.md` |
 | App. F | D1 fix | `d1_fix/` | `d1_fix/RESULTS.md` |
 
 ## Appendix B. More mechanism on the main network (Exps 13–27)
@@ -446,28 +590,24 @@ All code and results are in the repository under `research/`.
   Transplanting the main network's brake values into BT3 or T3 makes them solve *more* of its forgotten puzzles
   (+3.0 and +5.8 points), so the forgetting does not transfer.
 
-## Appendix D. Training dynamics (exploratory)
+## Appendix D. Training dynamics (supplementary)
 
 - **Pretrained-start run `test80`, 12 checkpoints from 0.48M to 10.5M steps.**
   - The brake is present at every checkpoint: the top 30 recover 52–64% of A1, against 1–5% for random units.
   - Its units settle slowly: overlap with the final brake rises from 14 to 30 units.
   - Its game AUC is 0.78 early, 0.61 at 8.5–8.9M steps and 0.72 at the end. It tracks trigger selectivity
     (ρ = 0.89), not training time.
-- **From-scratch run `test90`, one seed.**
-  1. There is no brake at initialisation.
-  2. A diffuse veto appears, with game AUC 0.67–0.72.
-  3. The target-square brake then crystallises (enrichment rising from 1 to 3.3), together with an over-braking
-     dip.
-  4. Solving then recovers from 0.13 to 0.40.
+- **From-scratch run `test90`, one seed.** Brake stages as measured in D4.6 (the look-ahead timeline is in
+  Section 7): no brake at initialisation; a diffuse veto with game AUC 0.67–0.72; then the target-square brake
+  (enrichment rising from 1 to 3.3), together with an over-braking dip; solving then recovers from 0.13 to 0.40
+  on the D4 puzzle set.
 
-![Fig. D1. Brake formation in the from-scratch run (single seed; exploratory).](figs/f5_scratch.png)
+![Fig. D1. Brake formation in the from-scratch run (single seed).](figs/f5_scratch.png)
 
 ## Appendix E. Negative and null results
 
 - **Human difficulty (D2.2).** The brake adds ΔR² = +0.004 [0.003, 0.005] to predicting a puzzle's human rating,
   given board, engine, policy and value features.
-- **Human-imitation networks (D2.4).** No Leela-like brake in Maia-1. This is a weak test: CNN channels are not
-  transformer FFN units.
 - **Arbiter probe (D5.3).** Residual probes for "trust the value head" reach AUC 0.68–0.75, but they detect the
   position's source at 0.86–0.98 and fall to 0.42–0.71 within one source.
 - **Interventions (Exps 16, 17, 20, 25, 26).**
@@ -491,6 +631,22 @@ See `research/LITREVIEW.md`.
 
 ---
 
+### Changes in v0.4
+
+- New experiments (D7), after which experiments were frozen:
+  - human-likeness of the brake with Maia (D7.2), folded into Section 7; it replaces the weak Maia-1 CNN null in
+    Appendix E;
+  - the from-scratch run promoted from Appendix D into Section 7, with a look-ahead timeline (probe and relay-head
+    cut at every checkpoint, D7.3);
+  - real Lc0 search on brake-off weights (D7.1) and the gate against matched-budget MCTS (D7.3), folded into
+    Section 8;
+  - a k-sweep of brake size on both networks (D7.3), in Section 5.
+- Softened "rewrites the same units into a puzzle detector" to "recalibrates the brake's output".
+- The 1-node brake-off Elo is reported as negative point estimates that 400 games cannot confirm, not as "no
+  cost".
+- Added a "capability present but unused" discussion to Section 10; updated the abstract, contributions and
+  limitations.
+
 ### Changes in v0.3
 
 - New experiments from the review:
@@ -499,7 +655,7 @@ See `research/LITREVIEW.md`.
   - first-move vs full-solution forgotten definitions (D6.6).
 - Updated the abstract, contributions, Sections 4, 5 and 8, and the limitations accordingly.
 
-### Changes from v0.1
+### Changes from v0.1,
 
 - Reframed the brake as a game-statistics prior, strongest on fast refutations, and led Section 6 with the depth
   split, shown for both networks side by side.
