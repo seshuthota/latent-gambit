@@ -1,6 +1,6 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Submission draft v1.2, 2026-12-10. Not for distribution."
+date: "Submission draft v1.3, 2026-12-10. Not for distribution."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
@@ -140,7 +140,7 @@ outputs. For a puzzle with correct first move T:
   A1 means T is top-1 at the penultimate readout but not at the output; C1 means T is top-1 at the output.
 - We write Q for the network's actual top move and t1 for T's target square.
 
-**Puzzle sets.** We use four puzzle collections, all from Lichess:
+**Puzzle sets.** We use the following puzzle sets, all from Lichess:
 - **10k**: the 10,000-puzzle evaluation set of Ruoss et al. (2024), as used by Sandmann et al.
 - **Hard pool**: the union of Sandmann et al.'s forgotten and solved puzzle sets (32,249 puzzles), which passed
   their difficulty filter and come with game histories.
@@ -148,8 +148,9 @@ outputs. For a puzzle with correct first move T:
 - **Fresh**: 5,000 puzzles drawn from the hard pool (seed 5), excluding the 10k set and the 10,000 hard-pool
   puzzles of the disagreement analysis on which the gate threshold was chosen (Section 8); median rating 1,527.
   Fresh is disjoint from the 10k set but not from the 12k sample: 1,800 Fresh puzzles are also in the 12k sample.
-- **Fresh-1,500** and **10k subset**: 1,500 Fresh puzzles and 1,000 puzzles of the 10k set, drawn at random in
-  one draw (seed 0), used where Lc0's engine is run (Sections 5 and 8).
+- **Fresh-1,500**: 1,500 Fresh puzzles drawn at random (seed 0), used where Lc0's engine is run (Sections 5
+  and 8). The engine runs of Section 8 also cover the whole 10k set at one node and, with search, every 10k
+  puzzle that the original, brake-off or random-control variant of the network fails at one node.
 
 Because Fresh overlaps the 12k sample, 30 puzzles of Fresh-1,500 lie in the main network's A1 selection half, on
 which the brake units were ranked (5 for t82-swa). Section 5 reports the brake-removal results with them excluded.
@@ -381,7 +382,7 @@ when nothing arbitrates between it and the value head.
 
 **The suppressed moves are moves humans rarely play.** If the brake encodes game statistics, the moves it
 suppresses should be rare in human games as well. On 15,000 puzzles (first solution move) we define *brake
-pressure* as log p(solution | brake off) − log p(solution | brake on). We compare it with Maia, which predicts
+pressure* as log p(solution | brake off) − log p(solution | brake on). We compare it with Maia (Table 5), which predicts
 the probability that a human of a given rating plays a move, and with the puzzle's Lichess rating. Controls are
 the brake-free policy's probability for the move, solution length, number of legal moves and puzzle set.
 
@@ -438,7 +439,7 @@ stages:
 - **A localised, sacrifice-selective brake.** Localisation begins at #900225 (enrichment 1.5) and jumps to 3.3 at
   #900255, together with a dip in solving, the over-braking dip.
 
-Look-ahead was measured on the emergence set in two ways at every checkpoint. The first is a linear probe for the
+Look-ahead was measured on the emergence set in two ways at every checkpoint (Table 6). The first is a linear probe for the
 third move's target square, in the style of Jenner et al., trained and tested on disjoint halves; we report the
 best layer against a 0.06 majority baseline. The second is the relay-head intervention of Section 5: cutting
 t1→t3 attention in each checkpoint's own relay heads, against cutting another key.
@@ -494,7 +495,8 @@ such internal signal (Appendix E).
 **The gate.** Play V instead of P only when q(V) − q(P) > 0.05. This is a 1-ply check: one policy pass plus up to
 five value evaluations of the positions after the policy's top five moves, at most six forward passes, with no
 tree. Here q is the mover's expected outcome defined in Section 3. The threshold was chosen on the main
-network's selection half and applied unchanged to the other five networks. Puzzles are scored on the full solution, so every move of the line must be right.
+network's selection half and applied unchanged to the other five networks (Table 7).
+Puzzles are scored on the full solution, so every move of the line must be right.
 
 *Table 7. Full-solution solve rate of the policy → gate, and the gate's normal-play effect on 3,000 CCRL positions
 (Stockfish depth 16, cp per position; positive = worse).*
@@ -518,7 +520,7 @@ lost, as they report; 92.4 ± 0.2% in their cross-validated protocol) (Fig. 6).
 ![Fig. 6. The gate on all six networks. Left: full-solution solve rate of the plain policy and the gate on the 10k set and on the 5,000 fresh puzzles. Right: normal-play cost per CCRL position (Stockfish depth 16, 95% CI) of always playing the value-best of the top five vs the gate.](figs/f6_gate.png)
 
 **Playing strength.** The gate player played the plain policy of the same network from 200 balanced CCRL starts
-with colours swapped, 400 games per network. Neither side used tree search: the gate makes its 1-ply check, the
+with colours swapped, 400 games per network (Table 8). Neither side used tree search: the gate makes its 1-ply check, the
 policy plays its top move. All games ended by rule.
 
 *Table 8. The gate against the plain policy of the same network, 400 games per network from 200 colour-swapped
@@ -532,7 +534,7 @@ CCRL starts, no tree search.*
 The gate is stronger than the policy it corrects, not merely harmless. It spends up to six forward passes per
 move against one, so the fair comparison is with search at the same budget.
 
-**The gate against search at a matched budget.** We ran Lc0's own MCTS on Fresh-1,500, scoring the full solution.
+**The gate against search at a matched budget.** We ran Lc0's own MCTS on Fresh-1,500, scoring the full solution (Table 9).
 On this subset the main network's policy solves 72.7%, against 73.4% on all 5,000 fresh puzzles. As in Section 5,
 a move counts as correct if it is the solution move or delivers mate.
 
@@ -566,7 +568,7 @@ broken at one node; exact McNemar p at 256 nodes).*
 | 256 | 99.1 → 99.5% (+0.4, p = 0.07) | 99.1 → 99.4% (+0.3, p = 0.22) |
 
 Search repairs the brake's damage quickly. The original networks solve every brake-forgotten puzzle of
-Fresh-1,500 by 64 nodes (239 of 239 on the main network, 98 of 98 on t82-swa), and on the 10k subset 98.8%
+Fresh-1,500 by 64 nodes (239 of 239 on the main network, 98 of 98 on t82-swa), and on the full 10k set 98.8%
 (334 of 338) and 99.5% (191 of 192). Brake-forgotten puzzles are easier for search than the networks' other
 failures. We also played brake-off against original networks (400 games, 200 colour-swapped starts; 200 games
 for the random control at 256 nodes; Table 11):
@@ -697,15 +699,17 @@ override) with the overturned lens move, with a 30 cp band.
 
 **Brake release with a value check.** On a separate sample of 5,000 puzzles (from Sandmann et al.'s unfiltered
 puzzle file, with game histories, not in the 10k set; seed 1, median rating 1,593; not the Fresh set of
-Section 3), releasing the top 10 brake units before a value check over the top k moves gains 3.6, 1.9 and 1.2 points over the value check alone
-at k = 3, 4 and 5. It gains 182, 95 and 62 puzzles and loses at most 2.
-- *Incremental cost.* Relative to the value check alone at the same k, brake release costs 0.1–0.3 cp per CCRL
+Section 3), releasing the top 10 brake units before a value check over the top k moves gains 3.6, 1.9 and 1.2
+points over the value check alone at k = 3, 4 and 5. It gains 182, 95 and 62 puzzles and loses at most 2. We
+later re-evaluated the k = 5 combination on the 10k set and on Section 3's Fresh set, together with the gate.
+- *Incremental cost (first evaluation).* Relative to the value check alone at the same k, brake release costs 0.1–0.3 cp per CCRL
   position.
-- *Total cost.* Relative to the plain policy, brake release plus a value check over the top five (k = 5) costs
+- *Total cost (re-evaluation).* Relative to the plain policy, brake release plus a value check over the top five (k = 5) costs
   4.3 cp per position on 3,000 CCRL positions (always playing the value-best move: 3.8 cp; the gate: −0.2 cp).
 
-It is the best puzzle solver we found (97.6% first-move on Fresh, 97.3% on the 10k set), but its total cost in
-normal play is 4.3 cp per position, so the gate is the better trade-off.
+In that re-evaluation it is the best puzzle solver we found (first-move 97.6% on Section 3's Fresh set and 97.3% on
+the 10k set, against 96.1% and 97.2% for the gate), but its total cost in normal play is 4.3 cp per position, so
+the gate is the better trade-off.
 
 ## Appendix C. Universality across networks
 

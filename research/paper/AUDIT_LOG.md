@@ -462,3 +462,35 @@ filter reference points to Table 4; Appendix A's section column uses the new num
     and the group-A ranking, and that the base puzzle AUC is 0.48–0.54 across both choices.
   - No other number in the paper changes.
 - PDF and HTML rebuilt. Nothing pushed.
+
+# v1.3 addendum (2026-12-10): external review of v1.2
+
+## P7. "10k subset" vs 338 / 192 brake-forgotten (reviewer: arithmetically impossible): **confirmed, fixed**
+- `d7/run_d7_1_search.py:150–162`: the A2 search set is a random base (1,000 of the 10k set plus Fresh-1,500,
+  `default_rng(0)`) **plus every 10k puzzle failed at one node by any variant** (original, brake-off,
+  random-30). For Fresh, only failures inside the random 1,500 are added.
+- `d7/analyze_d7_1.py:115–130` defines brake-forgotten (original fails and brake-off solves at 1 node) over every
+  10k puzzle, not over the random 1,000. Recount from `results/d7_1/a1_*` with `mate_fix`:
+  - main network: 338 on the full 10k set (88.54% → 91.38% at 1 node), 35 within the random 1,000;
+  - t82-swa: 192 on the full set, 21 within the random 1,000.
+- v1.1's P1.4 wrongly stated that 338 and 192 are counts on the 10k subset. Corrected here.
+- **Paper changes:** §3 no longer defines a "10k subset" (the paper uses no rate on it). Fresh-1,500 is defined
+  alone, with a note that the Section 8 engine runs also cover the whole 10k set at one node and, with search,
+  every 10k puzzle a variant fails at one node. §8: "on the 10k subset" → "on the full 10k set".
+
+## P8. Appendix B: "97.6% … on Fresh" next to "not the Fresh set": wording, numbers correct
+- 97.6% / 97.3% are D5.4 (`d5/RESULTS.md:79–84`, P4 row), whose fresh column is Section 3's Fresh
+  (`d5/run_d5_4.py:64–70`, seed 5). The 3.6 / 1.9 / 1.2-point gains are Exp 29 on its own seed-1 sample. Both
+  attributions in v1.2 were right, but the paragraph did not say that two evaluations were involved.
+- **Paper change:** Appendix B now says the k = 5 combination was later re-evaluated on the 10k set and on
+  Section 3's Fresh together with the gate. The cost bullets are labelled "(first evaluation)" and
+  "(re-evaluation)". The closing sentence gives the gate's 96.1% / 97.2% from the same evaluation
+  (`d5/RESULTS.md:85`).
+
+## P9. Polishes
+- §3: "We use four puzzle collections" → "We use the following puzzle sets".
+- In-text calls added for Tables 5 (Maia), 6 (look-ahead), 7 (gate), 8 (games) and 9 (matched MCTS). Every
+  table (1–11, A1) is now cited in the prose.
+- Reviewer's LaTeX notes (template, math markup for q_after and P_Maia, author block, repository URL) are
+  deferred to the LaTeX conversion. The 2026 arXiv references were already checked against arXiv (P1.8).
+- Version label → v1.3. PDF and HTML rebuilt. Nothing pushed.
