@@ -54,3 +54,48 @@ Reading:
   as human play does, not how hard the puzzle is.
 - Caveat: Maia is trained on human games; sacrifices are rare in both human and engine games, so "human-like"
   here means "shares the game-statistics prior", not that the networks learned from humans.
+
+## D7.1 — Does search recover what the brake forgets? (real Lc0, edited weights)
+
+Setup: Lc0 0.33-dev (CUDA fp16), brake-off = top-30 FFN14 units zeroed in dense2 (verified vs hooked model, max err ≤1.7e-3);
+control = 30 random units from rank[100:] (seed 0). Puzzles: 1-node on all 15k, then 16/64/256/1024 nodes on a random
+subset (1000 from the 10k set, 1500 fresh) plus every puzzle failed by any variant. Paired McNemar exact, bootstrap 95% CIs.
+Matches: 200 CCRL starts (SF d12 |eval|≤80), colour-swapped, 400 games (200 for rand@256), adjudication at 200 plies by SF d14.
+Script `run_d7_1_search.py`, analysis `analyze_d7_1.py`, log `logs/d7_1.log`, figure `figs/d7_1_nodes.png`.
+
+### Puzzle full-line solve rate, fresh 1500 (brake-off minus original; fixed/broken; McNemar p)
+
+| nodes | lc0-original orig → brake-off | gain | t82-swa orig → brake-off | gain |
+|---|---|---|---|---|
+| 1 | 0.727 → 0.887 | +0.159 (239/0, p<1e-3) | 0.748 → 0.810 | +0.062 (98/5, p<1e-3) |
+| 16 | 0.919 → 0.963 | +0.044 (67/1, p<1e-3) | 0.918 → 0.951 | +0.033 (51/1, p<1e-3) |
+| 64 | 0.971 → 0.988 | +0.017 (25/0, p<1e-3) | 0.971 → 0.983 | +0.012 (19/1, p<1e-3) |
+| 256 | 0.991 → 0.995 | +0.004 (7/1, p=0.07) | 0.991 → 0.994 | +0.003 (5/1, p=0.22) |
+| 1024 | 0.999 → 0.998 | −0.001 | 0.999 → 0.999 | +0.001 |
+
+Random-30 control: ≤ +0.03 at 1 node (lc0-original fresh), ≈0 elsewhere. On the 10k set (mostly solved at 1 node) brake-off gains +0.035 (lc0) / +0.011 (t82) at 1 node, nothing significant from 16 nodes.
+
+Recovery by the original net with search: puzzles the brake makes it forget (fresh) are solved at 16 nodes 90% (lc0) / 96% (t82) and 100% at 64;
+puzzles it fails for other reasons are solved 43% / 58% at 16 nodes and 92% / 95% at 256.
+
+### Matches, brake-off (or rand30) vs original
+
+| net | variant | nodes | W/D/L | Elo [95% CI] |
+|---|---|---|---|---|
+| lc0-original | brake-off | 1 | 116/144/140 | −21 [−49, +6] |
+| lc0-original | brake-off | 32 | 75/262/63 | +10 [−9, +30] |
+| lc0-original | brake-off | 256 | 40/318/42 | −2 [−16, +10] |
+| lc0-original | rand30 | 1 | 113/169/118 | −4 [−26, +17] |
+| lc0-original | rand30 | 256 | 19/162/19 | 0 [−19, +19] |
+| t82-swa | brake-off | 1 | 102/185/113 | −10 [−32, +13] |
+| t82-swa | brake-off | 32 | 78/250/72 | +5 [−13, +23] |
+| t82-swa | brake-off | 256 | 45/320/35 | +9 [−4, +22] |
+| t82-swa | rand30 | 1 | 110/186/104 | +5 [−10, +21] |
+| t82-swa | rand30 | 256 | 18/166/16 | +3 [−10, +19] |
+
+### Reading
+The brake's puzzle cost is large without search (+16 / +6 points when removed) and is mostly recovered by modest search:
+the forgotten puzzles are easy for search (all solved by 64 nodes), easier than the other failures. In games, removing the
+brake is never significantly better or worse at any budget (all CIs include 0; point estimate −21 Elo at 1 node on lc0-original).
+So the brake buys no measurable game strength at these budgets and costs none either; its cost is confined to unusual tactical
+positions, which search repairs. Consistent with D6.4 (gate) and D7.2 (game-statistics prior). Caveat: 400 games resolve only ~±25 Elo.

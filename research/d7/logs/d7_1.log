@@ -1,0 +1,1186 @@
+09:50:11 Part A: 15000 puzzles (10000 ten, 5000 fresh)
+09:50:11 A1 lc0-original orig
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+09:50:14   a1_lc0-original_orig.csv: 200 puzzles, 3s
+09:50:16   a1_lc0-original_orig.csv: 400 puzzles, 5s
+09:50:18   a1_lc0-original_orig.csv: 600 puzzles, 7s
+09:50:20   a1_lc0-original_orig.csv: 800 puzzles, 9s
+09:50:22   a1_lc0-original_orig.csv: 1000 puzzles, 11s
+09:50:24   a1_lc0-original_orig.csv: 1200 puzzles, 13s
+09:50:26   a1_lc0-original_orig.csv: 1400 puzzles, 15s
+09:50:27   a1_lc0-original_orig.csv: 1600 puzzles, 16s
+09:50:29   a1_lc0-original_orig.csv: 1800 puzzles, 18s
+09:50:31   a1_lc0-original_orig.csv: 2000 puzzles, 20s
+09:50:33   a1_lc0-original_orig.csv: 2200 puzzles, 22s
+09:50:35   a1_lc0-original_orig.csv: 2400 puzzles, 24s
+09:50:37   a1_lc0-original_orig.csv: 2600 puzzles, 26s
+09:50:39   a1_lc0-original_orig.csv: 2800 puzzles, 28s
+09:50:41   a1_lc0-original_orig.csv: 3000 puzzles, 30s
+09:50:43   a1_lc0-original_orig.csv: 3200 puzzles, 32s
+09:50:45   a1_lc0-original_orig.csv: 3400 puzzles, 34s
+09:50:47   a1_lc0-original_orig.csv: 3600 puzzles, 36s
+09:50:49   a1_lc0-original_orig.csv: 3800 puzzles, 38s
+09:50:51   a1_lc0-original_orig.csv: 4000 puzzles, 40s
+09:50:53   a1_lc0-original_orig.csv: 4200 puzzles, 42s
+09:50:55   a1_lc0-original_orig.csv: 4400 puzzles, 44s
+09:50:58   a1_lc0-original_orig.csv: 4600 puzzles, 47s
+09:51:00   a1_lc0-original_orig.csv: 4800 puzzles, 49s
+09:51:03   a1_lc0-original_orig.csv: 5000 puzzles, 52s
+09:51:05   a1_lc0-original_orig.csv: 5200 puzzles, 54s
+09:51:07   a1_lc0-original_orig.csv: 5400 puzzles, 56s
+09:51:09   a1_lc0-original_orig.csv: 5600 puzzles, 58s
+09:51:11   a1_lc0-original_orig.csv: 5800 puzzles, 60s
+09:51:13   a1_lc0-original_orig.csv: 6000 puzzles, 62s
+09:51:15   a1_lc0-original_orig.csv: 6200 puzzles, 64s
+09:51:17   a1_lc0-original_orig.csv: 6400 puzzles, 66s
+09:51:19   a1_lc0-original_orig.csv: 6600 puzzles, 68s
+09:51:21   a1_lc0-original_orig.csv: 6800 puzzles, 70s
+09:51:23   a1_lc0-original_orig.csv: 7000 puzzles, 72s
+09:51:25   a1_lc0-original_orig.csv: 7200 puzzles, 74s
+09:51:27   a1_lc0-original_orig.csv: 7400 puzzles, 76s
+09:51:29   a1_lc0-original_orig.csv: 7600 puzzles, 78s
+09:51:32   a1_lc0-original_orig.csv: 7800 puzzles, 81s
+09:51:33   a1_lc0-original_orig.csv: 8000 puzzles, 82s
+09:51:35   a1_lc0-original_orig.csv: 8200 puzzles, 84s
+09:51:37   a1_lc0-original_orig.csv: 8400 puzzles, 86s
+09:51:39   a1_lc0-original_orig.csv: 8600 puzzles, 88s
+09:51:42   a1_lc0-original_orig.csv: 8800 puzzles, 91s
+09:51:44   a1_lc0-original_orig.csv: 9000 puzzles, 93s
+09:51:46   a1_lc0-original_orig.csv: 9200 puzzles, 95s
+09:51:48   a1_lc0-original_orig.csv: 9400 puzzles, 97s
+09:51:51   a1_lc0-original_orig.csv: 9600 puzzles, 100s
+09:51:53   a1_lc0-original_orig.csv: 9800 puzzles, 102s
+09:51:55   a1_lc0-original_orig.csv: 10000 puzzles, 104s
+09:51:57   a1_lc0-original_orig.csv: 10200 puzzles, 106s
+09:52:00   a1_lc0-original_orig.csv: 10400 puzzles, 109s
+09:52:02   a1_lc0-original_orig.csv: 10600 puzzles, 111s
+09:52:05   a1_lc0-original_orig.csv: 10800 puzzles, 114s
+09:52:08   a1_lc0-original_orig.csv: 11000 puzzles, 117s
+09:52:11   a1_lc0-original_orig.csv: 11200 puzzles, 120s
+09:52:14   a1_lc0-original_orig.csv: 11400 puzzles, 123s
+09:52:16   a1_lc0-original_orig.csv: 11600 puzzles, 125s
+09:52:19   a1_lc0-original_orig.csv: 11800 puzzles, 128s
+09:52:22   a1_lc0-original_orig.csv: 12000 puzzles, 131s
+09:52:25   a1_lc0-original_orig.csv: 12200 puzzles, 134s
+09:52:28   a1_lc0-original_orig.csv: 12400 puzzles, 137s
+09:52:31   a1_lc0-original_orig.csv: 12600 puzzles, 140s
+09:52:33   a1_lc0-original_orig.csv: 12800 puzzles, 142s
+09:52:36   a1_lc0-original_orig.csv: 13000 puzzles, 145s
+09:52:38   a1_lc0-original_orig.csv: 13200 puzzles, 147s
+09:52:40   a1_lc0-original_orig.csv: 13400 puzzles, 149s
+09:52:42   a1_lc0-original_orig.csv: 13600 puzzles, 152s
+09:52:45   a1_lc0-original_orig.csv: 13800 puzzles, 154s
+09:52:47   a1_lc0-original_orig.csv: 14000 puzzles, 156s
+09:52:50   a1_lc0-original_orig.csv: 14200 puzzles, 159s
+09:52:52   a1_lc0-original_orig.csv: 14400 puzzles, 161s
+09:52:54   a1_lc0-original_orig.csv: 14600 puzzles, 163s
+09:52:57   a1_lc0-original_orig.csv: 14800 puzzles, 166s
+09:52:59   a1_lc0-original_orig.csv: 15000 puzzles, 168s
+09:52:59 A1 lc0-original brakeoff
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+09:53:04   a1_lc0-original_brakeoff.csv: 200 puzzles, 5s
+09:53:06   a1_lc0-original_brakeoff.csv: 400 puzzles, 7s
+09:53:09   a1_lc0-original_brakeoff.csv: 600 puzzles, 10s
+09:53:11   a1_lc0-original_brakeoff.csv: 800 puzzles, 12s
+09:53:13   a1_lc0-original_brakeoff.csv: 1000 puzzles, 14s
+09:53:15   a1_lc0-original_brakeoff.csv: 1200 puzzles, 16s
+09:53:18   a1_lc0-original_brakeoff.csv: 1400 puzzles, 19s
+09:53:20   a1_lc0-original_brakeoff.csv: 1600 puzzles, 21s
+09:53:22   a1_lc0-original_brakeoff.csv: 1800 puzzles, 23s
+09:53:24   a1_lc0-original_brakeoff.csv: 2000 puzzles, 25s
+09:53:27   a1_lc0-original_brakeoff.csv: 2200 puzzles, 28s
+09:53:29   a1_lc0-original_brakeoff.csv: 2400 puzzles, 30s
+09:53:31   a1_lc0-original_brakeoff.csv: 2600 puzzles, 32s
+09:53:34   a1_lc0-original_brakeoff.csv: 2800 puzzles, 35s
+09:53:36   a1_lc0-original_brakeoff.csv: 3000 puzzles, 37s
+09:53:38   a1_lc0-original_brakeoff.csv: 3200 puzzles, 39s
+09:53:41   a1_lc0-original_brakeoff.csv: 3400 puzzles, 42s
+09:53:43   a1_lc0-original_brakeoff.csv: 3600 puzzles, 44s
+09:53:45   a1_lc0-original_brakeoff.csv: 3800 puzzles, 46s
+09:53:47   a1_lc0-original_brakeoff.csv: 4000 puzzles, 48s
+09:53:50   a1_lc0-original_brakeoff.csv: 4200 puzzles, 51s
+09:53:52   a1_lc0-original_brakeoff.csv: 4400 puzzles, 53s
+09:53:55   a1_lc0-original_brakeoff.csv: 4600 puzzles, 56s
+09:53:57   a1_lc0-original_brakeoff.csv: 4800 puzzles, 58s
+09:53:59   a1_lc0-original_brakeoff.csv: 5000 puzzles, 60s
+09:54:01   a1_lc0-original_brakeoff.csv: 5200 puzzles, 62s
+09:54:03   a1_lc0-original_brakeoff.csv: 5400 puzzles, 64s
+09:54:06   a1_lc0-original_brakeoff.csv: 5600 puzzles, 67s
+09:54:08   a1_lc0-original_brakeoff.csv: 5800 puzzles, 69s
+09:54:10   a1_lc0-original_brakeoff.csv: 6000 puzzles, 71s
+09:54:12   a1_lc0-original_brakeoff.csv: 6200 puzzles, 73s
+09:54:14   a1_lc0-original_brakeoff.csv: 6400 puzzles, 75s
+09:54:17   a1_lc0-original_brakeoff.csv: 6600 puzzles, 78s
+09:54:19   a1_lc0-original_brakeoff.csv: 6800 puzzles, 80s
+09:54:21   a1_lc0-original_brakeoff.csv: 7000 puzzles, 82s
+09:54:23   a1_lc0-original_brakeoff.csv: 7200 puzzles, 84s
+09:54:25   a1_lc0-original_brakeoff.csv: 7400 puzzles, 86s
+09:54:28   a1_lc0-original_brakeoff.csv: 7600 puzzles, 89s
+09:54:30   a1_lc0-original_brakeoff.csv: 7800 puzzles, 91s
+09:54:32   a1_lc0-original_brakeoff.csv: 8000 puzzles, 93s
+09:54:34   a1_lc0-original_brakeoff.csv: 8200 puzzles, 95s
+09:54:36   a1_lc0-original_brakeoff.csv: 8400 puzzles, 97s
+09:54:38   a1_lc0-original_brakeoff.csv: 8600 puzzles, 99s
+09:54:41   a1_lc0-original_brakeoff.csv: 8800 puzzles, 102s
+09:54:43   a1_lc0-original_brakeoff.csv: 9000 puzzles, 104s
+09:54:46   a1_lc0-original_brakeoff.csv: 9200 puzzles, 107s
+09:54:48   a1_lc0-original_brakeoff.csv: 9400 puzzles, 109s
+09:54:50   a1_lc0-original_brakeoff.csv: 9600 puzzles, 111s
+09:54:52   a1_lc0-original_brakeoff.csv: 9800 puzzles, 113s
+09:54:54   a1_lc0-original_brakeoff.csv: 10000 puzzles, 115s
+09:54:57   a1_lc0-original_brakeoff.csv: 10200 puzzles, 118s
+09:54:59   a1_lc0-original_brakeoff.csv: 10400 puzzles, 120s
+09:55:02   a1_lc0-original_brakeoff.csv: 10600 puzzles, 123s
+09:55:04   a1_lc0-original_brakeoff.csv: 10800 puzzles, 125s
+09:55:07   a1_lc0-original_brakeoff.csv: 11000 puzzles, 128s
+09:55:09   a1_lc0-original_brakeoff.csv: 11200 puzzles, 130s
+09:55:12   a1_lc0-original_brakeoff.csv: 11400 puzzles, 133s
+09:55:14   a1_lc0-original_brakeoff.csv: 11600 puzzles, 135s
+09:55:16   a1_lc0-original_brakeoff.csv: 11800 puzzles, 137s
+09:55:19   a1_lc0-original_brakeoff.csv: 12000 puzzles, 140s
+09:55:21   a1_lc0-original_brakeoff.csv: 12200 puzzles, 142s
+09:55:24   a1_lc0-original_brakeoff.csv: 12400 puzzles, 145s
+09:55:27   a1_lc0-original_brakeoff.csv: 12600 puzzles, 148s
+09:55:30   a1_lc0-original_brakeoff.csv: 12800 puzzles, 151s
+09:55:33   a1_lc0-original_brakeoff.csv: 13000 puzzles, 154s
+09:55:36   a1_lc0-original_brakeoff.csv: 13200 puzzles, 157s
+09:55:39   a1_lc0-original_brakeoff.csv: 13400 puzzles, 160s
+09:55:42   a1_lc0-original_brakeoff.csv: 13600 puzzles, 163s
+09:55:45   a1_lc0-original_brakeoff.csv: 13800 puzzles, 166s
+09:55:48   a1_lc0-original_brakeoff.csv: 14000 puzzles, 169s
+09:55:52   a1_lc0-original_brakeoff.csv: 14200 puzzles, 173s
+09:55:55   a1_lc0-original_brakeoff.csv: 14400 puzzles, 176s
+09:55:58   a1_lc0-original_brakeoff.csv: 14600 puzzles, 179s
+09:56:01   a1_lc0-original_brakeoff.csv: 14800 puzzles, 182s
+09:56:04   a1_lc0-original_brakeoff.csv: 15000 puzzles, 185s
+09:56:04 A1 lc0-original rand30s0
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+09:56:10   a1_lc0-original_rand30s0.csv: 200 puzzles, 6s
+09:56:13   a1_lc0-original_rand30s0.csv: 400 puzzles, 9s
+09:56:16   a1_lc0-original_rand30s0.csv: 600 puzzles, 12s
+09:56:19   a1_lc0-original_rand30s0.csv: 800 puzzles, 15s
+09:56:22   a1_lc0-original_rand30s0.csv: 1000 puzzles, 18s
+09:56:25   a1_lc0-original_rand30s0.csv: 1200 puzzles, 21s
+09:56:28   a1_lc0-original_rand30s0.csv: 1400 puzzles, 24s
+09:56:31   a1_lc0-original_rand30s0.csv: 1600 puzzles, 27s
+09:56:33   a1_lc0-original_rand30s0.csv: 1800 puzzles, 29s
+09:56:36   a1_lc0-original_rand30s0.csv: 2000 puzzles, 32s
+09:56:39   a1_lc0-original_rand30s0.csv: 2200 puzzles, 35s
+09:56:42   a1_lc0-original_rand30s0.csv: 2400 puzzles, 38s
+09:56:45   a1_lc0-original_rand30s0.csv: 2600 puzzles, 41s
+09:56:48   a1_lc0-original_rand30s0.csv: 2800 puzzles, 44s
+09:56:51   a1_lc0-original_rand30s0.csv: 3000 puzzles, 47s
+09:56:54   a1_lc0-original_rand30s0.csv: 3200 puzzles, 50s
+09:56:57   a1_lc0-original_rand30s0.csv: 3400 puzzles, 53s
+09:57:00   a1_lc0-original_rand30s0.csv: 3600 puzzles, 56s
+09:57:03   a1_lc0-original_rand30s0.csv: 3800 puzzles, 59s
+09:57:06   a1_lc0-original_rand30s0.csv: 4000 puzzles, 62s
+09:57:09   a1_lc0-original_rand30s0.csv: 4200 puzzles, 65s
+09:57:12   a1_lc0-original_rand30s0.csv: 4400 puzzles, 68s
+09:57:15   a1_lc0-original_rand30s0.csv: 4600 puzzles, 71s
+09:57:18   a1_lc0-original_rand30s0.csv: 4800 puzzles, 74s
+09:57:21   a1_lc0-original_rand30s0.csv: 5000 puzzles, 77s
+09:57:24   a1_lc0-original_rand30s0.csv: 5200 puzzles, 80s
+09:57:27   a1_lc0-original_rand30s0.csv: 5400 puzzles, 83s
+09:57:30   a1_lc0-original_rand30s0.csv: 5600 puzzles, 86s
+09:57:32   a1_lc0-original_rand30s0.csv: 5800 puzzles, 89s
+09:57:35   a1_lc0-original_rand30s0.csv: 6000 puzzles, 91s
+09:57:39   a1_lc0-original_rand30s0.csv: 6200 puzzles, 95s
+09:57:41   a1_lc0-original_rand30s0.csv: 6400 puzzles, 97s
+09:57:44   a1_lc0-original_rand30s0.csv: 6600 puzzles, 101s
+09:57:47   a1_lc0-original_rand30s0.csv: 6800 puzzles, 103s
+09:57:50   a1_lc0-original_rand30s0.csv: 7000 puzzles, 106s
+09:57:53   a1_lc0-original_rand30s0.csv: 7200 puzzles, 109s
+09:57:56   a1_lc0-original_rand30s0.csv: 7400 puzzles, 112s
+09:57:59   a1_lc0-original_rand30s0.csv: 7600 puzzles, 115s
+09:58:02   a1_lc0-original_rand30s0.csv: 7800 puzzles, 118s
+09:58:05   a1_lc0-original_rand30s0.csv: 8000 puzzles, 121s
+09:58:08   a1_lc0-original_rand30s0.csv: 8200 puzzles, 124s
+09:58:11   a1_lc0-original_rand30s0.csv: 8400 puzzles, 127s
+09:58:14   a1_lc0-original_rand30s0.csv: 8600 puzzles, 130s
+09:58:17   a1_lc0-original_rand30s0.csv: 8800 puzzles, 133s
+09:58:19   a1_lc0-original_rand30s0.csv: 9000 puzzles, 135s
+09:58:23   a1_lc0-original_rand30s0.csv: 9200 puzzles, 139s
+09:58:26   a1_lc0-original_rand30s0.csv: 9400 puzzles, 142s
+09:58:29   a1_lc0-original_rand30s0.csv: 9600 puzzles, 145s
+09:58:32   a1_lc0-original_rand30s0.csv: 9800 puzzles, 148s
+09:58:35   a1_lc0-original_rand30s0.csv: 10000 puzzles, 151s
+09:58:38   a1_lc0-original_rand30s0.csv: 10200 puzzles, 154s
+09:58:41   a1_lc0-original_rand30s0.csv: 10400 puzzles, 157s
+09:58:44   a1_lc0-original_rand30s0.csv: 10600 puzzles, 160s
+09:58:47   a1_lc0-original_rand30s0.csv: 10800 puzzles, 163s
+09:58:50   a1_lc0-original_rand30s0.csv: 11000 puzzles, 166s
+09:58:54   a1_lc0-original_rand30s0.csv: 11200 puzzles, 170s
+09:58:57   a1_lc0-original_rand30s0.csv: 11400 puzzles, 173s
+09:59:01   a1_lc0-original_rand30s0.csv: 11600 puzzles, 177s
+09:59:04   a1_lc0-original_rand30s0.csv: 11800 puzzles, 180s
+09:59:07   a1_lc0-original_rand30s0.csv: 12000 puzzles, 183s
+09:59:10   a1_lc0-original_rand30s0.csv: 12200 puzzles, 186s
+09:59:13   a1_lc0-original_rand30s0.csv: 12400 puzzles, 189s
+09:59:16   a1_lc0-original_rand30s0.csv: 12600 puzzles, 192s
+09:59:19   a1_lc0-original_rand30s0.csv: 12800 puzzles, 195s
+09:59:22   a1_lc0-original_rand30s0.csv: 13000 puzzles, 198s
+09:59:25   a1_lc0-original_rand30s0.csv: 13200 puzzles, 201s
+09:59:28   a1_lc0-original_rand30s0.csv: 13400 puzzles, 204s
+09:59:31   a1_lc0-original_rand30s0.csv: 13600 puzzles, 207s
+09:59:34   a1_lc0-original_rand30s0.csv: 13800 puzzles, 211s
+09:59:38   a1_lc0-original_rand30s0.csv: 14000 puzzles, 214s
+09:59:41   a1_lc0-original_rand30s0.csv: 14200 puzzles, 217s
+09:59:44   a1_lc0-original_rand30s0.csv: 14400 puzzles, 220s
+09:59:47   a1_lc0-original_rand30s0.csv: 14600 puzzles, 223s
+09:59:50   a1_lc0-original_rand30s0.csv: 14800 puzzles, 226s
+09:59:53   a1_lc0-original_rand30s0.csv: 15000 puzzles, 229s
+09:59:53 A1 t82-swa-7464000 orig
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+09:59:59   a1_t82-swa-7464000_orig.csv: 200 puzzles, 6s
+10:00:02   a1_t82-swa-7464000_orig.csv: 400 puzzles, 9s
+10:00:05   a1_t82-swa-7464000_orig.csv: 600 puzzles, 12s
+10:00:08   a1_t82-swa-7464000_orig.csv: 800 puzzles, 15s
+10:00:11   a1_t82-swa-7464000_orig.csv: 1000 puzzles, 18s
+10:00:14   a1_t82-swa-7464000_orig.csv: 1200 puzzles, 21s
+10:00:17   a1_t82-swa-7464000_orig.csv: 1400 puzzles, 24s
+10:00:20   a1_t82-swa-7464000_orig.csv: 1600 puzzles, 27s
+10:00:23   a1_t82-swa-7464000_orig.csv: 1800 puzzles, 30s
+10:00:26   a1_t82-swa-7464000_orig.csv: 2000 puzzles, 33s
+10:00:29   a1_t82-swa-7464000_orig.csv: 2200 puzzles, 36s
+10:00:32   a1_t82-swa-7464000_orig.csv: 2400 puzzles, 39s
+10:00:35   a1_t82-swa-7464000_orig.csv: 2600 puzzles, 41s
+10:00:38   a1_t82-swa-7464000_orig.csv: 2800 puzzles, 44s
+10:00:40   a1_t82-swa-7464000_orig.csv: 3000 puzzles, 47s
+10:00:44   a1_t82-swa-7464000_orig.csv: 3200 puzzles, 50s
+10:00:47   a1_t82-swa-7464000_orig.csv: 3400 puzzles, 54s
+10:00:50   a1_t82-swa-7464000_orig.csv: 3600 puzzles, 57s
+10:00:53   a1_t82-swa-7464000_orig.csv: 3800 puzzles, 59s
+10:00:56   a1_t82-swa-7464000_orig.csv: 4000 puzzles, 62s
+10:00:59   a1_t82-swa-7464000_orig.csv: 4200 puzzles, 65s
+10:01:02   a1_t82-swa-7464000_orig.csv: 4400 puzzles, 68s
+10:01:05   a1_t82-swa-7464000_orig.csv: 4600 puzzles, 71s
+10:01:08   a1_t82-swa-7464000_orig.csv: 4800 puzzles, 74s
+10:01:11   a1_t82-swa-7464000_orig.csv: 5000 puzzles, 77s
+10:01:14   a1_t82-swa-7464000_orig.csv: 5200 puzzles, 80s
+10:01:17   a1_t82-swa-7464000_orig.csv: 5400 puzzles, 83s
+10:01:20   a1_t82-swa-7464000_orig.csv: 5600 puzzles, 86s
+10:01:23   a1_t82-swa-7464000_orig.csv: 5800 puzzles, 89s
+10:01:26   a1_t82-swa-7464000_orig.csv: 6000 puzzles, 92s
+10:01:28   a1_t82-swa-7464000_orig.csv: 6200 puzzles, 95s
+10:01:31   a1_t82-swa-7464000_orig.csv: 6400 puzzles, 98s
+10:01:34   a1_t82-swa-7464000_orig.csv: 6600 puzzles, 101s
+10:01:37   a1_t82-swa-7464000_orig.csv: 6800 puzzles, 104s
+10:01:40   a1_t82-swa-7464000_orig.csv: 7000 puzzles, 107s
+10:01:43   a1_t82-swa-7464000_orig.csv: 7200 puzzles, 110s
+10:01:46   a1_t82-swa-7464000_orig.csv: 7400 puzzles, 113s
+10:01:50   a1_t82-swa-7464000_orig.csv: 7600 puzzles, 116s
+10:01:53   a1_t82-swa-7464000_orig.csv: 7800 puzzles, 119s
+10:01:55   a1_t82-swa-7464000_orig.csv: 8000 puzzles, 122s
+10:01:58   a1_t82-swa-7464000_orig.csv: 8200 puzzles, 125s
+10:02:01   a1_t82-swa-7464000_orig.csv: 8400 puzzles, 128s
+10:02:04   a1_t82-swa-7464000_orig.csv: 8600 puzzles, 131s
+10:02:07   a1_t82-swa-7464000_orig.csv: 8800 puzzles, 134s
+10:02:11   a1_t82-swa-7464000_orig.csv: 9000 puzzles, 137s
+10:02:14   a1_t82-swa-7464000_orig.csv: 9200 puzzles, 140s
+10:02:16   a1_t82-swa-7464000_orig.csv: 9400 puzzles, 143s
+10:02:20   a1_t82-swa-7464000_orig.csv: 9600 puzzles, 146s
+10:02:23   a1_t82-swa-7464000_orig.csv: 9800 puzzles, 150s
+10:02:26   a1_t82-swa-7464000_orig.csv: 10000 puzzles, 153s
+10:02:29   a1_t82-swa-7464000_orig.csv: 10200 puzzles, 156s
+10:02:33   a1_t82-swa-7464000_orig.csv: 10400 puzzles, 159s
+10:02:36   a1_t82-swa-7464000_orig.csv: 10600 puzzles, 163s
+10:02:39   a1_t82-swa-7464000_orig.csv: 10800 puzzles, 166s
+10:02:43   a1_t82-swa-7464000_orig.csv: 11000 puzzles, 169s
+10:02:46   a1_t82-swa-7464000_orig.csv: 11200 puzzles, 173s
+10:02:49   a1_t82-swa-7464000_orig.csv: 11400 puzzles, 176s
+10:02:52   a1_t82-swa-7464000_orig.csv: 11600 puzzles, 179s
+10:02:55   a1_t82-swa-7464000_orig.csv: 11800 puzzles, 182s
+10:02:58   a1_t82-swa-7464000_orig.csv: 12000 puzzles, 185s
+10:03:01   a1_t82-swa-7464000_orig.csv: 12200 puzzles, 188s
+10:03:04   a1_t82-swa-7464000_orig.csv: 12400 puzzles, 191s
+10:03:07   a1_t82-swa-7464000_orig.csv: 12600 puzzles, 194s
+10:03:10   a1_t82-swa-7464000_orig.csv: 12800 puzzles, 197s
+10:03:13   a1_t82-swa-7464000_orig.csv: 13000 puzzles, 200s
+10:03:17   a1_t82-swa-7464000_orig.csv: 13200 puzzles, 203s
+10:03:20   a1_t82-swa-7464000_orig.csv: 13400 puzzles, 207s
+10:03:23   a1_t82-swa-7464000_orig.csv: 13600 puzzles, 210s
+10:03:26   a1_t82-swa-7464000_orig.csv: 13800 puzzles, 213s
+10:03:29   a1_t82-swa-7464000_orig.csv: 14000 puzzles, 216s
+10:03:32   a1_t82-swa-7464000_orig.csv: 14200 puzzles, 219s
+10:03:35   a1_t82-swa-7464000_orig.csv: 14400 puzzles, 222s
+10:03:38   a1_t82-swa-7464000_orig.csv: 14600 puzzles, 225s
+10:03:42   a1_t82-swa-7464000_orig.csv: 14800 puzzles, 228s
+10:03:45   a1_t82-swa-7464000_orig.csv: 15000 puzzles, 232s
+10:03:45 A1 t82-swa-7464000 brakeoff
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+10:03:51   a1_t82-swa-7464000_brakeoff.csv: 200 puzzles, 6s
+10:03:54   a1_t82-swa-7464000_brakeoff.csv: 400 puzzles, 9s
+10:03:57   a1_t82-swa-7464000_brakeoff.csv: 600 puzzles, 12s
+10:04:00   a1_t82-swa-7464000_brakeoff.csv: 800 puzzles, 15s
+10:04:04   a1_t82-swa-7464000_brakeoff.csv: 1000 puzzles, 19s
+10:04:07   a1_t82-swa-7464000_brakeoff.csv: 1200 puzzles, 22s
+10:04:10   a1_t82-swa-7464000_brakeoff.csv: 1400 puzzles, 25s
+10:04:13   a1_t82-swa-7464000_brakeoff.csv: 1600 puzzles, 28s
+10:04:15   a1_t82-swa-7464000_brakeoff.csv: 1800 puzzles, 30s
+10:04:18   a1_t82-swa-7464000_brakeoff.csv: 2000 puzzles, 33s
+10:04:21   a1_t82-swa-7464000_brakeoff.csv: 2200 puzzles, 36s
+10:04:24   a1_t82-swa-7464000_brakeoff.csv: 2400 puzzles, 40s
+10:04:28   a1_t82-swa-7464000_brakeoff.csv: 2600 puzzles, 43s
+10:04:31   a1_t82-swa-7464000_brakeoff.csv: 2800 puzzles, 46s
+10:04:34   a1_t82-swa-7464000_brakeoff.csv: 3000 puzzles, 49s
+10:04:38   a1_t82-swa-7464000_brakeoff.csv: 3200 puzzles, 53s
+10:04:41   a1_t82-swa-7464000_brakeoff.csv: 3400 puzzles, 56s
+10:04:45   a1_t82-swa-7464000_brakeoff.csv: 3600 puzzles, 60s
+10:04:48   a1_t82-swa-7464000_brakeoff.csv: 3800 puzzles, 63s
+10:04:51   a1_t82-swa-7464000_brakeoff.csv: 4000 puzzles, 66s
+10:04:54   a1_t82-swa-7464000_brakeoff.csv: 4200 puzzles, 69s
+10:04:57   a1_t82-swa-7464000_brakeoff.csv: 4400 puzzles, 72s
+10:05:00   a1_t82-swa-7464000_brakeoff.csv: 4600 puzzles, 75s
+10:05:03   a1_t82-swa-7464000_brakeoff.csv: 4800 puzzles, 78s
+10:05:06   a1_t82-swa-7464000_brakeoff.csv: 5000 puzzles, 81s
+10:05:09   a1_t82-swa-7464000_brakeoff.csv: 5200 puzzles, 84s
+10:05:12   a1_t82-swa-7464000_brakeoff.csv: 5400 puzzles, 87s
+10:05:15   a1_t82-swa-7464000_brakeoff.csv: 5600 puzzles, 90s
+10:05:18   a1_t82-swa-7464000_brakeoff.csv: 5800 puzzles, 93s
+10:05:21   a1_t82-swa-7464000_brakeoff.csv: 6000 puzzles, 96s
+10:05:24   a1_t82-swa-7464000_brakeoff.csv: 6200 puzzles, 99s
+10:05:27   a1_t82-swa-7464000_brakeoff.csv: 6400 puzzles, 102s
+10:05:30   a1_t82-swa-7464000_brakeoff.csv: 6600 puzzles, 105s
+10:05:33   a1_t82-swa-7464000_brakeoff.csv: 6800 puzzles, 108s
+10:05:36   a1_t82-swa-7464000_brakeoff.csv: 7000 puzzles, 111s
+10:05:39   a1_t82-swa-7464000_brakeoff.csv: 7200 puzzles, 114s
+10:05:42   a1_t82-swa-7464000_brakeoff.csv: 7400 puzzles, 117s
+10:05:45   a1_t82-swa-7464000_brakeoff.csv: 7600 puzzles, 120s
+10:05:48   a1_t82-swa-7464000_brakeoff.csv: 7800 puzzles, 123s
+10:05:51   a1_t82-swa-7464000_brakeoff.csv: 8000 puzzles, 126s
+10:05:54   a1_t82-swa-7464000_brakeoff.csv: 8200 puzzles, 129s
+10:05:57   a1_t82-swa-7464000_brakeoff.csv: 8400 puzzles, 132s
+10:06:00   a1_t82-swa-7464000_brakeoff.csv: 8600 puzzles, 135s
+10:06:03   a1_t82-swa-7464000_brakeoff.csv: 8800 puzzles, 138s
+10:06:06   a1_t82-swa-7464000_brakeoff.csv: 9000 puzzles, 141s
+10:06:09   a1_t82-swa-7464000_brakeoff.csv: 9200 puzzles, 144s
+10:06:12   a1_t82-swa-7464000_brakeoff.csv: 9400 puzzles, 147s
+10:06:15   a1_t82-swa-7464000_brakeoff.csv: 9600 puzzles, 150s
+10:06:18   a1_t82-swa-7464000_brakeoff.csv: 9800 puzzles, 153s
+10:06:21   a1_t82-swa-7464000_brakeoff.csv: 10000 puzzles, 156s
+10:06:24   a1_t82-swa-7464000_brakeoff.csv: 10200 puzzles, 159s
+10:06:27   a1_t82-swa-7464000_brakeoff.csv: 10400 puzzles, 162s
+10:06:30   a1_t82-swa-7464000_brakeoff.csv: 10600 puzzles, 165s
+10:06:33   a1_t82-swa-7464000_brakeoff.csv: 10800 puzzles, 168s
+10:06:36   a1_t82-swa-7464000_brakeoff.csv: 11000 puzzles, 171s
+10:06:39   a1_t82-swa-7464000_brakeoff.csv: 11200 puzzles, 174s
+10:06:42   a1_t82-swa-7464000_brakeoff.csv: 11400 puzzles, 177s
+10:06:45   a1_t82-swa-7464000_brakeoff.csv: 11600 puzzles, 181s
+10:06:48   a1_t82-swa-7464000_brakeoff.csv: 11800 puzzles, 183s
+10:06:51   a1_t82-swa-7464000_brakeoff.csv: 12000 puzzles, 186s
+10:06:54   a1_t82-swa-7464000_brakeoff.csv: 12200 puzzles, 189s
+10:06:58   a1_t82-swa-7464000_brakeoff.csv: 12400 puzzles, 193s
+10:07:01   a1_t82-swa-7464000_brakeoff.csv: 12600 puzzles, 196s
+10:07:05   a1_t82-swa-7464000_brakeoff.csv: 12800 puzzles, 200s
+10:07:08   a1_t82-swa-7464000_brakeoff.csv: 13000 puzzles, 203s
+10:07:11   a1_t82-swa-7464000_brakeoff.csv: 13200 puzzles, 206s
+10:07:14   a1_t82-swa-7464000_brakeoff.csv: 13400 puzzles, 209s
+10:07:17   a1_t82-swa-7464000_brakeoff.csv: 13600 puzzles, 212s
+10:07:21   a1_t82-swa-7464000_brakeoff.csv: 13800 puzzles, 216s
+10:07:24   a1_t82-swa-7464000_brakeoff.csv: 14000 puzzles, 219s
+10:07:27   a1_t82-swa-7464000_brakeoff.csv: 14200 puzzles, 223s
+10:07:31   a1_t82-swa-7464000_brakeoff.csv: 14400 puzzles, 226s
+10:07:34   a1_t82-swa-7464000_brakeoff.csv: 14600 puzzles, 229s
+10:07:38   a1_t82-swa-7464000_brakeoff.csv: 14800 puzzles, 233s
+10:07:41   a1_t82-swa-7464000_brakeoff.csv: 15000 puzzles, 236s
+10:07:41 A1 t82-swa-7464000 rand30s0
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+10:07:47   a1_t82-swa-7464000_rand30s0.csv: 200 puzzles, 6s
+10:07:50   a1_t82-swa-7464000_rand30s0.csv: 400 puzzles, 9s
+10:07:53   a1_t82-swa-7464000_rand30s0.csv: 600 puzzles, 12s
+10:07:56   a1_t82-swa-7464000_rand30s0.csv: 800 puzzles, 15s
+10:07:59   a1_t82-swa-7464000_rand30s0.csv: 1000 puzzles, 18s
+10:08:02   a1_t82-swa-7464000_rand30s0.csv: 1200 puzzles, 21s
+10:08:05   a1_t82-swa-7464000_rand30s0.csv: 1400 puzzles, 24s
+10:08:08   a1_t82-swa-7464000_rand30s0.csv: 1600 puzzles, 28s
+10:08:11   a1_t82-swa-7464000_rand30s0.csv: 1800 puzzles, 30s
+10:08:14   a1_t82-swa-7464000_rand30s0.csv: 2000 puzzles, 33s
+10:08:17   a1_t82-swa-7464000_rand30s0.csv: 2200 puzzles, 36s
+10:08:20   a1_t82-swa-7464000_rand30s0.csv: 2400 puzzles, 39s
+10:08:23   a1_t82-swa-7464000_rand30s0.csv: 2600 puzzles, 42s
+10:08:26   a1_t82-swa-7464000_rand30s0.csv: 2800 puzzles, 45s
+10:08:29   a1_t82-swa-7464000_rand30s0.csv: 3000 puzzles, 48s
+10:08:32   a1_t82-swa-7464000_rand30s0.csv: 3200 puzzles, 51s
+10:08:35   a1_t82-swa-7464000_rand30s0.csv: 3400 puzzles, 54s
+10:08:38   a1_t82-swa-7464000_rand30s0.csv: 3600 puzzles, 57s
+10:08:41   a1_t82-swa-7464000_rand30s0.csv: 3800 puzzles, 60s
+10:08:44   a1_t82-swa-7464000_rand30s0.csv: 4000 puzzles, 63s
+10:08:47   a1_t82-swa-7464000_rand30s0.csv: 4200 puzzles, 66s
+10:08:50   a1_t82-swa-7464000_rand30s0.csv: 4400 puzzles, 69s
+10:08:53   a1_t82-swa-7464000_rand30s0.csv: 4600 puzzles, 72s
+10:08:56   a1_t82-swa-7464000_rand30s0.csv: 4800 puzzles, 75s
+10:08:59   a1_t82-swa-7464000_rand30s0.csv: 5000 puzzles, 79s
+10:09:02   a1_t82-swa-7464000_rand30s0.csv: 5200 puzzles, 82s
+10:09:05   a1_t82-swa-7464000_rand30s0.csv: 5400 puzzles, 85s
+10:09:08   a1_t82-swa-7464000_rand30s0.csv: 5600 puzzles, 87s
+10:09:11   a1_t82-swa-7464000_rand30s0.csv: 5800 puzzles, 91s
+10:09:14   a1_t82-swa-7464000_rand30s0.csv: 6000 puzzles, 94s
+10:09:17   a1_t82-swa-7464000_rand30s0.csv: 6200 puzzles, 97s
+10:09:20   a1_t82-swa-7464000_rand30s0.csv: 6400 puzzles, 99s
+10:09:23   a1_t82-swa-7464000_rand30s0.csv: 6600 puzzles, 102s
+10:09:26   a1_t82-swa-7464000_rand30s0.csv: 6800 puzzles, 105s
+10:09:29   a1_t82-swa-7464000_rand30s0.csv: 7000 puzzles, 108s
+10:09:32   a1_t82-swa-7464000_rand30s0.csv: 7200 puzzles, 111s
+10:09:35   a1_t82-swa-7464000_rand30s0.csv: 7400 puzzles, 114s
+10:09:38   a1_t82-swa-7464000_rand30s0.csv: 7600 puzzles, 117s
+10:09:41   a1_t82-swa-7464000_rand30s0.csv: 7800 puzzles, 120s
+10:09:44   a1_t82-swa-7464000_rand30s0.csv: 8000 puzzles, 123s
+10:09:47   a1_t82-swa-7464000_rand30s0.csv: 8200 puzzles, 126s
+10:09:50   a1_t82-swa-7464000_rand30s0.csv: 8400 puzzles, 129s
+10:09:53   a1_t82-swa-7464000_rand30s0.csv: 8600 puzzles, 132s
+10:09:56   a1_t82-swa-7464000_rand30s0.csv: 8800 puzzles, 135s
+10:09:59   a1_t82-swa-7464000_rand30s0.csv: 9000 puzzles, 138s
+10:10:02   a1_t82-swa-7464000_rand30s0.csv: 9200 puzzles, 141s
+10:10:05   a1_t82-swa-7464000_rand30s0.csv: 9400 puzzles, 144s
+10:10:08   a1_t82-swa-7464000_rand30s0.csv: 9600 puzzles, 147s
+10:10:11   a1_t82-swa-7464000_rand30s0.csv: 9800 puzzles, 150s
+10:10:14   a1_t82-swa-7464000_rand30s0.csv: 10000 puzzles, 153s
+10:10:17   a1_t82-swa-7464000_rand30s0.csv: 10200 puzzles, 156s
+10:10:20   a1_t82-swa-7464000_rand30s0.csv: 10400 puzzles, 160s
+10:10:23   a1_t82-swa-7464000_rand30s0.csv: 10600 puzzles, 163s
+10:10:27   a1_t82-swa-7464000_rand30s0.csv: 10800 puzzles, 166s
+10:10:30   a1_t82-swa-7464000_rand30s0.csv: 11000 puzzles, 169s
+10:10:33   a1_t82-swa-7464000_rand30s0.csv: 11200 puzzles, 173s
+10:10:37   a1_t82-swa-7464000_rand30s0.csv: 11400 puzzles, 176s
+10:10:40   a1_t82-swa-7464000_rand30s0.csv: 11600 puzzles, 179s
+10:10:43   a1_t82-swa-7464000_rand30s0.csv: 11800 puzzles, 182s
+10:10:46   a1_t82-swa-7464000_rand30s0.csv: 12000 puzzles, 185s
+10:10:49   a1_t82-swa-7464000_rand30s0.csv: 12200 puzzles, 188s
+10:10:52   a1_t82-swa-7464000_rand30s0.csv: 12400 puzzles, 191s
+10:10:55   a1_t82-swa-7464000_rand30s0.csv: 12600 puzzles, 194s
+10:10:58   a1_t82-swa-7464000_rand30s0.csv: 12800 puzzles, 197s
+10:11:01   a1_t82-swa-7464000_rand30s0.csv: 13000 puzzles, 200s
+10:11:04   a1_t82-swa-7464000_rand30s0.csv: 13200 puzzles, 204s
+10:11:08   a1_t82-swa-7464000_rand30s0.csv: 13400 puzzles, 207s
+10:11:11   a1_t82-swa-7464000_rand30s0.csv: 13600 puzzles, 210s
+10:11:14   a1_t82-swa-7464000_rand30s0.csv: 13800 puzzles, 214s
+10:11:18   a1_t82-swa-7464000_rand30s0.csv: 14000 puzzles, 217s
+10:11:21   a1_t82-swa-7464000_rand30s0.csv: 14200 puzzles, 221s
+10:11:24   a1_t82-swa-7464000_rand30s0.csv: 14400 puzzles, 224s
+10:11:28   a1_t82-swa-7464000_rand30s0.csv: 14600 puzzles, 227s
+10:11:31   a1_t82-swa-7464000_rand30s0.csv: 14800 puzzles, 230s
+10:11:34   a1_t82-swa-7464000_rand30s0.csv: 15000 puzzles, 233s
+10:11:34 A2 lc0-original: 3788 puzzles (2500 random, 1844 failed by a variant at 1 node)
+10:11:34 A2 lc0-original orig
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+10:14:32   a2_lc0-original_orig.csv: 200 puzzles, 178s
+10:17:30   a2_lc0-original_orig.csv: 400 puzzles, 356s
+10:20:27   a2_lc0-original_orig.csv: 600 puzzles, 533s
+10:23:25   a2_lc0-original_orig.csv: 800 puzzles, 711s
+10:26:33   a2_lc0-original_orig.csv: 1000 puzzles, 899s
+10:29:30   a2_lc0-original_orig.csv: 1200 puzzles, 1076s
+10:32:27   a2_lc0-original_orig.csv: 1400 puzzles, 1253s
+10:35:20   a2_lc0-original_orig.csv: 1600 puzzles, 1425s
+10:38:23   a2_lc0-original_orig.csv: 1800 puzzles, 1609s
+10:41:04   a2_lc0-original_orig.csv: 2000 puzzles, 1770s
+10:44:04   a2_lc0-original_orig.csv: 2200 puzzles, 1950s
+10:46:26   a2_lc0-original_orig.csv: 2400 puzzles, 2091s
+10:48:33   a2_lc0-original_orig.csv: 2600 puzzles, 2219s
+10:50:37   a2_lc0-original_orig.csv: 2800 puzzles, 2343s
+10:52:45   a2_lc0-original_orig.csv: 3000 puzzles, 2471s
+10:54:59   a2_lc0-original_orig.csv: 3200 puzzles, 2604s
+10:56:54   a2_lc0-original_orig.csv: 3400 puzzles, 2719s
+10:59:00   a2_lc0-original_orig.csv: 3600 puzzles, 2846s
+11:01:04 A2 lc0-original brakeoff
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+11:04:00   a2_lc0-original_brakeoff.csv: 200 puzzles, 176s
+11:06:55   a2_lc0-original_brakeoff.csv: 400 puzzles, 350s
+11:09:47   a2_lc0-original_brakeoff.csv: 600 puzzles, 523s
+11:12:57   a2_lc0-original_brakeoff.csv: 800 puzzles, 713s
+11:16:42   a2_lc0-original_brakeoff.csv: 1000 puzzles, 938s
+11:20:12   a2_lc0-original_brakeoff.csv: 1200 puzzles, 1148s
+11:23:13   a2_lc0-original_brakeoff.csv: 1400 puzzles, 1329s
+11:26:05   a2_lc0-original_brakeoff.csv: 1600 puzzles, 1500s
+11:29:06   a2_lc0-original_brakeoff.csv: 1800 puzzles, 1682s
+11:31:52   a2_lc0-original_brakeoff.csv: 2000 puzzles, 1848s
+11:34:59   a2_lc0-original_brakeoff.csv: 2200 puzzles, 2035s
+11:37:26   a2_lc0-original_brakeoff.csv: 2400 puzzles, 2182s
+11:39:37   a2_lc0-original_brakeoff.csv: 2600 puzzles, 2312s
+11:41:39   a2_lc0-original_brakeoff.csv: 2800 puzzles, 2435s
+11:43:44   a2_lc0-original_brakeoff.csv: 3000 puzzles, 2560s
+11:45:52   a2_lc0-original_brakeoff.csv: 3200 puzzles, 2688s
+11:47:42   a2_lc0-original_brakeoff.csv: 3400 puzzles, 2798s
+11:49:44   a2_lc0-original_brakeoff.csv: 3600 puzzles, 2920s
+11:51:43 A2 lc0-original rand30s0
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+11:54:34   a2_lc0-original_rand30s0.csv: 200 puzzles, 171s
+11:57:24   a2_lc0-original_rand30s0.csv: 400 puzzles, 341s
+12:00:14   a2_lc0-original_rand30s0.csv: 600 puzzles, 511s
+12:03:04   a2_lc0-original_rand30s0.csv: 800 puzzles, 681s
+12:06:04   a2_lc0-original_rand30s0.csv: 1000 puzzles, 861s
+12:08:54   a2_lc0-original_rand30s0.csv: 1200 puzzles, 1030s
+12:11:43   a2_lc0-original_rand30s0.csv: 1400 puzzles, 1199s
+12:14:29   a2_lc0-original_rand30s0.csv: 1600 puzzles, 1365s
+12:17:25   a2_lc0-original_rand30s0.csv: 1800 puzzles, 1542s
+12:20:00   a2_lc0-original_rand30s0.csv: 2000 puzzles, 1697s
+12:22:52   a2_lc0-original_rand30s0.csv: 2200 puzzles, 1869s
+12:25:08   a2_lc0-original_rand30s0.csv: 2400 puzzles, 2004s
+12:27:11   a2_lc0-original_rand30s0.csv: 2600 puzzles, 2127s
+12:29:10   a2_lc0-original_rand30s0.csv: 2800 puzzles, 2247s
+12:31:15   a2_lc0-original_rand30s0.csv: 3000 puzzles, 2371s
+12:33:25   a2_lc0-original_rand30s0.csv: 3200 puzzles, 2501s
+12:35:17   a2_lc0-original_rand30s0.csv: 3400 puzzles, 2613s
+12:37:20   a2_lc0-original_rand30s0.csv: 3600 puzzles, 2737s
+12:39:21 A2 t82-swa-7464000: 3673 puzzles (2500 random, 1701 failed by a variant at 1 node)
+12:39:21 A2 t82-swa-7464000 orig
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+12:42:19   a2_t82-swa-7464000_orig.csv: 200 puzzles, 177s
+12:45:17   a2_t82-swa-7464000_orig.csv: 400 puzzles, 355s
+12:48:15   a2_t82-swa-7464000_orig.csv: 600 puzzles, 533s
+12:51:15   a2_t82-swa-7464000_orig.csv: 800 puzzles, 713s
+12:54:08   a2_t82-swa-7464000_orig.csv: 1000 puzzles, 886s
+12:57:02   a2_t82-swa-7464000_orig.csv: 1200 puzzles, 1060s
+12:59:47   a2_t82-swa-7464000_orig.csv: 1400 puzzles, 1225s
+13:02:37   a2_t82-swa-7464000_orig.csv: 1600 puzzles, 1395s
+13:05:22   a2_t82-swa-7464000_orig.csv: 1800 puzzles, 1560s
+13:08:11   a2_t82-swa-7464000_orig.csv: 2000 puzzles, 1729s
+13:10:51   a2_t82-swa-7464000_orig.csv: 2200 puzzles, 1889s
+13:12:55   a2_t82-swa-7464000_orig.csv: 2400 puzzles, 2013s
+13:14:57   a2_t82-swa-7464000_orig.csv: 2600 puzzles, 2135s
+13:17:07   a2_t82-swa-7464000_orig.csv: 2800 puzzles, 2265s
+13:19:18   a2_t82-swa-7464000_orig.csv: 3000 puzzles, 2396s
+13:21:14   a2_t82-swa-7464000_orig.csv: 3200 puzzles, 2512s
+13:23:21   a2_t82-swa-7464000_orig.csv: 3400 puzzles, 2639s
+13:25:30   a2_t82-swa-7464000_orig.csv: 3600 puzzles, 2768s
+13:26:13 A2 t82-swa-7464000 brakeoff
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+13:29:09   a2_t82-swa-7464000_brakeoff.csv: 200 puzzles, 175s
+13:32:06   a2_t82-swa-7464000_brakeoff.csv: 400 puzzles, 352s
+13:35:04   a2_t82-swa-7464000_brakeoff.csv: 600 puzzles, 531s
+13:38:05   a2_t82-swa-7464000_brakeoff.csv: 800 puzzles, 712s
+13:40:59   a2_t82-swa-7464000_brakeoff.csv: 1000 puzzles, 886s
+13:43:54   a2_t82-swa-7464000_brakeoff.csv: 1200 puzzles, 1060s
+13:46:38   a2_t82-swa-7464000_brakeoff.csv: 1400 puzzles, 1225s
+13:49:29   a2_t82-swa-7464000_brakeoff.csv: 1600 puzzles, 1395s
+13:52:13   a2_t82-swa-7464000_brakeoff.csv: 1800 puzzles, 1559s
+13:55:01   a2_t82-swa-7464000_brakeoff.csv: 2000 puzzles, 1728s
+13:57:41   a2_t82-swa-7464000_brakeoff.csv: 2200 puzzles, 1888s
+13:59:44   a2_t82-swa-7464000_brakeoff.csv: 2400 puzzles, 2011s
+14:01:45   a2_t82-swa-7464000_brakeoff.csv: 2600 puzzles, 2131s
+14:03:54   a2_t82-swa-7464000_brakeoff.csv: 2800 puzzles, 2260s
+14:06:03   a2_t82-swa-7464000_brakeoff.csv: 3000 puzzles, 2390s
+14:07:58   a2_t82-swa-7464000_brakeoff.csv: 3200 puzzles, 2504s
+14:10:03   a2_t82-swa-7464000_brakeoff.csv: 3400 puzzles, 2630s
+14:12:12   a2_t82-swa-7464000_brakeoff.csv: 3600 puzzles, 2759s
+14:12:56 A2 t82-swa-7464000 rand30s0
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+14:15:51   a2_t82-swa-7464000_rand30s0.csv: 200 puzzles, 175s
+14:19:49   a2_t82-swa-7464000_rand30s0.csv: 400 puzzles, 413s
+14:22:46   a2_t82-swa-7464000_rand30s0.csv: 600 puzzles, 590s
+14:25:46   a2_t82-swa-7464000_rand30s0.csv: 800 puzzles, 770s
+14:28:41   a2_t82-swa-7464000_rand30s0.csv: 1000 puzzles, 945s
+14:31:35   a2_t82-swa-7464000_rand30s0.csv: 1200 puzzles, 1119s
+14:34:20   a2_t82-swa-7464000_rand30s0.csv: 1400 puzzles, 1285s
+14:37:11   a2_t82-swa-7464000_rand30s0.csv: 1600 puzzles, 1456s
+14:39:58   a2_t82-swa-7464000_rand30s0.csv: 1800 puzzles, 1622s
+14:43:15   a2_t82-swa-7464000_rand30s0.csv: 2000 puzzles, 1820s
+14:45:56   a2_t82-swa-7464000_rand30s0.csv: 2200 puzzles, 1980s
+14:48:00   a2_t82-swa-7464000_rand30s0.csv: 2400 puzzles, 2104s
+14:50:02   a2_t82-swa-7464000_rand30s0.csv: 2600 puzzles, 2226s
+14:52:13   a2_t82-swa-7464000_rand30s0.csv: 2800 puzzles, 2357s
+14:54:24   a2_t82-swa-7464000_rand30s0.csv: 3000 puzzles, 2488s
+14:56:20   a2_t82-swa-7464000_rand30s0.csv: 3200 puzzles, 2604s
+14:58:27   a2_t82-swa-7464000_rand30s0.csv: 3400 puzzles, 2731s
+15:00:36   a2_t82-swa-7464000_rand30s0.csv: 3600 puzzles, 2861s
+    stockfish: 900 evals in 11s
+16:18:46 B lc0-original brakeoff vs orig at 1 nodes: 400 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+16:18:56   20/400 games, 10s
+16:19:03   40/400 games, 16s
+16:19:08   60/400 games, 22s
+16:19:13   80/400 games, 26s
+16:19:19   100/400 games, 33s
+16:19:25   120/400 games, 38s
+16:19:30   140/400 games, 43s
+16:19:37   160/400 games, 50s
+16:19:43   180/400 games, 56s
+16:19:49   200/400 games, 63s
+16:19:55   220/400 games, 68s
+16:20:01   240/400 games, 75s
+16:20:07   260/400 games, 80s
+16:20:14   280/400 games, 87s
+16:20:20   300/400 games, 94s
+16:20:27   320/400 games, 100s
+16:20:32   340/400 games, 106s
+16:20:38   360/400 games, 112s
+16:20:45   380/400 games, 118s
+16:20:50   400/400 games, 124s
+16:20:51   lc0-original brakeoff@1: W/D/L (116, 144, 140)  Elo -21 [-49, +6]
+16:20:51 B lc0-original brakeoff vs orig at 32 nodes: 400 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+16:21:38   20/400 games, 47s
+    stockfish: 1 evals in 0s
+16:22:23   40/400 games, 93s
+16:23:06   60/400 games, 136s
+16:23:55   80/400 games, 184s
+16:24:49   100/400 games, 238s
+    stockfish: 1 evals in 0s
+16:25:39   120/400 games, 289s
+    stockfish: 1 evals in 0s
+    stockfish: 1 evals in 0s
+16:26:29   140/400 games, 338s
+    stockfish: 1 evals in 0s
+16:27:17   160/400 games, 386s
+16:27:55   180/400 games, 424s
+16:28:44   200/400 games, 474s
+16:29:26   220/400 games, 515s
+    stockfish: 1 evals in 0s
+16:30:22   240/400 games, 571s
+16:31:13   260/400 games, 623s
+16:31:58   280/400 games, 667s
+16:32:42   300/400 games, 712s
+16:33:30   320/400 games, 759s
+    stockfish: 1 evals in 0s
+16:34:25   340/400 games, 814s
+16:35:10   360/400 games, 859s
+16:35:59   380/400 games, 908s
+16:36:47   400/400 games, 956s
+16:36:47   lc0-original brakeoff@32: W/D/L (75, 262, 63)  Elo +10 [-9, +30]
+16:36:47 B lc0-original brakeoff vs orig at 256 nodes: 400 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+16:39:04   20/400 games, 137s
+16:41:11   40/400 games, 264s
+16:43:31   60/400 games, 404s
+16:45:14   80/400 games, 507s
+    stockfish: 1 evals in 0s
+16:47:27   100/400 games, 640s
+16:49:30   120/400 games, 763s
+16:51:23   140/400 games, 876s
+16:53:10   160/400 games, 983s
+16:55:04   180/400 games, 1097s
+16:57:04   200/400 games, 1217s
+16:59:20   220/400 games, 1353s
+17:01:27   240/400 games, 1480s
+    stockfish: 1 evals in 0s
+17:03:23   260/400 games, 1596s
+17:05:21   280/400 games, 1714s
+    stockfish: 1 evals in 0s
+17:07:39   300/400 games, 1852s
+17:09:34   320/400 games, 1967s
+    stockfish: 1 evals in 0s
+17:11:42   340/400 games, 2095s
+17:13:28   360/400 games, 2201s
+17:15:18   380/400 games, 2311s
+17:17:27   400/400 games, 2440s
+17:17:27   lc0-original brakeoff@256: W/D/L (40, 318, 42)  Elo -2 [-16, +10]
+17:17:27 B lc0-original rand30s0 vs orig at 1 nodes: 400 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+17:17:36   20/400 games, 9s
+17:17:44   40/400 games, 17s
+    stockfish: 1 evals in 0s
+17:17:50   60/400 games, 24s
+17:17:56   80/400 games, 29s
+    stockfish: 1 evals in 0s
+17:18:04   100/400 games, 37s
+17:18:11   120/400 games, 44s
+17:18:17   140/400 games, 50s
+17:18:22   160/400 games, 56s
+17:18:29   180/400 games, 62s
+17:18:35   200/400 games, 69s
+17:18:43   220/400 games, 76s
+17:18:50   240/400 games, 83s
+17:18:57   260/400 games, 90s
+17:19:03   280/400 games, 97s
+17:19:10   300/400 games, 103s
+17:19:16   320/400 games, 109s
+17:19:22   340/400 games, 115s
+17:19:28   360/400 games, 122s
+17:19:35   380/400 games, 129s
+17:19:42   400/400 games, 135s
+17:19:42   lc0-original rand30s0@1: W/D/L (113, 169, 118)  Elo -4 [-26, +17]
+17:19:42 B lc0-original rand30s0 vs orig at 256 nodes: 200 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+17:21:53   20/200 games, 131s
+17:23:56   40/200 games, 254s
+17:26:12   60/200 games, 390s
+17:27:56   80/200 games, 494s
+17:29:46   100/200 games, 604s
+17:31:45   120/200 games, 723s
+17:33:39   140/200 games, 837s
+    stockfish: 1 evals in 1s
+17:35:35   160/200 games, 953s
+    stockfish: 1 evals in 0s
+17:37:42   180/200 games, 1080s
+17:39:47   200/200 games, 1205s
+17:39:47   lc0-original rand30s0@256: W/D/L (19, 162, 19)  Elo -0 [-19, +19]
+17:39:47 B t82-swa-7464000 brakeoff vs orig at 1 nodes: 400 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+17:39:57   20/400 games, 11s
+17:40:05   40/400 games, 18s
+17:40:10   60/400 games, 23s
+17:40:17   80/400 games, 30s
+17:40:24   100/400 games, 37s
+17:40:30   120/400 games, 43s
+17:40:36   140/400 games, 49s
+17:40:43   160/400 games, 56s
+17:40:48   180/400 games, 61s
+17:40:56   200/400 games, 69s
+17:41:02   220/400 games, 75s
+17:41:11   240/400 games, 85s
+17:41:19   260/400 games, 92s
+17:41:26   280/400 games, 99s
+17:41:34   300/400 games, 107s
+17:41:41   320/400 games, 114s
+17:41:47   340/400 games, 120s
+17:41:55   360/400 games, 128s
+17:42:02   380/400 games, 135s
+17:42:09   400/400 games, 142s
+17:42:09   t82-swa-7464000 brakeoff@1: W/D/L (102, 185, 113)  Elo -10 [-32, +13]
+17:42:09 B t82-swa-7464000 brakeoff vs orig at 32 nodes: 400 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+17:43:08   20/400 games, 59s
+    stockfish: 1 evals in 1s
+17:44:10   40/400 games, 122s
+17:44:54   60/400 games, 165s
+    stockfish: 1 evals in 1s
+    stockfish: 1 evals in 0s
+17:45:52   80/400 games, 223s
+17:46:45   100/400 games, 276s
+17:47:34   120/400 games, 326s
+17:48:28   140/400 games, 379s
+17:49:20   160/400 games, 431s
+17:50:05   180/400 games, 477s
+17:50:52   200/400 games, 523s
+17:51:46   220/400 games, 577s
+    stockfish: 1 evals in 1s
+17:52:42   240/400 games, 634s
+17:53:29   260/400 games, 681s
+17:54:21   280/400 games, 732s
+17:55:09   300/400 games, 780s
+17:55:54   320/400 games, 825s
+17:56:56   340/400 games, 887s
+17:57:47   360/400 games, 938s
+    stockfish: 1 evals in 0s
+17:58:41   380/400 games, 992s
+17:59:20   400/400 games, 1031s
+17:59:20   t82-swa-7464000 brakeoff@32: W/D/L (78, 250, 72)  Elo +5 [-13, +23]
+17:59:20 B t82-swa-7464000 brakeoff vs orig at 256 nodes: 400 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+18:01:38   20/400 games, 137s
+18:03:38   40/400 games, 258s
+18:05:59   60/400 games, 399s
+18:07:57   80/400 games, 517s
+18:10:04   100/400 games, 643s
+18:12:10   120/400 games, 770s
+18:13:36   140/400 games, 856s
+    stockfish: 1 evals in 0s
+18:16:09   160/400 games, 1008s
+18:18:02   180/400 games, 1122s
+18:20:07   200/400 games, 1247s
+18:22:37   220/400 games, 1396s
+18:24:46   240/400 games, 1526s
+18:26:56   260/400 games, 1655s
+18:29:03   280/400 games, 1783s
+18:31:08   300/400 games, 1908s
+18:33:01   320/400 games, 2021s
+18:35:30   340/400 games, 2170s
+18:37:42   360/400 games, 2302s
+18:39:52   380/400 games, 2432s
+18:42:11   400/400 games, 2571s
+18:42:11   t82-swa-7464000 brakeoff@256: W/D/L (45, 320, 35)  Elo +9 [-4, +22]
+18:42:11 B t82-swa-7464000 rand30s0 vs orig at 1 nodes: 400 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+18:42:21   20/400 games, 10s
+18:42:27   40/400 games, 16s
+18:42:33   60/400 games, 22s
+18:42:39   80/400 games, 28s
+18:42:45   100/400 games, 34s
+18:42:52   120/400 games, 41s
+18:42:58   140/400 games, 47s
+18:43:05   160/400 games, 54s
+18:43:11   180/400 games, 59s
+18:43:16   200/400 games, 65s
+18:43:22   220/400 games, 71s
+18:43:29   240/400 games, 78s
+18:43:36   260/400 games, 85s
+    stockfish: 1 evals in 1s
+18:43:45   280/400 games, 94s
+18:43:52   300/400 games, 101s
+18:43:58   320/400 games, 107s
+18:44:05   340/400 games, 114s
+18:44:13   360/400 games, 122s
+18:44:20   380/400 games, 129s
+18:44:27   400/400 games, 136s
+18:44:27   t82-swa-7464000 rand30s0@1: W/D/L (110, 186, 104)  Elo +5 [-10, +21]
+18:44:27 B t82-swa-7464000 rand30s0 vs orig at 256 nodes: 200 games to play
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+18:46:43   20/200 games, 135s
+18:48:54   40/200 games, 267s
+    stockfish: 1 evals in 1s
+18:51:09   60/200 games, 402s
+    stockfish: 1 evals in 0s
+18:53:19   80/200 games, 531s
+18:55:29   100/200 games, 662s
+18:57:18   120/200 games, 770s
+    stockfish: 1 evals in 0s
+18:59:16   140/200 games, 889s
+    stockfish: 1 evals in 0s
+19:01:48   160/200 games, 1041s
+    stockfish: 1 evals in 0s
+19:03:36   180/200 games, 1149s
+19:05:18   200/200 games, 1250s
+19:05:18   t82-swa-7464000 rand30s0@256: W/D/L (18, 166, 16)  Elo +3 [-10, +19]
+19:05:18 done
