@@ -1,6 +1,6 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Submission draft v1.3, 2026-12-10. Not for distribution."
+date: "Submission draft v1.4, 2026-12-10. Not for distribution."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
@@ -54,8 +54,9 @@ Our contributions:
    exclusively, and write to the same token as the look-ahead signal while barely interacting with the two
    look-ahead heads we tested.
 2. **Functional equivalence across networks (Section 5).** Five other Lc0 networks have a brake with the same
-   causal signature, built from different units and varying in strength and concentration. The drivers and the
-   near-independence from look-ahead replicate on a second network under an identical protocol.
+   causal signature, built from different units and varying in strength and concentration. The drivers, and the
+   brake's near-independence from the network's own two look-ahead relay heads, replicate on a second network
+   under an identical protocol.
 3. **What the prior encodes (Section 6).** The brake is a game-statistics prior, not a soundness oracle. It is
    highly accurate on game sacrifices that fail quickly, weaker on those that need deep search, and at chance on
    puzzles at every search depth.
@@ -215,7 +216,7 @@ moves +0.04.
 flips 26.5% of group A and 0.1% of group C. They respond to a rook or queen landing with a capture or check on a
 square the opponent controls and the mover does not defend.
 
-**Look-ahead writes to the same token, largely independently.** Two attention heads (L12H12 and L13H3) carry
+**Look-ahead writes to the same token, largely independently of the brake in the two heads we tested.** Two attention heads (L12H12 and L13H3) carry
 information from the third move's target square to the first, the look-ahead relay of Jenner et al. Cutting that
 attention entry in both heads lowers the logit gap by 1.04 (a control cut of another key: 0.14) but changes brake
 activation at t1 by only −2.4%. Holding the brake fixed removes only about 8% of the look-ahead effect. Choosing
@@ -425,8 +426,9 @@ this usually fail" because that is true of the training data, and a small change
 
 ![Fig. 4. Fine-tuning the main network with a fraction f of puzzle positions (three seeds; line = mean). Panels: brake AUC for unsound sacrifices in engine games and in hard puzzles; first-move solve rate on 6,000 held-out puzzles; normal-play cost in centipawns per CCRL position against the unfine-tuned network (dashed line = unfine-tuned value).](figs/f4_dose.png)
 
-**The brake forms before look-ahead and localises as look-ahead appears.** Lc0 has published one from-scratch
-training run, `test90` (BT4 architecture, 15 blocks, 1,536 FFN units, Mish). We measured both the brake and
+**The brake forms before look-ahead and localises as look-ahead appears (exploratory).** This analysis rests on
+a single training run and is exploratory; the fine-tuning result above is the stronger evidence that the data
+set the prior. Lc0 has published one from-scratch training run, `test90` (BT4 architecture, 15 blocks, 1,536 FFN units, Mish). We measured both the brake and
 look-ahead along its 14 checkpoints, using two puzzle samples from Sandmann et al.'s pool: the 12k sample for the
 brake, and an emergence set for look-ahead. The emergence set holds 4,000 puzzles with a solution of at least
 four plies and distinct first and third target squares. The brake measurements, on the 12k sample, show three

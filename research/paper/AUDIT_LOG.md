@@ -494,3 +494,19 @@ filter reference points to Table 4; Appendix A's section column uses the new num
 - Reviewer's LaTeX notes (template, math markup for q_after and P_Maia, author block, repository URL) are
   deferred to the LaTeX conversion. The 2026 arXiv references were already checked against arXiv (P1.8).
 - Version label → v1.3. PDF and HTML rebuilt. Nothing pushed.
+
+# v1.4 addendum (2026-12-10): second external review, wording only
+
+The reviewer read the paper without the audit history. Their points were checked against the text:
+- **Look-ahead independence.** The abstract makes no independence claim. Contribution 1 and the end of §4 were
+  already scoped to the tested heads. Two places were unscoped and are fixed:
+  - Contribution 2 now reads "the brake's near-independence from the network's own two look-ahead relay heads".
+  - The §4 paragraph heading now reads "largely independently of the brake in the two heads we tested".
+- **From-scratch evidence.** The single-seed caveats were already present in §7 and §9. §7's subsection is now
+  labelled exploratory, and one sentence points to the fine-tuning result as the stronger evidence.
+- **Not changed:**
+  - Small held-out sets: already stated in the Table 1 notes, after Table 3, and in §9.
+  - Gate vs MCTS in full games: needs a new experiment (frozen); already a stated limitation.
+  - Length: depends on the venue, to be decided at LaTeX conversion.
+
+No numbers changed. PDF and HTML rebuilt. Nothing pushed.
