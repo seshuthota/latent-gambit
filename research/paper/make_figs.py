@@ -93,7 +93,7 @@ def f3_depth():
     s = pd.read_csv(R / "d6/results/d6_1_strata.csv")
     s = s[s.set == "p>=5%"]
     strata = ["shallow (J 1-2)", "medium (J 3-6)", "deep (J 7-16)"]
-    names = ["refuted at depth 1–2", "depth 3–6", "depth 7–16"]
+    names = ["depth 1–2", "depth 3–6", "depth 7–16"]
     fig, axs = plt.subplots(1, 2, figsize=(9.6, 3.6), sharey=True)
     for a, src, title in ((axs[0], "game", "Sacrifices from engine games"), (axs[1], "puzzle", "Sacrifices from hard puzzles")):
         q = s[(s.src == src) & s.stratum.isin(strata)].set_index("stratum").loc[strata]

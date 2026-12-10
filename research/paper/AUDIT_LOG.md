@@ -250,3 +250,177 @@ None remain. Residual risks for the authors:
 - Internal experiment ids appear only in Appendix A.
 - `PAPER.md` (v0.4) is unchanged. `PAPER_v1.html` and `PAPER_v1.pdf` were built with a copy of `build_pdf.py`
   pointed at `PAPER_v1.md` (17 pages, all seven figures render).
+
+---
+
+# v1.1 Patch Log (2026-12-10)
+
+Pre-LaTeX patch pass. No new inference, training, Stockfish or Lc0 runs. Every number below was read or
+recomputed from saved CSVs, logs and pickles. One new analysis script, `d7/analyze_d7_3_mate.py`, rescores the
+saved D7.3 per-move records (parts S and K) under the any-mate rule that D7.1 already used. It writes
+`d7/results/d7_3_six_mate.csv` (with 95% bootstrap CIs: `default_rng(0)`, 2,000 resamples, the same as
+`run_d7_3_batch.part_s`) and `d7/results/d7_3_ksweep_mate.csv`. Only Figure 3 was regenerated.
+
+## P1. Phase 1 verifications
+
+### 1. Value-score sign
+- `d1/run_exp31b.py:42–43` and `d4/run_d4_1.py:146–157`: `vq = wdl[:, 2] − wdl[:, 0]` of the child position.
+  The child's WDL is from the opponent's side, so vq = L − W (opponent) = W − L for the mover, i.e. vq = q(m) =
+  −q_after(m). The AUCs use score `−vq` with label fail = 1 (`d6/analyze_d6_1.py:46`), so a higher score means a
+  worse move for the mover. The sign is correct.
+- The gate (`d6/run_d6_2.py`, `rule_move_idx`; `d5/run_d5_4.py`, `q_V − q_P`) compares the mover's q. Correct.
+- Readout note: Exp 31b computed vq with a double-softmax forward (`run_exp4.forward`). AUCs recomputed with the
+  corrected readout are identical to three decimals (main network: games 0.630, strata 0.734 / 0.772 / 0.599;
+  puzzles 0.931, strata 0.989 / 0.974 / 0.845).
+- **Paper change (§3):** q_after(m), q(m) = −q_after(m) (mover's expected outcome, used by the gate) and the
+  value failure score −q(m) are now defined separately. §8 points back to the definition.
+
+### 2. t82-swa 97 / 6 (k-sweep) vs 98 / 5 (brake-off search table)
+- Per puzzle, the D7.1 one-node records (`d7/results/d7_1/a1_t82-swa-7464000_{orig,brakeoff}.csv`) and the D7.3
+  k-sweep top-30 records give identical exact-move results (97 / 6 under the exact-solution rule).
+- The difference was the scoring rule. D7.1 was analysed with `analyze_d7_1.mate_fix`, which also accepts any
+  move that delivers mate. The gate/policy scorer (`run_d6_2.analyse`) does the same. D7.3's `S1.solved` (parts
+  S and K) counted the exact solution move only. On t82-swa one puzzle has an alternative mating move.
+- **Resolution:** parts S and K were rescored with `mate_fix`, so every Fresh-1,500 number in §5 and §8 now uses
+  one rule (solution move or mate).
+  - **Table 2 (k-sweep), main network:** top 30 +15.9 (239 / 0), top 60 +19.9 (301 / 2), top 100 +21.4 (324 / 3)
+    are unchanged; top 200 is +22.3 (341 / 6) → +22.5 (343 / 5). Random 30 is +0.1 (3 / 2) and random 200 is
+    −9.9 (2 / 150; the text said 151 broken, now 150).
+  - **Table 2, t82-swa:** top 30 +6.1 (97 / 6) → +6.2 (98 / 5); top 60 +10.4 (162 / 6) → +10.5 (163 / 5); top 100
+    +11.2 (190 / 22) → +11.3 (191 / 21); top 200 +14.4 (232 / 16) → +14.5 (233 / 15). Random 30 and random 200
+    are unchanged (−0.7, −7.8).
+  - **Table 9 (matched MCTS), main network:** unchanged. MCTS 6 86.7% [84.9, 88.5]; gate 95.6% [94.5, 96.6];
+    145 vs 11 (p = 5.5×10⁻³¹); vs MCTS 16: 71 vs 15 (p = 7.1×10⁻¹⁰).
+  - **Table 9, t82-swa:**
+    - MCTS 2 / 4 / 6 / 8 / 16: 85.7 / 85.7 / 85.8 / 87.0 / 91.5 → 85.9 / 85.9 / 86.0 / 87.2 / 91.8.
+    - MCTS 6 CI: [83.9, 87.6] → [84.1, 87.7].
+    - Gate: 96.1% [95.1, 97.0], unchanged.
+    - Gate vs MCTS 6: 162 vs 8 (p ≈ 2×10⁻³⁸) → 159 vs 8 (p = 1.4×10⁻³⁷).
+    - Gate vs MCTS 16: 82 vs 14 → 78 vs 14 (p = 6.2×10⁻¹²).
+    - t82-swa's 16-node rate now matches Table 10's original-network 91.8%.
+  - CCRL "moves changed" columns are unaffected (no puzzle scoring involved).
+
+### 3. Game AUC of the diffuse veto (test90), per checkpoint
+- `d4/results/d4_6_auc.csv` (src = game, brake AUC on all 1,424 game candidates): #900135 0.49, #900150 0.67,
+  #900165 0.72, #900180 0.69, #900200 0.64. The localised stage (#900225–#900434) gives 0.50, 0.49, 0.54, 0.57
+  (0.575), 0.56, 0.54.
+- v1 said "game AUC 0.67–0.72" for #900135–#900200 and "0.49–0.58" for the localised brake. Both were wrong.
+- **Paper change (§7):** "from #900150 on (game AUC 0.64–0.72, after 0.49 at #900135)", and "0.49–0.57".
+
+### 4. The "10k subset"
+- `d7/run_d7_1_search.py:150–154`: in the same `np.random.default_rng(0)` call that draws Fresh-1,500, 1,000 ids
+  are drawn without replacement from the 10k set. On it the brake-forgotten counts are 338 (main) and 192
+  (t82-swa), the denominators of §8's "334 of 338" and "191 of 192".
+- **Paper change (§3):** defined together with Fresh-1,500.
+
+### 5. Puzzle AUC 0.52 (fine-tuning) vs 0.50 (Table 4)
+- 0.52 is `d4/results/d4_5b_auc.csv`, row base / hardpuzzle / brake = 0.517 [0.492, 0.540]. It is computed by
+  `d4/analyze_d4_5b.py:36–41` on **all** rows of `d4/results/d4_5b/d4_2/base.csv` (3,383 puzzle candidates, the
+  ~2% candidate floor of `run_d4_1`), with **no** p ≥ 5% filter. Every fine-tuned run is scored the same way, so
+  the 0.52 → 0.93 comparison is like for like.
+- 0.50 (0.497) is D6.1's main analysis (`d6/analyze_d6_1.py:32`: `lp_off ≥ log 0.05`, n = 3,107).
+- Cross-check: the original D4.2 file (`d4/results/d4_2/lc0-original_d1brake.csv`) gives 0.535 unfiltered and
+  0.497 filtered. The base AUC recomputed inside D4.5b (0.517) differs slightly from D4.2's unfiltered 0.535
+  because D4.5b re-runs the brake/value pass through the fine-tuning code path (`R1.step_31b`). The two files
+  hold the same 3,383 rows but different log-probs (lowest lp_off −4.24 vs −3.91). The exact source of that
+  difference was not traced. It does not affect any paper number: the paper quotes 0.52 only for the D4.5b
+  comparison and 0.50 only for the filtered analysis. Game AUC: 0.828 (D4.5b) vs 0.826 (D4.2
+  unfiltered) vs 0.833 (D6.1 filtered).
+- **Paper change (§7):** a parenthesis states that these AUCs use all 3,383 candidates without the p ≥ 5% filter
+  of Table 4, under which the base AUC is 0.50.
+
+### 6. Is the 12k sample disjoint from Fresh? (**v1 definition of Fresh was wrong**)
+- 12k sample: `d1/run_exp30.py:146–173`, `pool.sample(12000, random_state=0)`, where pool = Sandmann et al.'s
+  forgotten ∪ solved files (32,249 unique puzzles).
+- The paper's Fresh set is D5.4's (`d5/run_d5_4.py:64–70`; reused by D6.2, D6.3 and D7):
+  `pool[~PuzzleId.isin(census ∪ 10k)].sample(5000, random_state=5)`, where census = the 10,000 hard-pool puzzles
+  of D5.1 (the disagreement analysis that set the gate threshold). Median rating 1,527.
+- v1 described Fresh as "seed 1 … median rating 1,593". That is Exp 29's fresh sample (`d1/run_exp29.py:18–27`:
+  `unfiltered_puzzles.pkl` with histories, not in the 10k set, seed 1), which is used only in Appendix B.
+- Overlaps: Fresh ∩ 12k sample = 1,800; Fresh ∩ 10k = 0.
+- **Consequence: selection leakage check.** The brake units were ranked on the A1 selection half of the 12k
+  sample (`run_exp30.py`: `rng = default_rng(0); pa = rng.permutation(A); A_sel = pa[:len(A)//2]`).
+  - Main network: 30 Fresh-1,500 puzzles lie in its A1 selection half (698 puzzles); 22 of the 239 puzzles fixed
+    at one node are among them. Excluding the 30 (n = 1,470), any-mate rule: 74.15% → 88.91%, +14.8 points, 217
+    fixed / 0 broken (vs +15.9, 239 / 0 on all 1,500).
+  - t82-swa: 5 Fresh-1,500 puzzles lie in its A1 selection half (89); 2 of the fixed are among them. Excluding
+    them (n = 1,495): 75.05% → 81.14%, +6.1, 96 fixed / 5 broken (vs +6.2, 98 / 5).
+  - The gate (Table 7) is unaffected. Its threshold was chosen on the census, which Fresh excludes, and it uses
+    no brake units.
+- **Paper changes:** §3 now defines the hard pool, the 12k sample, Fresh (seed 5, median 1,527, the exclusion
+  rule, overlap 1,800 with the 12k sample, disjoint from the 10k set), Fresh-1,500 and the 10k subset, and flags
+  the selection overlap. §5 reports the excluded-overlap gains. Appendix B names Exp 29's sample as a separate
+  set.
+
+### 7. Appendix B: 0.1–0.3 cp vs 4.3 cp
+- 0.1–0.3 cp is **incremental**: the cost of brake release over the plain value check at the same k (Exp 29b,
+  `d1/RESULTS.md:1940–1953`; 3,000 CCRL positions). That table reports eval change, so negative = worse: value
+  top-k vs P4 top-k = −0.64 / −0.92, −1.14 / −1.47, −2.03 / −2.14.
+- 4.3 cp is **total**: P4 (brake release + value check over the top five) against the plain policy (D5.4,
+  `d5/RESULTS.md:79–84`; 3,000 CCRL positions, seed 21), with always-V at 3.82 and the gate at −0.24.
+- **Additional error found:** v1 said P4 reaches "97.6% first-move on the 10k set". D5.4 gives 0.976 on Fresh
+  and 0.973 on the 10k set.
+- **Paper change:** Appendix B separates incremental and total cost in two labelled bullets, states that Exp 29's
+  sample is separate from Fresh, and corrects 97.6% to "on Fresh (97.3% on the 10k set)".
+
+### 8. Citation metadata
+Checked against the arXiv abstract pages (fetched earlier in this session); the reference list matches:
+- Sandmann, E., Lapuschkin, S., Samek, W., arXiv:2508.21380, v5 (2026-11-03). The year in the list (2025) is that
+  of v1.
+- Lin, R., Jin, Z., Zhou, G., Ge, X., Shu, W., Wu, J., Wang, J., He, Z., Zhang, J., Qiu, X., arXiv:2604.10158
+  (2026-04-11).
+- Litman, D., arXiv:2609.23917 (2026-09-20).
+- Jiao, D., Eilender, G., Tang, Z., Anderson, A., arXiv:2611.03439 (2026-11-02).
+- `research/LITREVIEW` lacks Jiao et al.'s author list and Litman's first initial. The arXiv pages are the source
+  used.
+
+## P2. Figure 3
+- `make_figs.py` f3: x-label "refuted at depth 1–2" → "depth 1–2" on both panels. Regenerated with
+  `m.f3_depth()` only. No other figure was touched. Checked visually: the labels read "depth 1–2 / 3–6 / 7–16" with
+  n (fail) below.
+
+## P3. Text edits in PAPER_v1.md
+- **Abstract:** "…recovers 75% of held-out forgotten moves and breaks no solved puzzle; these units act almost
+  entirely on…". The final sentence attributes the numbers: "86.7% for 6-node MCTS (main network)", "+97 Elo (main
+  network) and +70 Elo (t82-swa)". The abstract is now 273 words.
+- **§1:**
+  - Contribution 1: "the main network, the one Sandmann et al. analysed".
+  - Contribution 5: always consulting the value head changes 35–40% of normal moves at 0.7–4.5 cp per position;
+    the margin gate avoids that cost and transfers to six networks.
+- **§3:** q notation (P1.1); puzzle-set definitions and selection overlap (P1.4, P1.6).
+- **§5:**
+  - Table 2 uses the any-mate rule (P1.2).
+  - "+14.4" → "+14.5" and "151" → "150".
+  - New paragraph on the selection overlap (P1.6).
+  - Bridge sentence after Table 3: its 9.2% and −0.98 differ from §4's 26.5% and −1.04 because the protocol
+    selects drivers by gradient on the A1 selection half and evaluates on held-out first-move A1, not on group A.
+- **§6:** row label "games, J 1–2 (decided at depth 1–2)".
+- **§7:** 0.52 vs 0.50 parenthesis (P1.5); veto and localised game-AUC ranges (P1.3).
+- **§8:** pointer to the q definition; any-mate note; Table 9 t82-swa row and McNemar counts (P1.2).
+- **§10:** "The training data set it" → "The training distribution sets it".
+- **Appendix A:** Table 2 and Table 9 rows point to `analyze_d7_3_mate.py` and the `_mate.csv` files.
+- **Appendix B:** incremental vs total cost, sample identity, 97.6% fix (P1.7).
+
+## P4. Table numbering (main text in order of appearance; all captions added or renumbered)
+
+| new | content | v1 label |
+|---|---|---|
+| Table 1 | cross-network brake (§5) | unnumbered |
+| Table 2 | top-k vs random-k sweep (§5) | unnumbered |
+| Table 3 | drivers and look-ahead, both networks (§5) | unnumbered |
+| Table 4 | AUC by judgement depth (§6) | Table 1 |
+| Table 5 | brake pressure vs Maia (§7) | Table 2 |
+| Table 6 | test90 brake stage and look-ahead (§7) | Table 3 |
+| Table 7 | gate on six networks (§8) | Table 4 |
+| Table 8 | gate vs policy games (§8) | unnumbered |
+| Table 9 | gate vs MCTS at matched budget (§8) | unnumbered |
+| Table 10 | search on brake-off weights (§8) | unnumbered |
+| Table 11 | brake-off vs original games (§8) | unnumbered |
+| Table A1 | reproducibility map (App. A) | unnumbered |
+
+In-text references updated: "Table 1 reports" → "Table 4 reports"; "the cross-network table" → "Table 1"; §7's
+filter reference points to Table 4; Appendix A's section column uses the new numbers.
+
+## P5. Build
+`PAPER_v1.html` and `PAPER_v1.pdf` were rebuilt with the same copy of `build_pdf.py` used for v1. `PAPER.md`
+(v0.4), REVIEW_BRIEF, the explainer and the site are unchanged. Nothing was pushed.
