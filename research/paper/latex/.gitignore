@@ -1,0 +1,7 @@
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+arxiv_src/
+arxiv_src.tar.gz
