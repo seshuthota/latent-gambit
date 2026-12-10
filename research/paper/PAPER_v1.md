@@ -33,7 +33,10 @@ Leela Chess Zero (Lc0) has learned a form of look-ahead. Its transformer policy 
 of the principal line and uses them causally (Jenner et al., 2024). Sandmann et al. (2025) showed that this
 algorithm does not fully determine behaviour. On many Lichess puzzles a logit lens finds the correct move ranked
 first in the middle layers, yet the output ranks something else, even though look-ahead runs normally. Steering
-against a "safety" concept recovers 71.7% of these forgotten puzzles. Their account leaves four questions open:
+against a "safety" concept recovers 71.7% of these forgotten puzzles. They also report that forgotten puzzles
+are dominated by sacrifices, that the value head prefers the correct move in 97.0% of them, and that enough MCTS
+recovers them. They state as limitations that they "do not provide a precise mechanistic description of how
+these priors are implemented" and that their causal analyses use a single network. Four questions remain open:
 which components implement the override, whether the prior behind it actually helps, whether it is specific to
 one network, and where it comes from.
 
@@ -70,19 +73,22 @@ Every number in this paper comes from a script and a results file in the accompa
 
 **Look-ahead and its override.** Jenner et al. (2024) showed that Lc0 represents the target squares of future
 moves of the optimal line and that specific attention heads move this information between square tokens. Cruz
-(2025) extends the analysis to longer horizons. Sandmann et al. (2025) introduced forgotten puzzles and the
-learned-prior account. They do not identify the responsible components and list multi-network causal analysis as
-future work. We supply both, together with a measurement of when the prior is right.
+(2025) extends the analysis to other look-ahead heads and longer horizons. Sandmann et al. (2025) introduced
+forgotten puzzles and the learned-prior account, measured layer-wise concept preferences, and showed that the
+policy's own training target and enough search both favour the solution. They did not localise the prior or
+test it causally beyond one network. We do both, and we measure when the prior is right.
 
-**Sparse decompositions of chess networks.** Lin et al. (2026) decompose Lc0 with transcoders and sparse
-attention replacements and argue that single neurons are hard to interpret. Poupart (2024) and Karvonen et al.
+**Sparse decompositions of chess networks.** Lin et al. (2026) decompose an Lc0 BT4 network with transcoders and
+low-rank sparse attention and take the view that individual neurons are uninterpretable. Their case study traces
+one ambiguous position to an over-evaluation of defensive dependencies, a feature-level observation related to
+the prior we study. Poupart (2024) and Karvonen et al.
 (2024) apply sparse dictionaries to Leela and to chess language models. Our result is at the neuron level, and
 the location explains why that works here. The last feed-forward layer writes almost directly to the policy
 (Section 3), so a small unit set can carry a large, selective causal effect.
 
 **Suppression neurons.** Gurnee et al. (2024) describe late-layer suppression neurons in GPT-2 and neurons that
-recur across training seeds. Lad et al. (2024) describe a final "residual sharpening" stage dominated by
-suppression. The brake is a suppression-like unit set whose *function*, not its units, recurs across networks.
+recur across training seeds. Lad et al. (2025) describe a final "residual sharpening" stage of inference in which
+irrelevant features are suppressed to finalise the output. The brake is a suppression-like unit set whose *function*, not its units, recurs across networks.
 
 **Training dynamics.** McGrath et al. (2022) probed when human chess concepts appear during AlphaZero's
 training. Our fine-tuning experiment is a causal complement for one circuit, and our checkpoint study orders that
@@ -90,11 +96,14 @@ circuit against the emergence of look-ahead.
 
 **Human-like play.** Maia (McIlroy-Young et al., 2020) imitates human moves at a given rating. We use it as a
 behavioural yardstick for how unusual a move is in human play. Recent work on skill-conditioned chess
-transformers (Litman, 2026; "Playing Dumb", 2026) studies how such models represent skill. [TODO: read both
-before final submission; cited here as related work only.]
+transformers studies how skill is represented: Litman (2026) finds that higher skill conditioning in Maia-3
+recruits deeper attention layers, and Jiao et al. (2026) find that Maia-2's weaker play at low skill settings
+retains concept knowledge that a retrained output layer can recover. The latter parallels our finding that the
+output can understate what a network computes.
 
-**Searchless play and value arbitration.** Ruoss et al. (2024) showed that choosing moves by a value estimate
-over all legal moves can beat a policy without search. Our gate is narrower. It consults the value head only over
+**Searchless play and value arbitration.** Ruoss et al. (2024) trained searchless chess transformers on
+Stockfish action values, state values and behavioural cloning, and showed that strong play is possible without
+explicit search. Our gate is narrower. It consults the value head only over
 the policy's top five moves and acts only when the value margin is large, which keeps most ordinary moves
 unchanged. We know of no prior work on such a margin-gated 1-ply check as a fix for forgotten tactics.
 
@@ -103,8 +112,8 @@ unchanged. We know of no prior work on such a margin-gated 1-ply check as a fix 
 **Networks.** The *main network* is `lc0-original`, a 768x15x24h Lc0 transformer (Monroe & Chalmers, 2024):
 5.23M training steps, 15 post-LayerNorm encoder blocks with smolgen attention bias, a squared-ReLU feed-forward
 network (FFN) with 1,024 hidden units, and an attention policy head. It is the network studied by Jenner et al.
-(2024), and Sandmann et al.'s released code uses it for all their experiments, including the construction of
-their forgotten-puzzle sets [TODO: confirm against the text of Sandmann et al. v5]. We reproduce their clean and
+(2024) and the network Sandmann et al. analyse (their Section 2.1; their released code uses it for all
+experiments, including the construction of the forgotten-puzzle sets). We reproduce their clean and
 steered solve rates on it exactly (88.56% and 92.46%). The second network studied in depth is
 `768x15x24h-t82-swa-7464000` ("t82-swa"): 7.46M steps, Mish FFN, the T82-lineage policy network that Ruoss et
 al. (2024) and Sandmann et al. use as their Elo anchor. Four more networks enter the cross-network comparison:
@@ -181,7 +190,7 @@ fire on attacked enemy pieces and the enemy king zone, but not on the network's 
 −0.04. The brake is a safety prior computed from the network's own forcing moves, not from the opponent's
 threats.
 
-![Fig. 2. Where the ten strongest brake units fire on forgotten puzzles (main network, group A): each unit's share of activation on a square type divided by that type's share of the board (log scale; 1 = proportional). Rows are square types relative to the side to move; columns are unit indices.](figs/f2_squares.png)
+![Fig. 2. Where the ten strongest brake units fire on forgotten puzzles (main network, group A): each unit's share of activation on a square type divided by that type's share of the board (log scale; 1 = proportional). Rows are square types relative to the side to move ("network's chosen move" is the output's top move Q); columns are unit indices.](figs/f2_squares.png)
 
 **It acts on that move.** Releasing the brake on the target-square token alone gives +1.09 of the full +1.20
 logit gain for T. The effect is move-specific: T gains +1.10, other moves to the same square +0.32, and all other
@@ -413,7 +422,7 @@ the change in logit(T) − logit(Q) on solved test-half puzzles (more negative =
 | #900434 | localised | 0.366 | 0.579 | −0.67 | −0.12 |
 | references: lc0-original / t82-swa / #900000 | | 0.70 / 0.72 / 0.89 | 0.79 / 0.83 / 0.93 | −1.01 / −1.27 / −1.21 | −0.27 / −0.20 / −0.06 |
 
-![Fig. 5. Brake and look-ahead along Lc0's from-scratch run test90. Left: best-layer linear probe accuracy for the third move's target square (blue; dotted line = 0.06 majority baseline) and first-move solve rate (grey) on the 4,000-puzzle emergence set. Right: drop in the logit gap to the solution when the checkpoint's own relay heads are cut (red) vs a control cut (grey). Shading marks the brake stages measured on the 12k sample: diffuse veto (amber) and localised brake (blue).](figs/f7_emerge.png)
+![Fig. 5. Brake and look-ahead along Lc0's from-scratch run test90. Left: best-layer linear probe accuracy for the third move's target square (blue; dotted line = 0.06 majority baseline) and first-move solve rate (grey) on the 4,000-puzzle emergence set. Right: drop in the logit gap to the solution when the checkpoint's own relay heads are cut (red) vs a control cut (grey). Shading marks the brake stages measured on the 12k sample: diffuse veto (amber) and localised brake (blue). Checkpoint labels give the last three digits of the network number.](figs/f7_emerge.png)
 
 The sequence has three steps (Fig. 5):
 1. **The diffuse veto comes first.** It forms while the probe is at its floor (0.18–0.23) and the relay cut has no
@@ -467,9 +476,10 @@ Every gain over the policy is significant (exact McNemar; p below floating-point
 first-move gains agree within 0.3 points, so the policy's failure is a first-move failure. No network shows a
 statistically significant centipawn change in normal play: all six 95% intervals include zero. Always playing V
 gives the same puzzle gains but changes 35–40% of normal moves, at +0.7 to +4.5 cp. For reference, Sandmann et
-al.'s steering reaches 92.5% on the 10k set on the main network (Fig. 6).
+al.'s steering reaches 92.5% on the 10k set on the main network in our reproduction (519 puzzles gained and 129
+lost, as they report; 92.4 ± 0.2% in their cross-validated protocol) (Fig. 6).
 
-![Fig. 6. The gate on five networks (t82-swa is reported in Table 4 only). Left: full-solution solve rate of the plain policy and the gate on the 10k set and on the 5,000 fresh puzzles. Right: normal-play cost per CCRL position (Stockfish depth 16, 95% CI) of always playing the value-best of the top five vs the gate.](figs/f6_gate.png)
+![Fig. 6. The gate on all six networks. Left: full-solution solve rate of the plain policy and the gate on the 10k set and on the 5,000 fresh puzzles. Right: normal-play cost per CCRL position (Stockfish depth 16, 95% CI) of always playing the value-best of the top five vs the gate.](figs/f6_gate.png)
 
 **Playing strength.** The gate player played the plain policy of the same network from 200 balanced CCRL starts
 with colours swapped, 400 games per network. Neither side used tree search: the gate makes its 1-ply check, the
@@ -496,8 +506,10 @@ network (McNemar p ≈ 5×10⁻³¹), and 162 vs 8 on t82-swa (p ≈ 2×10⁻³�
 7×10⁻¹⁰) and 82 vs 14 (p ≈ 7×10⁻¹³). Search spends its first nodes below the policy's favourite, the move the
 brake left on top. The gate spends its passes on the value head's verdict for the moves the brake pushed down.
 
-**What search does with the brake.** We removed the brake from the weights themselves by zeroing the top 30 units'
-rows of the second FFN matrix. The edited network matches the hooked model to within 1.7×10⁻³ in policy logits.
+**What search does with the brake.** Sandmann et al. show that, given enough search, the engine recovers
+forgotten puzzles and that the last layer makes this more expensive. We ask the brake-specific version of that
+question. We removed the brake from the weights themselves by zeroing the top 30 units' outgoing weights in the
+second FFN matrix. The edited network matches the hooked model to within 1.7×10⁻³ in policy logits.
 We then ran the original and edited networks in Lc0 on Fresh-1,500.
 
 | nodes | main: original → brake off | t82-swa: original → brake off |
@@ -526,9 +538,6 @@ search it hardly matters. The gate is a fix for the policy, not for the engine.
 
 ## 9. Limitations
 
-- **Which network Sandmann et al. analysed.** We identify it with our main network from their released code.
-  [TODO: confirm against the paper text.] Our conclusions about the brake do not depend on this, but the
-  comparison with their steering numbers does.
 - **Mechanism depth varies by network.** Units, square locality, move specificity and capture selectivity are
   measured in all six networks; drivers and the look-ahead interaction in two; the analyses of why particular
   puzzles are forgotten (Appendix B) on the main network only.
@@ -554,8 +563,9 @@ it. The middle layers rank the solution first. Look-ahead representations of the
 The value head prefers the solution in 97% of decided policy–value disagreements on puzzles. Two nodes of search
 add 13 points (72.7% → 85.9% on the main network). What fails is arbitration. The last layer applies a prior
 about which moves work in games, and nothing in a single forward pass asks whether this position is an exception.
-This changes what "the network cannot see the tactic" means: the tactic is computed and then overruled.
-Diagnostics that look only at outputs will underestimate what such networks know, and fixes are cheap when they
+This sharpens Sandmann et al.'s observation that models may possess capabilities their outputs do not reflect
+(see also Jiao et al., 2026): we can name the component that overrules the computed tactic and measure when it is
+right. Diagnostics that look only at outputs will underestimate what such networks know, and fixes are cheap when they
 route an existing signal, here the value head, rather than teach a new one. The training run fits the same
 picture. The veto is learned before the network can look ahead, so it starts as a prior about moves rather than
 a reaction to computed lines. Once look-ahead appears, the brake localises on the squares that look-ahead points
@@ -573,22 +583,20 @@ gate supplies the referee, with no significant cost on engine-game positions and
 
 ## References
 
-[TODO: complete the author lists and venues marked below; see AUDIT_LOG.md §5.]
-
-- Cruz [TODO: first name]. Understanding the learned look-ahead behavior of chess neural networks. arXiv:2505.21552, 2025.
-- Gurnee, W., et al. [TODO: full author list]. Universal Neurons in GPT2 Language Models. *Transactions on Machine Learning Research*, 2024. arXiv:2401.12181.
-- Jenner, E., et al. [TODO: full author list]. Evidence of Learned Look-Ahead in a Chess-Playing Neural Network. *Advances in Neural Information Processing Systems* (NeurIPS), 2024. arXiv:2406.00877.
-- Karvonen, A., et al. [TODO: full author list]. Measuring Progress in Dictionary Learning for Language Model Interpretability with Board Game Models. arXiv:2408.00113, 2024.
-- Lad, V., et al. [TODO: verify authors]. The Remarkable Robustness of LLMs: Stages of Inference? arXiv:2406.19384, 2024.
-- Lin, et al. [TODO: full author list]. Tracing the Thought of a Grandmaster-level Chess-Playing Transformer. arXiv:2604.10158, 2026.
-- Litman [TODO: first name; read before citing]. Increasing Skill Level Recruits Deeper Attention Layers in a Frozen Chess Transformer. arXiv:2609.23917, 2026.
-- McGrath, T., et al. [TODO: full author list, volume, pages]. Acquisition of Chess Knowledge in AlphaZero. *Proceedings of the National Academy of Sciences*, 2022. arXiv:2111.09259.
-- McIlroy-Young, R., et al. [TODO: verify; not in LITREVIEW]. Aligning Superhuman AI with Human Behavior: Chess as a Model System. *KDD*, 2020.
-- Monroe, D., & Chalmers, P. [TODO: verify first names, venue]. Mastering Chess with a Transformer Model. arXiv:2409.12272, 2024.
-- [TODO: authors; read before citing]. Playing Dumb: How a Chess Transformer Simulates Users Across Skill Levels. arXiv:2611.03439, 2026.
-- Poupart [TODO: first name]. Contrastive sparse autoencoders for interpreting planning in Leela Chess Zero. arXiv:2406.04028, 2024. [TODO: verify exact title]
-- Ruoss, A., et al. [TODO: full author list; verify venue and whether the published title is "Amortized Planning with Large-Scale Transformers: A Case Study on Chess"]. Grandmaster-Level Chess Without Search. arXiv:2402.04494, 2024.
-- Sandmann, Lapuschkin, Samek [TODO: first names]. The Algorithm Is Not the Behavior: Learned Priors Override Look-Ahead in a Chess-Playing Neural Network. arXiv:2508.21380 (v5, 2026; earlier title "Iterative Inference in a Chess-Playing Neural Network"), 2025.
+- Cruz, D. Understanding the learned look-ahead behavior of chess neural networks. *Transactions on Machine Learning Research*, 2025. arXiv:2505.21552.
+- Gurnee, W., Horsley, T., Guo, Z. C., Kheirkhah, T. R., Sun, Q., Hathaway, W., Nanda, N., and Bertsimas, D. Universal neurons in GPT2 language models. arXiv:2401.12181, 2024.
+- Jenner, E., Kapur, S., Georgiev, V., Allen, C., Emmons, S., and Russell, S. Evidence of learned look-ahead in a chess-playing neural network. In *Advances in Neural Information Processing Systems*, 2024. arXiv:2406.00877.
+- Jiao, D., Eilender, G., Tang, Z., and Anderson, A. Playing dumb: How a chess transformer simulates users across skill levels. arXiv:2611.03439, 2026.
+- Karvonen, A., Wright, B., Rager, C., Angell, R., Brinkmann, J., Smith, L., Verdun, C. M., Bau, D., and Marks, S. Measuring progress in dictionary learning for language model interpretability with board game models. arXiv:2408.00113, 2024.
+- Lad, V., Lee, J. H., Gurnee, W., and Tegmark, M. The remarkable robustness of LLMs: Stages of inference? In *Advances in Neural Information Processing Systems*, 2025. arXiv:2406.19384.
+- Lin, R., Jin, Z., Zhou, G., Ge, X., Shu, W., Wu, J., Wang, J., He, Z., Zhang, J., and Qiu, X. Tracing the thought of a grandmaster-level chess-playing transformer. arXiv:2604.10158, 2026.
+- Litman, D. Increasing skill level recruits deeper attention layers in a frozen chess transformer. arXiv:2609.23917, 2026.
+- McGrath, T., Kapishnikov, A., Tomašev, N., Pearce, A., Wattenberg, M., Hassabis, D., Kim, B., Paquet, U., and Kramnik, V. Acquisition of chess knowledge in AlphaZero. *Proceedings of the National Academy of Sciences*, 119(47), 2022. doi:10.1073/pnas.2206625119.
+- McIlroy-Young, R., Sen, S., Kleinberg, J., and Anderson, A. Aligning superhuman AI with human behavior: Chess as a model system. In *Proceedings of the 26th ACM SIGKDD Conference on Knowledge Discovery and Data Mining*, 2020. doi:10.1145/3394486.3403219.
+- Monroe, D., and Chalmers, P. A. Mastering chess with a transformer model. arXiv:2409.12272, 2024.
+- Poupart, Y. Contrastive sparse autoencoders for interpreting planning of chess-playing agents. arXiv:2406.04028, 2024.
+- Ruoss, A., Delétang, G., Medapati, S., Grau-Moya, J., Wenliang, L. K., Catt, E., Reid, J., Lewis, C. A., Veness, J., and Genewein, T. Amortized planning with large-scale transformers: A case study on chess. In *Advances in Neural Information Processing Systems*, 2024. arXiv:2402.04494.
+- Sandmann, E., Lapuschkin, S., and Samek, W. The algorithm is not the behavior: Learned priors override look-ahead in a chess-playing neural network. arXiv:2508.21380 (v5), 2025.
 
 ---
 
@@ -666,7 +674,7 @@ in the veto stage to 0.12 in the over-braking dip and recovers to 0.40 by #90043
 together at #900225–#900255, and the final brake units appear and settle from #900255 on (activation-identity
 correlation with the final units rises from 0.43 at #900255 to 1 at #900434).
 
-![Fig. 7. Brake formation along the from-scratch run test90, measured on the 12k puzzle sample (single seed). Panels: first-move and penultimate-readout solve rate; number of first-move forgotten puzzles (A1); A1 recovered by zeroing each checkpoint's own top 30 last-layer units vs 30 random units; brake trigger z-score on sacrifice, capture and quiet target squares; identity of the final brake units across checkpoints; brake AUC for unsound sacrifices in games and puzzles. x axis: checkpoint number minus 900000.](figs/f5_scratch.png)
+![Fig. 7. Brake formation along the from-scratch run test90, measured on the 12k puzzle sample (single seed). Panels: first-move and penultimate-readout solve rate; number of first-move forgotten puzzles (A1); A1 recovered by zeroing each checkpoint's own top 30 last-layer units vs 30 random units; brake trigger z-score on sacrifice, capture and quiet target squares; identity of the final brake units across checkpoints; brake AUC for unsound sacrifices in games and puzzles (95% CI). x axis: checkpoint number minus 900000; dashed lines mark the pretrained reference #900000.](figs/f5_scratch.png)
 
 ## Appendix E. Negative and null results
 

@@ -26,10 +26,12 @@ Paths are relative to `research/`. Line numbers refer to the files as of this co
 - **What PAPER_v1 does.** It names `lc0-original` as the network analysed by Jenner et al. and Sandmann et al.,
   citing their released code. It describes `t82-swa` as the T82-lineage Lc0 policy network that Ruoss et al. and
   Sandmann et al. use as their Elo anchor. All "Sandmann et al.'s network = t82-swa" wording is removed.
-- **[TODO: verify]** the network named in the text of arXiv 2508.21380 v5. LITREVIEW records "Model:
-  T82-768x15x24h" from the abstract page only, and both files are 768x15x24h T82-family networks. If the paper
-  text names t82-swa as the analysed network, the README and the paper disagree. In that case, ask the authors
-  which one is correct.
+- **Resolved (2026-12-10, from the v5 full text at arxiv.org/html/2508.21380v5).** §2.1: "We analyze the
+  T82-768x15x24h transformer model from Leela Chess Zero (Monroe et al., 2026), the network studied by Jenner et
+  al. (2024)." §2.3: "We include the Leela policy network from Ruoss et al. (2024) as a fixed anchor." Together with
+  their README, this confirms that the analysed network is `lc0-original` and that t82-swa is only the anchor.
+  PAPER_v1 §3 cites their §2.1. The D6.3 heading in `d6/RESULTS.md` is wrong on this point; it is left as is,
+  because the lab notebook is append-only.
 
 ## 1. Phase 1 items
 
@@ -177,59 +179,67 @@ New facts from the audit, now in PAPER_v1:
 - Fine-tuning changes 29–36% of CCRL top moves at every dose, including the CCRL-only control. Game AUC falls
   from 0.83 to 0.73–0.76 for every fine-tune, the CCRL-only one included (`d4/RESULTS.md:290–294`).
 
-## 4. Figures: baked-in text that needs cleaning (not regenerated)
+## 4. Figures (regenerated 2026-12-10)
 
-| figure | where it comes from | problem |
-|---|---|---|
-| `f1_topk.png` | `d1/make_figures.py:89` | suptitle "Exp 2 · Override neurons vs random neurons"; legend "paper steering · A 88%" (means Sandmann et al.'s steering); internal group labels "A", "B"; "override neurons" rather than "brake units"; axis "FFN14" (fine if defined) |
-| `f2_squares.png` | `d1/make_figures.py` (Exp 6 panel) | title "Exp 6 · Where the top-10 override neurons fire (forgotten A)"; "override neurons"; unit ids "#18" etc. are fine |
-| `f3_depth.png` | `d6/analyze_d6_1.py` (copied from `d6/figs/d6_1_depth.png`) | no internal ids; counts print as floats ("217.0 unsound"); network not named (main network) |
-| `f4_dose.png` | D4.5b figure (`d4/figs/d4_5b_dose.png`) | "20k FT set" and "6k" jargon; "base net" means the unfine-tuned main network |
-| `f5_scratch.png` | D4.6 figure (`d4/figs/d4_6_scratch.png`) | panel title "Exp 31b AUC"; "run3_900434"; "A1"; "net number − 900000 (run 3)"; "FFN14" (the test90 nets' last FFN has 1,536 units) |
-| `f6_gate.png` | D6.2 figure (`d6/figs/d6_2_nets.png`) | **shows five networks; t82-swa is missing**, though the text covers six; set label "ten"; lowercase network names |
-| `f7_emerge.png` | this session's figure script (scratchpad), data `d7/results/d7_3_emerge.csv` | American "localized" (text uses "localised"); otherwise clean. The script should move into `d7/` before release |
+All seven figures are now built by one script, `paper/make_figs.py`, from saved results files only (sources
+listed in its docstring); no model is run. The v0.4 copies are kept in `paper/archive/figs_v0.4/`.
 
-None of the figures says "search-free". The network naming is inconsistent: "lc0-original" in f6 but no name in
-f1–f4. Pick one convention ("main network (lc0-original)") when regenerating.
+| figure | change |
+|---|---|
+| `f1_topk` | "Exp 2" title removed; "override neurons" → "brake units"; "paper steering" → "Sandmann et al. steering"; groups described in words |
+| `f2_squares` | "Exp 6" title removed; Q rows relabelled "network's chosen move" (Q is not always quiet); x axis names the network |
+| `f3_depth` | counts print as integers; panel titles name the source; value-head CIs drawn |
+| `f4_dose` | "20k FT set" / "6k" jargon replaced; legend "before fine-tuning" |
+| `f5_scratch` | "Exp 31b", "run3_900434", "A1", "FFN14" removed from panel titles |
+| `f6_gate` | **t82-swa added (six networks)**; lowercase names fixed; "ten" → "10k set" |
+| `f7_emerge` | script moved from the scratchpad into `make_figs.py`; British spelling to match the text |
 
-## 5. References and prior-work overlap
+Checked visually after regeneration. The numbers plotted are unchanged: the same CSVs, and only the labels
+differ. The one exception is f6, which adds the t82-swa bars from `d6/results/d6_3_rules.csv` (P and
+gate_5_0.05: 10k 0.8848 → 0.9597, fresh 0.755 → 0.9618; cost +0.06 [−1.53, 1.85]; V_5 +3.82 [1.33, 6.45]).
 
-- **No full texts are available locally.** No PDF of any cited work is in the repository. LITREVIEW.md is a
-  first pass from abstracts and search snippets. Its own warning (line 3): "Read each paper's full text before
-  citing specific numbers."
-- **Claims about Sandmann et al. that need checking against the v5 full text:**
-  - 71.7% steering recovery and 63.4% of forgotten puzzles surviving the last attention sublayer. The 63.4% is
-    reproduced in `d1/RESULTS.md:12`; the 71.7% comes from LITREVIEW.
-  - "They name no components, give no centipawn evidence, list implementation and multi-network causal analysis
-    as future work" (from LITREVIEW and `d1/REPORT_direction1.md:61–67`; not verified against v5).
-  - "Prior usually helps" wording.
-  - Which network they analyse (§0 above).
-- **Claims about Lin et al. (2604.10158) that need checking**, from the abstract only:
-  - "argues single neurons are uninterpretable";
-  - whether their last-FFN transcoder features include a brake-like feature, which would be overlap.
-- **Bibliographic fields missing from LITREVIEW** (marked [TODO] in the References):
-  - Lin et al.: full author list.
-  - Cruz (2025): first name; venue (arXiv only, search snippet).
-  - Gurnee et al.: full author list.
-  - McGrath et al.: full author list (PNAS volume and pages).
-  - Ruoss et al.: full author list; venue. LITREVIEW gives only arXiv 2402.04494. The leela-logit-lens README
-    cites a Ruoss et al. (2024) "Amortized Planning with Large-Scale Transformers: A Case Study on Chess" at
-    openreview XlpipUGygX, which may be the published version of the same paper.
-  - Monroe & Chalmers: first names, venue.
-  - Jenner et al.: full author list. NeurIPS 2024 is recorded; the README gives openreview id 8zg9sO4ttV.
-- **Maia (McIlroy-Young et al., 2020) is not in LITREVIEW.** v0.4 added it from memory. It is kept in PAPER_v1
-  with a [TODO: verify bibliographic details], because §7 depends on the Maia models (the CSSLab release v1.0
-  used is recorded in `d7/RESULTS.md`).
-- **Recent Maia-3 / skill-conditioned work.** LITREVIEW lists Litman (arXiv 2609.23917, snippet only) and
-  "Playing Dumb" (arXiv 2611.03439, not read). Both are cited in §2 as related human-modelling work, with a
-  [TODO: read and verify] marker. No numbers from them are used.
+## 5. References and prior-work overlap (updated 2026-12-10)
+
+Every reference was checked against its arXiv abstract page or, for venues, against Sandmann et al.'s verified
+bibliography (v5 HTML). The details:
+- **Venues taken from Sandmann et al.'s bibliography:** Jenner et al. (NeurIPS 2024), Cruz (TMLR 2025), Lad et al.
+  (NeurIPS 2025), Ruoss et al. (NeurIPS 2024; arXiv 2402.04494 is the same paper, retitled "Amortized Planning
+  with Large-Scale Transformers: A Case Study on Chess"), McGrath et al. (PNAS 119(47), 2022).
+- **Authors from arXiv pages:** Lin et al. (10 authors), Gurnee et al. (8), Karvonen et al. (9), Poupart, Monroe &
+  Chalmers, Litman, and Jiao, Eilender, Tang & Anderson ("Playing Dumb").
+- **Maia:** McIlroy-Young, Sen, Kleinberg & Anderson, KDD 2020, doi 10.1145/3394486.3403219 (arXiv 2006.01855).
+- **Gurnee et al.:** cited as arXiv only. LITREVIEW's "TMLR 2024" was not confirmed.
+- **Karvonen et al.:** cited as arXiv only.
+- **Monroe & Chalmers:** cited by its arXiv version. Sandmann et al. cite a five-author ICLR 2026 "Chessformer"
+  paper (Monroe, Eilender, Chalmers, Tang, Anderson). It is likely the published version, but this is not verified.
+
+**Overlap with Sandmann et al. v5, read in full.** Each overlap is now credited in PAPER_v1 §1, §2, §8 and §10:
+- forgotten puzzles are sacrifice-heavy (87.3% within their forgotten set; 57% vs 26% in the general set);
+- the value head prefers the correct move in 97.0% of forgotten puzzles (their Appendix M). Our 97% is a different
+  quantity: V's win rate in decided top-5 disagreements on puzzles;
+- §3.4: their training target puts 93.1% on the solution, and given enough search the engine recovers forgotten
+  puzzles, at greater cost than a penultimate-layer policy. Our search section is presented as the brake-specific
+  version of this;
+- their Impact section's "capabilities present in internal computations but not reflected in behavior". Our
+  Discussion now builds on it explicitly;
+- their stated limitations, quoted verbatim in §1: "we do not provide a precise mechanistic description of how
+  these priors are implemented"; causal analyses on a single network;
+- steering: 92.4 ± 0.2% cross-validated; 519 gained / 129 lost at α = −0.5, the same as our reproduction.
+
+**Lin et al. (2604.10158), introduction and §2 read.** The paper states "individual neurons are uninterpretable".
+It studies an Lc0 BT4 network, not ours. Its case study attributes one ambiguous position to "over-evaluation of
+defensive dependencies", which is related to our prior, and it is now cited that way. We found no claim of a
+last-layer brake-like feature. Their later sections (pathway metrics, appendices) were not read.
+
+**Litman (2609.23917) and Jiao et al. (2611.03439):** abstracts read. They are cited only for what their
+abstracts state.
 
 ## 6. Open [TODO] markers in PAPER_v1.md
-1. Which network Sandmann et al. analyse (§1, §3), against their full text.
-2. Incomplete bibliographic fields (References).
-3. Maia bibliographic details.
-4. Litman and "Playing Dumb": read before citing.
-5. The f6 figure lacks t82-swa; regenerate it before submission.
+
+None remain. Residual risks for the authors:
+- Lin et al.'s later sections are unread.
+- Gurnee et al. and Karvonen et al. may have published venues.
+- Whether to cite the Chessformer ICLR 2026 version instead of the arXiv version.
 
 ## 7. Length and form
 - Abstract: one paragraph, 262 words. Its first claim ("the network Sandmann et al. analysed") depends on item §0.
