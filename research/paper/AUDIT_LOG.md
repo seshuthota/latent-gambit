@@ -1,4 +1,4 @@
-# Audit log for PAPER_v1.md (2026-12-10)
+# Audit log for PAPER_v1.md (2026-12-10; v1.1 and v1.2 addenda below)
 
 Scope: the v0.4 draft (`research/paper/PAPER.md`, commit fea825d) was converted into `PAPER_v1.md`. No experiments
 were run. Every check below re-read an existing results file or recomputed a figure from a saved CSV or tensor.
@@ -319,15 +319,9 @@ saved D7.3 per-move records (parts S and K) under the any-mate rule that D7.1 al
   ~2% candidate floor of `run_d4_1`), with **no** p ≥ 5% filter. Every fine-tuned run is scored the same way, so
   the 0.52 → 0.93 comparison is like for like.
 - 0.50 (0.497) is D6.1's main analysis (`d6/analyze_d6_1.py:32`: `lp_off ≥ log 0.05`, n = 3,107).
-- Cross-check: the original D4.2 file (`d4/results/d4_2/lc0-original_d1brake.csv`) gives 0.535 unfiltered and
-  0.497 filtered. The base AUC recomputed inside D4.5b (0.517) differs slightly from D4.2's unfiltered 0.535
-  because D4.5b re-runs the brake/value pass through the fine-tuning code path (`R1.step_31b`). The two files
-  hold the same 3,383 rows but different log-probs (lowest lp_off −4.24 vs −3.91). The exact source of that
-  difference was not traced. It does not affect any paper number: the paper quotes 0.52 only for the D4.5b
-  comparison and 0.50 only for the filtered analysis. Game AUC: 0.828 (D4.5b) vs 0.826 (D4.2
-  unfiltered) vs 0.833 (D6.1 filtered).
-- **Paper change (§7):** a parenthesis states that these AUCs use all 3,383 candidates without the p ≥ 5% filter
-  of Table 4, under which the base AUC is 0.50.
+- Cross-check: the original D4.2 file gives 0.535 unfiltered and 0.497 filtered. The difference from 0.517 was
+  traced in v1.2 (see P6): different brake-unit sets, not a different pass.
+- **Paper change (§7):** v1.1 added a parenthesis on the filter. v1.2 replaced it with a fuller statement (P6).
 
 ### 6. Is the 12k sample disjoint from Fresh? (**v1 definition of Fresh was wrong**)
 - 12k sample: `d1/run_exp30.py:146–173`, `pool.sample(12000, random_state=0)`, where pool = Sandmann et al.'s
@@ -424,3 +418,47 @@ filter reference points to Table 4; Appendix A's section column uses the new num
 ## P5. Build
 `PAPER_v1.html` and `PAPER_v1.pdf` were rebuilt with the same copy of `build_pdf.py` used for v1. `PAPER.md`
 (v0.4), REVIEW_BRIEF, the explainer and the site are unchanged. Nothing was pushed.
+
+
+# v1.2 addendum (2026-12-10): open item from v1.1 closed
+
+## P6. Base puzzle AUC 0.517 (D4.5b) vs 0.535 (D4.2 check): different unit sets
+- **Cause.** Both files come from the same function (`d4/run_d4_1.py: step_31b`), on the same network
+  (`lc0-original.onnx`) and the same 4,807 candidate rows. They differ only in which 30 units are zeroed:
+  - `d4/run_d4_2_check.py` → `d4/results/d4_2/lc0-original_d1brake.csv` uses the group-A ranking
+    (`d1/results/exp2_attr.pt`, `rank_A[:30]`). This is the brake of §4, and of Exp 31b / D6.1 (Table 4).
+  - `d4/run_d4_5b.py:29` → `d4/results/d4_5b/d4_2/base.csv` uses the cross-network A1 ranking
+    (`d1/results/exp30_rank_lc0-original.pt`, `rank[:30]`).
+  - The two top-30 sets share 29 units (unit 282 only in group A; unit 458 only in A1).
+- **Evidence (row-wise comparison of the two saved CSVs).** Same `uci` in every row. `lp_clean` and `vq` agree
+  exactly (max |Δ| = 0.0). Only `lp_off` differs (max |Δ| = 0.50), i.e. only the brake-off pass. No inference was
+  re-run.
+- **Full grid (main network, brake AUC):**
+
+  | unit set | game, all (n = 1,424) | game, p ≥ 5% | puzzles, all (n = 3,383) | puzzles, p ≥ 5% |
+  |---|---|---|---|---|
+  | group A (§4; Table 4) | 0.826 | **0.833** (n = 1,005) | 0.535 | **0.497** (n = 3,107) |
+  | A1 (cross-network; fine-tuning) | **0.828** | 0.828 (n = 964) | **0.517** | 0.478 (n = 3,095) |
+
+  Bold marks what the paper quotes. The puzzle AUC is at chance (0.48–0.54) in every cell.
+- **Which unit set each result uses** (code inspection):
+  - Group A: §4; Table 4's main-network columns (`d1/run_exp31.py:84`, `run_exp31b.py:49`; D6.1 reads
+    `exp31b_moves.csv`).
+  - A1: Table 1 (Exp 30), Table 3 (`d6/run_d6_5_mech.py:46`), Table 2 and Tables 10–11 (`d7/brake_net.py:25`),
+    Table 5 (`d7/run_d7_2_human.py` via `brake_net`), fine-tuning and Fig. 4 (`d4/run_d4_5b.py:29`,
+    `run_d4_5.py:172`). t82-swa and the other networks have only the A1 ranking; test90 ranks per checkpoint.
+- **Wording defects found and fixed.**
+  - v1 / v1.1 said fine-tuning recalibrates "the same units" and "the same 30 units" as §4. They are the A1
+    set, which shares 29 of 30.
+  - `d4/RESULTS.md` calls the A1 set "D1 brake units" in the D4.5 / D4.5b tables. That file is unchanged
+    (experiment record); this log is the correction.
+  - The v1.1 report to the user said "neither figure appears in the paper". That was wrong: 0.517 appears,
+    rounded to 0.52, in the abstract and §7.
+- **Paper changes (v1.2):**
+  - §3: new "Brake units" paragraph naming the two rankings, where each is used, and the 29/30 overlap.
+  - Abstract: "the same units' puzzle AUC" → "the brake units' puzzle AUC".
+  - §7: fine-tuning tracks "the 30 brake units of the A1 ranking (Section 3)". The v1.1 parenthesis is replaced
+    by a statement that these AUCs use all candidates without the 5% filter, that Table 4's 0.50 uses the filter
+    and the group-A ranking, and that the base puzzle AUC is 0.48–0.54 across both choices.
+  - No other number in the paper changes.
+- PDF and HTML rebuilt. Nothing pushed.

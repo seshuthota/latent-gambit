@@ -1,6 +1,6 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Submission draft v1.1, 2026-12-10. Not for distribution."
+date: "Submission draft v1.2, 2026-12-10. Not for distribution."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
@@ -18,7 +18,7 @@ target square of the network's own forcing move. Five other Lc0 networks have a 
 from different units (64–77% recovered). The brake is a game-statistics prior. On engine-game sacrifices it
 flags failures at AUC 0.96 when 1–2 plies refute them and 0.77 when deep search is needed (value head:
 0.73 and 0.60), but it is at chance on hard puzzles, which are selected for sacrifices that look unsound yet work.
-The moves it suppresses are moves humans rarely play; fine-tuning with 10% puzzle data raises the same units'
+The moves it suppresses are moves humans rarely play; fine-tuning with 10% puzzle data raises the brake units'
 puzzle AUC from 0.52 to 0.93; and in a from-scratch run a diffuse veto forms before any look-ahead is detectable.
 A 1-ply confidence-gated value check (at most 6 forward passes) uses the value head where the brake is blind.
 Without retuning it raises full-solution accuracy by 5–11 points on a 10k-puzzle benchmark and 12–31 points on
@@ -170,6 +170,11 @@ mover, like the brake score.
 tests 100 and 200 cp thresholds and depths up to 20. A *sacrifice candidate* is a capture or check onto a square
 where the moving piece can be lost. We have 4,807 such candidates from engine games and hard puzzles. The main
 analysis keeps those the network takes seriously with the brake off (p ≥ 5%).
+
+**Brake units.** On the main network the top 30 units come from one of two rankings, each made on a selection
+half. Section 4 and the main-network columns of Table 4 rank units on group A. Every network-wide comparison
+(Sections 5 and 7 and the brake-removal runs of Section 8) uses one protocol for all networks, ranking on
+first-move A1 in the 12k sample. On the main network the two top-30 sets share 29 units.
 
 **Protocol.** Units, thresholds and heads are always chosen on a selection half and reported on a held-out half.
 Intervals are 95% bootstrap intervals. Paired solve rates use exact McNemar tests. Seeds are fixed.
@@ -405,16 +410,17 @@ reflect the same statistics of which sacrifices work, not that Lc0 learned from 
 
 **Fine-tuning recalibrates the brake's output.** We fine-tuned the main network for 2,000 steps (policy loss
 only, three seeds) on 20,000 positions of which a fraction f were puzzles and the rest CCRL positions (f = 1 uses
-all 14,000 training puzzles). With f =
-0.1 the output of the same 30 units is recalibrated. Their AUC for unsound puzzle sacrifices rises from 0.52 to
-0.93 (these AUCs use all 3,383 puzzle candidates, without the p ≥ 5% filter of Table 4, under which the base
-network's AUC is 0.50), and held-out puzzle solving from 0.70 to 0.91 (Fig. 4). On 2,000 CCRL evaluation positions, f = 0.3 costs
-6.5 cp per position against 4.5 cp for CCRL-only fine-tuning. Dropping normal data entirely (f = 1) costs 33 cp.
-Every fine-tune, the CCRL-only control included, changes 29–36% of CCRL top moves and lowers the brake's game AUC
-from 0.83 to 0.69–0.76. Some of the game-side change is therefore the generic drift of fine-tuning rather than
-the puzzle data. Seeds agree within 0.02, and every solve-rate comparison is significant (exact McNemar, largest
-p = 4.9×10⁻⁶). The brake encodes "sacrifices like this usually fail" because that is true of the training data,
-and a small change in the data shifts it.
+all 14,000 training puzzles). We track the 30 brake units of the A1 ranking (Section 3) through every fine-tune.
+With f = 0.1 their output is recalibrated. Their AUC for unsound puzzle sacrifices rises from 0.52 to 0.93, and
+held-out puzzle solving from 0.70 to 0.91 (Fig. 4). These AUCs use all 3,383 puzzle and 1,424 game candidates,
+without Table 4's p ≥ 5% filter. Table 4's puzzle AUC of 0.50 uses that filter and the group-A ranking. Across
+both unit sets and both filters the base network's puzzle AUC lies between 0.48 and 0.54, at chance either way.
+On 2,000 CCRL evaluation positions, f = 0.3 costs 6.5 cp per position against 4.5 cp for CCRL-only fine-tuning.
+Dropping normal data entirely (f = 1) costs 33 cp. Every fine-tune, the CCRL-only control included, changes
+29–36% of CCRL top moves and lowers the brake's game AUC from 0.83 to 0.69–0.76. Some of the game-side change is
+therefore the generic drift of fine-tuning rather than the puzzle data. Seeds agree within 0.02, and every
+solve-rate comparison is significant (exact McNemar, largest p = 4.9×10⁻⁶). The brake encodes "sacrifices like
+this usually fail" because that is true of the training data, and a small change in the data shifts it.
 
 ![Fig. 4. Fine-tuning the main network with a fraction f of puzzle positions (three seeds; line = mean). Panels: brake AUC for unsound sacrifices in engine games and in hard puzzles; first-move solve rate on 6,000 held-out puzzles; normal-play cost in centipawns per CCRL position against the unfine-tuned network (dashed line = unfine-tuned value).](figs/f4_dose.png)
 
