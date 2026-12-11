@@ -510,3 +510,36 @@ The reviewer read the paper without the audit history. Their points were checked
   - Length: depends on the venue, to be decided at LaTeX conversion.
 
 No numbers changed. PDF and HTML rebuilt. Nothing pushed.
+
+# v1.5 addendum (2026-12-11): LaTeX and TMLR compliance polish
+
+Layout and wording only. No numbers changed, and experiments are still frozen. `tmlr.sty` is untouched; every
+table adjustment is local to its `table` environment (`latex/md2tex.py`, `LAYOUT`).
+- **Table wraps:**
+  - Tables 1, 4, 7 and 9 use plain `c` data columns with a local `\footnotesize` and a tighter `\tabcolsep`.
+    No estimate, CI or `a / b / c` cell breaks across lines. Table 1 uses thin spaces around its slashes.
+  - Table 6's "references" row is split into three rows (lc0-original, t82-swa, #900000) below a rule. The values
+    are those of the Markdown row, in the same order.
+- **Floats and captions:**
+  - Table A1's caption is above the table, as in Tables 1–11.
+  - A `\FloatBarrier` before Appendix E keeps Figure 7 in Appendix D.
+  - Figures are set at 0.92 `\linewidth`.
+- **Text:**
+  - §7: "that the data set the prior" → "that the training distribution sets the prior".
+  - §10: the Jiao et al. citation now prints as "(see also Jiao et al., 2026)".
+  - Checked: every possessive is "et al.'s"; spellings are only "Lc0" and "lc0-original".
+- **Bibliography:** full author first names, checked on 2026-12-11 against each paper's arXiv abstract page. McGrath
+  et al. was checked against the PNAS page, whose author list includes M. Wattenberg (the arXiv listing omits him).
+  All entries are ASCII. arXiv ids use a single `arXiv preprint arXiv:NNNN.NNNNN` form; Sandmann et al. keeps
+  "Version 5" in a note.
+- **TMLR build (`\iftmlr`):**
+  - `\tmlrtrue` in `main_tmlr.tex`, `\tmlrfalse` in `main_arxiv.tex`.
+  - The TMLR PDF says "the accompanying supplementary material" (§1, App. A); the arXiv PDF says "the accompanying
+    repository".
+  - A two-sentence Broader Impact Statement appears before the References in the TMLR build only.
+  - Both builds use `\bibliographystyle{tmlr}`.
+  - Grep of the TMLR PDF text and metadata finds no names, affiliations, emails, URLs or local paths.
+- **Length:** Sections 1–10 run to the top of page 15 in both builds (TMLR 19 pages in total, arXiv 18). Reaching
+  12–13 pages would mean cutting content or shrinking figures below legibility, so neither was done.
+- **Conversion check:** every number in the Markdown body (1,637 tokens) appears in `body.tex`.
+- Version label → v1.5. Nothing pushed.

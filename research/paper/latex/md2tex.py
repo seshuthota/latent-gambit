@@ -22,7 +22,7 @@ NAME = r"([A-Z][\w-]+)(?: et al\.| & [A-Z]\w+)?"
 
 
 def cites(s):
-    s = re.sub(r"\(see also " + NAME + r", (\d{4})\)", lambda m: f"(see also \\citealt{{{CITE[m[1], m[2]]}}})", s)
+    s = re.sub(r"\(see also " + NAME + r", (\d{4})\)", lambda m: f"\\citep[see also][]{{{CITE[m[1], m[2]]}}}", s)
     s = re.sub(r"\(" + NAME + r", (\d{4})\)", lambda m: f"\\citep{{{CITE[m[1], m[2]]}}}", s)
     s = re.sub(NAME + r" \((\d{4})\)", lambda m: f"\\citet{{{CITE[m[1], m[2]]}}}", s)
     return s
@@ -95,7 +95,7 @@ def refs(s):
 
 def inline(s, path_code=False, xref=True):
     s = cites(math_first(s))
-    parts = re.split(r"(\$[^$]*\$|`[^`]*`|\\cite\w*\{[^}]*\})", s)
+    parts = re.split(r"(\$[^$]*\$|`[^`]*`|\\cite\w*(?:\[[^]]*\])*\{[^}]*\})", s)
     out = []
     for p in parts:
         if not p:
@@ -117,13 +117,51 @@ def split_row(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+# Per-table layouts for tables whose cells must not wrap (local to each table; tmlr.sty is untouched).
+# num -> (size, \tabcolsep, column spec). Data columns are plain 'c', so no estimate or CI breaks across lines.
+RL = ">{\\raggedright\\arraybackslash}"
+LAYOUT = {
+    "1": ("\\footnotesize", "3pt", "@{}" + RL + "p{2.5cm}" + "c" * 6 + "@{}"),
+    "4": ("\\footnotesize", "4pt", "@{}" + RL + "p{3.3cm}" + "c" * 5 + "@{}"),
+    "6": ("\\footnotesize", "5pt", "@{}l" + "c" * 5 + "@{}"),
+    "7": ("\\footnotesize", "6pt", "@{}lcccc@{}"),
+    "9": ("\\footnotesize", "3.5pt", "@{}l" + "c" * 7 + "@{}"),
+}
+
+BROADER_IMPACT = r"""\iftmlr
+\subsubsection*{Broader Impact Statement}
+This work analyses open-source chess networks and public game and puzzle datasets to study how a network's internal
+representations shape its move choices. We do not foresee negative societal impacts from it.
+\fi
+"""
+
+
+def split_refs(body):
+    """Table 6: the 'references: a / b / c' row becomes one row per reference network, after a rule."""
+    out = []
+    for r in body:
+        if r[0].startswith("references: "):
+            names = r[0][len("references: "):].split(" / ")
+            cols = [c.split(" / ") if c else [""] * len(names) for c in r[1:]]
+            assert all(len(c) == len(names) for c in cols), r
+            out.append(None)  # \midrule marker
+            for k, nm in enumerate(names):
+                out.append(["ref: " + nm] + [c[k] for c in cols])
+        else:
+            out.append(r)
+    return out
+
+
 def table(caption, rows, notes, label, appendix):
     head, body = rows[0], rows[2:]
     n = len(head)
+    num = label.split(":")[1]
+    if num == "6":
+        body = split_refs(body)
 
     def vis(c):  # visible length of a markdown cell
         return len(re.sub(r"[*`]", "", c))
-    widths = [max(vis(r[k]) for r in [head] + body) for k in range(n)]
+    widths = [max(vis(r[k]) for r in [head] + body if r) for k in range(n)]
     o = ["\\begin{table}[htbp]", "\\centering"]
     if caption:
         o.append(f"\\caption{{{caption}}}\\label{{{label}}}")
@@ -132,6 +170,11 @@ def table(caption, rows, notes, label, appendix):
         o += ["\\footnotesize", "\\begin{tabularx}{\\textwidth}{@{}>{\\raggedright\\arraybackslash}p{2.7cm}"
               ">{\\raggedright\\arraybackslash}p{3.0cm}>{\\raggedright\\arraybackslash}X>{\\raggedright\\arraybackslash}X@{}}"]
         end = ["\\end{tabularx}"]
+    elif num in LAYOUT:
+        size, sep, spec = LAYOUT[num]
+        cell = lambda c: inline(c, xref=False).replace(" / ", "\\,/\\,")  # thin spaces keep a / b / c on one line
+        o += [size, "\\setlength{\\tabcolsep}{%s}" % sep, "\\begin{tabular}{" + spec + "}"]
+        end = ["\\end{tabular}"]
     elif sum(widths) + 3 * n <= 100:  # fits at \small
         cell = lambda c: inline(c, xref=False)
         o += ["\\small", "\\begin{tabular}{@{}l" + "c" * (n - 1) + "@{}}"]
@@ -146,7 +189,7 @@ def table(caption, rows, notes, label, appendix):
     o.append(" & ".join(f"\\textbf{{{cell(h)}}}" if h else "" for h in head) + " \\\\")
     o.append("\\midrule")
     for r in body:
-        o.append(" & ".join(cell(c) for c in r) + " \\\\")
+        o.append("\\midrule" if r is None else " & ".join(cell(c) for c in r) + " \\\\")
     o.append("\\bottomrule")
     o += end
     if notes:
@@ -155,11 +198,14 @@ def table(caption, rows, notes, label, appendix):
     return "\n".join(o)
 
 
+FIGW = "0.92"  # figure width as a fraction of \\linewidth
+
+
 def figure(alt, path):
     m = re.match(r"Fig\. (\d+)\. (.*)", alt, re.S)
     num, cap = m[1], m[2]
     return "\n".join(["\\begin{figure}[htbp]", "\\centering",
-                      f"\\includegraphics[width=\\textwidth]{{{Path(path).name}}}",
+                      f"\\includegraphics[width={FIGW}\\linewidth]{{{Path(path).name}}}",
                       f"\\caption{{{inline(cap, xref=False)}}}\\label{{fig:{num}}}", "\\end{figure}"])
 
 
@@ -205,6 +251,7 @@ def main():
             if h == "Abstract":
                 out.append("\\begin{abstract}"); in_abstract = True
             elif h == "References":
+                out.append(BROADER_IMPACT)
                 out.append("\\bibliography{references}\n\\bibliographystyle{tmlr}\n")
                 in_refs = True
             elif h.startswith("Appendix"):
@@ -212,6 +259,8 @@ def main():
                     out.append("\\clearpage\n\\appendix\n\\renewcommand{\\thetable}{A\\arabic{table}}\\setcounter{table}{0}\n")
                     appendix = True
                 m = re.match(r"Appendix ([A-E])\. (.*)", h)
+                if m[1] == "E":  # keep Appendix D's figure inside Appendix D
+                    out.append("\\FloatBarrier")
                 out.append(f"\\section{{{inline(m[2])}}}\\label{{app:{m[1]}}}\n")
             else:
                 m = re.match(r"(\d+)\. (.*)", h)
@@ -274,7 +323,12 @@ def main():
             flush(); i += 1; continue
         para.append(ln); i += 1
     flush()
-    OUT.write_text("% Generated by md2tex.py from PAPER_v1.md. Do not edit by hand.\n\n" + "\n".join(out) + "\n")
+    body = "\n".join(out)
+    # double-blind: \repolink is "supplementary material" in the TMLR build, "repository" in the arXiv build
+    n_repo = body.count("the accompanying repository")
+    assert n_repo == 2, n_repo
+    body = body.replace("the accompanying repository", "the accompanying \\repolink{}")
+    OUT.write_text("% Generated by md2tex.py from PAPER_v1.md. Do not edit by hand.\n\n" + body + "\n")
     print("wrote", OUT)
 
 

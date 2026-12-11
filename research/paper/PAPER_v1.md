@@ -1,6 +1,6 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Submission draft v1.4, 2026-12-10. Not for distribution."
+date: "Submission draft v1.5, 2026-12-11. Not for distribution."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
@@ -427,8 +427,8 @@ this usually fail" because that is true of the training data, and a small change
 ![Fig. 4. Fine-tuning the main network with a fraction f of puzzle positions (three seeds; line = mean). Panels: brake AUC for unsound sacrifices in engine games and in hard puzzles; first-move solve rate on 6,000 held-out puzzles; normal-play cost in centipawns per CCRL position against the unfine-tuned network (dashed line = unfine-tuned value).](figs/f4_dose.png)
 
 **The brake forms before look-ahead and localises as look-ahead appears (exploratory).** This analysis rests on
-a single training run and is exploratory; the fine-tuning result above is the stronger evidence that the data
-set the prior. Lc0 has published one from-scratch training run, `test90` (BT4 architecture, 15 blocks, 1,536 FFN units, Mish). We measured both the brake and
+a single training run and is exploratory; the fine-tuning result above is the stronger evidence that the training
+distribution sets the prior. Lc0 has published one from-scratch training run, `test90` (BT4 architecture, 15 blocks, 1,536 FFN units, Mish). We measured both the brake and
 look-ahead along its 14 checkpoints, using two puzzle samples from Sandmann et al.'s pool: the 12k sample for the
 brake, and an emergence set for look-ahead. The emergence set holds 4,000 puzzles with a solution of at least
 four plies and distinct first and third target squares. The brake measurements, on the 12k sample, show three
