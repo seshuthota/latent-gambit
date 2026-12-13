@@ -1,6 +1,6 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Submission draft v1.6, 2026-12-14. Not for distribution."
+date: "Submission draft v1.7, 2026-12-14. Not for distribution."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
@@ -47,7 +47,9 @@ real games, it is useful there, and it is blind on puzzles, which are selected p
 vetoes. The value head is accurate exactly where the brake is blind, and a gate that consults it only when it is
 confident fixes most forgotten puzzles.
 
-Our contributions:
+We make five contributions. Contributions 1–3 establish the mechanism.
+Contribution 4 explains where it comes from, with fine-tuning as the main evidence. Contribution 5 shows that the
+failure can be fixed without removing the prior.
 
 1. **Localisation (Section 4).** In the main network, the one Sandmann et al. analysed, 30 last-layer feed-forward units implement most of the
    override. They fire on the target square of the network's own forcing move, push down that move almost
@@ -60,9 +62,9 @@ Our contributions:
 3. **What the prior encodes (Section 6).** The brake is a game-statistics prior, not a soundness oracle. It is
    highly accurate on game sacrifices that fail quickly, weaker on those that need deep search, and at chance on
    puzzles at every search depth.
-4. **Where it comes from (Section 7).** The moves it suppresses are moves humans rarely play. A little puzzle
-   data in fine-tuning recalibrates its output. In a from-scratch run a diffuse veto forms before look-ahead, and
-   the brake localises as look-ahead appears.
+4. **Where it comes from (Section 7).** A little puzzle data in fine-tuning recalibrates the brake's output, and
+   the moves it suppresses are moves humans rarely play. In a from-scratch run (one run; exploratory) a diffuse
+   veto forms before look-ahead, and the brake localises as look-ahead appears.
 5. **A transferable fix (Section 8).** Always consulting the value head fixes puzzles but changes 35–40% of
    normal moves, at 0.7–4.5 cp per position. A 1-ply value check gated on the value margin avoids that cost,
    transfers to six networks without retuning, and wins games against the plain policy. At a matched number of forward passes it beats Lc0's own

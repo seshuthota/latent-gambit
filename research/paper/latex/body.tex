@@ -11,13 +11,13 @@ Leela Chess Zero (Lc0) has learned a form of look-ahead. Its transformer policy 
 
 We answer these questions with causal interventions on six Lc0 networks, engine-labelled sacrifices from games and puzzles, fine-tuning, a from-scratch training run, and games played with and without search. The override turns out to be a small set of last-layer units, which we call the \emph{brake}. It encodes how sacrifices fail in real games, it is useful there, and it is blind on puzzles, which are selected precisely for the sacrifices it vetoes. The value head is accurate exactly where the brake is blind, and a gate that consults it only when it is confident fixes most forgotten puzzles.
 
-Our contributions:
+We make five contributions. Contributions 1--3 establish the mechanism. Contribution 4 explains where it comes from, with fine-tuning as the main evidence. Contribution 5 shows that the failure can be fixed without removing the prior.
 
 \begin{enumerate}
 \item \textbf{Localisation (Section~\ref{sec:4}).} In the main network, the one Sandmann et al. analysed, 30 last-layer feed-forward units implement most of the override. They fire on the target square of the network's own forcing move, push down that move almost exclusively, and write to the same token as the look-ahead signal while barely interacting with the two look-ahead heads we tested.
 \item \textbf{Functional equivalence across networks (Section~\ref{sec:5}).} Five other Lc0 networks have a brake with the same causal signature, built from different units and varying in strength and concentration. The drivers, and the brake's near-independence from the network's own two look-ahead relay heads, replicate on a second network under an identical protocol.
 \item \textbf{What the prior encodes (Section~\ref{sec:6}).} The brake is a game-statistics prior, not a soundness oracle. It is highly accurate on game sacrifices that fail quickly, weaker on those that need deep search, and at chance on puzzles at every search depth.
-\item \textbf{Where it comes from (Section~\ref{sec:7}).} The moves it suppresses are moves humans rarely play. A little puzzle data in fine-tuning recalibrates its output. In a from-scratch run a diffuse veto forms before look-ahead, and the brake localises as look-ahead appears.
+\item \textbf{Where it comes from (Section~\ref{sec:7}).} A little puzzle data in fine-tuning recalibrates the brake's output, and the moves it suppresses are moves humans rarely play. In a from-scratch run (one run; exploratory) a diffuse veto forms before look-ahead, and the brake localises as look-ahead appears.
 \item \textbf{A transferable fix (Section~\ref{sec:8}).} Always consulting the value head fixes puzzles but changes 35--40\% of normal moves, at 0.7--4.5 cp per position. A 1-ply value check gated on the value margin avoids that cost, transfers to six networks without retuning, and wins games against the plain policy. At a matched number of forward passes it beats Lc0's own MCTS on puzzles. Search, given 64 nodes, also repairs what the brake forgets, so the brake is primarily a property of the raw policy.
 \end{enumerate}
 

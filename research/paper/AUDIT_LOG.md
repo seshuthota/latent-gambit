@@ -587,3 +587,19 @@ Most other points were already handled in v1.1–v1.4. Changes below use saved r
   - TMLR PDF anonymity grep is clean.
   - Both PDFs are 19 pages, with References starting on p15.
 - Version label → v1.6. Nothing pushed.
+
+# v1.7 addendum (2026-12-14): claim hierarchy in the introduction
+
+This responds to the third reviewer's point that the paper makes two claims, a mechanism and its origin, with
+evidence of different maturity. Wording only.
+- **New roadmap before the contribution list:** "Contributions 1–3 establish the mechanism. Contribution 4
+  explains where it comes from, with fine-tuning as the main evidence. Contribution 5 shows that the failure can
+  be fixed without removing the prior." The list is deliberately not described as ordered by evidence strength:
+  the gate (5) is better supported than the from-scratch part of 4.
+- **Contribution 4:** now leads with fine-tuning. The from-scratch sentence is marked "(one run; exploratory)",
+  matching §7 and §9.
+- **Checks:**
+  - Both LaTeX builds: no overfull boxes or undefined references.
+  - Both PDFs are 19 pages, with References on p15.
+  - TMLR anonymity grep is clean.
+- Version label → v1.7. Nothing pushed.

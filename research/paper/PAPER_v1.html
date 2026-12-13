@@ -42,7 +42,9 @@ turns out to be a small set of last-layer units, which we call the <em>brake</em
 real games, it is useful there, and it is blind on puzzles, which are selected precisely for the sacrifices it
 vetoes. The value head is accurate exactly where the brake is blind, and a gate that consults it only when it is
 confident fixes most forgotten puzzles.</p>
-<p>Our contributions:</p>
+<p>We make five contributions. Contributions 1–3 establish the mechanism.
+Contribution 4 explains where it comes from, with fine-tuning as the main evidence. Contribution 5 shows that the
+failure can be fixed without removing the prior.</p>
 <ol>
 <li><strong>Localisation (Section 4).</strong> In the main network, the one Sandmann et al. analysed, 30 last-layer feed-forward units implement most of the
    override. They fire on the target square of the network's own forcing move, push down that move almost
@@ -55,9 +57,9 @@ confident fixes most forgotten puzzles.</p>
 <li><strong>What the prior encodes (Section 6).</strong> The brake is a game-statistics prior, not a soundness oracle. It is
    highly accurate on game sacrifices that fail quickly, weaker on those that need deep search, and at chance on
    puzzles at every search depth.</li>
-<li><strong>Where it comes from (Section 7).</strong> The moves it suppresses are moves humans rarely play. A little puzzle
-   data in fine-tuning recalibrates its output. In a from-scratch run a diffuse veto forms before look-ahead, and
-   the brake localises as look-ahead appears.</li>
+<li><strong>Where it comes from (Section 7).</strong> A little puzzle data in fine-tuning recalibrates the brake's output, and
+   the moves it suppresses are moves humans rarely play. In a from-scratch run (one run; exploratory) a diffuse
+   veto forms before look-ahead, and the brake localises as look-ahead appears.</li>
 <li><strong>A transferable fix (Section 8).</strong> Always consulting the value head fixes puzzles but changes 35–40% of
    normal moves, at 0.7–4.5 cp per position. A 1-ply value check gated on the value margin avoids that cost,
    transfers to six networks without retuning, and wins games against the plain policy. At a matched number of forward passes it beats Lc0's own
