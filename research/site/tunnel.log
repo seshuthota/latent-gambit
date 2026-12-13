@@ -80,3 +80,32 @@
 2026-12-08T17:58:40Z INF Retrying connection in up to 4s connIndex=0 event=0 ip=198.41.192.37
 2026-12-08T17:58:43Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=2606:4700:a8::8
 2026-12-08T17:58:44Z INF Registered tunnel connection connIndex=0 connection=10815381-10c0-4edb-a176-8a81aedc2c91 event=0 ip=2606:4700:a8::8 location=bom11 protocol=quic
+2026-12-08T19:19:09Z ERR Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=0 event=0 ip=2606:4700:a8::8
+2026-12-08T19:19:09Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=2606:4700:a8::8
+2026-12-08T19:19:11Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-12-08T19:19:12Z INF Registered tunnel connection connIndex=0 connection=a39c45a6-c65a-4628-b6c9-6188d7eae5bd event=0 ip=198.41.200.23 location=bom12 protocol=quic
+2026-12-08T19:20:26Z ERR Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.200.23
+2026-12-08T19:20:26Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=198.41.200.23
+2026-12-08T19:20:27Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=2606:4700:a0::4
+2026-12-08T19:20:28Z INF Registered tunnel connection connIndex=0 connection=01d05ee4-2aad-40a5-8f00-f1ef6aa8d3ba event=0 ip=2606:4700:a0::4 location=bom06 protocol=quic
+2026-12-08T21:21:57Z ERR Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=0 event=0 ip=2606:4700:a0::4
+2026-12-08T21:21:57Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=2606:4700:a0::4
+2026-12-08T21:21:58Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=2606:4700:a0::4
+2026-12-08T21:22:01Z INF Registered tunnel connection connIndex=0 connection=c9566542-cd66-429e-8561-787d21f95912 event=0 ip=2606:4700:a0::4 location=bom06 protocol=quic
+2026-12-09T04:42:22Z WRN Your version 2026.9.3 is outdated. We recommend upgrading it to 2026.12.0
+2026-12-09T06:20:42Z ERR Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=0 event=0 ip=2606:4700:a0::4
+2026-12-09T06:20:42Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=2606:4700:a0::4
+2026-12-09T06:20:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-12-09T06:20:47Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-12-09T06:20:47Z INF Retrying connection in up to 4s connIndex=0 event=0 ip=198.41.192.27
+2026-12-09T06:20:48Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=2606:4700:a8::9
+2026-12-09T06:20:53Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=2606:4700:a8::9
+2026-12-09T06:20:53Z INF Retrying connection in up to 8s connIndex=0 event=0 ip=2606:4700:a8::9
+2026-12-09T06:20:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=2606:4700:a0::3
+2026-12-09T06:20:59Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=2606:4700:a0::3
+2026-12-09T06:20:59Z INF Retrying connection in up to 16s connIndex=0 event=0 ip=2606:4700:a0::3
+2026-12-09T06:21:13Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026-12-09T06:21:18Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.41.192.27
+2026-12-09T06:21:18Z INF Retrying connection in up to 32s connIndex=0 event=0 ip=198.41.192.27
+2026-12-09T06:21:33Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.200.23
+2026-12-09T06:21:34Z INF Registered tunnel connection connIndex=0 connection=a9ea3c8e-5e3f-4901-86b5-45161cce8a75 event=0 ip=198.41.200.23 location=bom12 protocol=quic
