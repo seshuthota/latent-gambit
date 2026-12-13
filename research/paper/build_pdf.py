@@ -1,14 +1,17 @@
-"""Build PAPER.html (self-contained, figures inlined) and PAPER.pdf from PAPER.md.
+"""Build <stem>.html (self-contained, figures inlined) and <stem>.pdf from <stem>.md; stem defaults to PAPER.
+Usage: build_pdf.py [PAPER_v1]
 Run with research/explainer/.venv/bin/python (has `markdown`); PDF via headless Chrome."""
 import base64
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import markdown
 
 HERE = Path(__file__).resolve().parent
-src = (HERE / "PAPER.md").read_text()
+STEM = sys.argv[1] if len(sys.argv) > 1 else "PAPER"
+src = (HERE / f"{STEM}.md").read_text()
 src = re.sub(r"^---\n.*?\n---\n", "", src, flags=re.S)  # drop YAML header
 # python-markdown needs a blank line before a list that directly follows a paragraph line
 lines, out = src.split("\n"), []
@@ -43,9 +46,9 @@ figure { margin: 1em 0; page-break-inside: avoid; } figure img { max-width: 100%
 tr, li { page-break-inside: avoid; }
 """
 html = f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>A Brake in the Last Layer (draft)</title><style>{css}</style></head><body>{body}</body></html>"
-(HERE / "PAPER.html").write_text(html)
+(HERE / f"{STEM}.html").write_text(html)
 chrome = Path.home() / ".local/bin/google-chrome"
 subprocess.run([str(chrome), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                f"--print-to-pdf={HERE / 'PAPER.pdf'}", (HERE / "PAPER.html").as_uri()], check=True,
+                f"--print-to-pdf={HERE / f'{STEM}.pdf'}", (HERE / f"{STEM}.html").as_uri()], check=True,
                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
-print("wrote PAPER.html and PAPER.pdf")
+print(f"wrote {STEM}.html and {STEM}.pdf")

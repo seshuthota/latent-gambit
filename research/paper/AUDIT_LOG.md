@@ -543,3 +543,47 @@ table adjustment is local to its `table` environment (`latex/md2tex.py`, `LAYOUT
   12–13 pages would mean cutting content or shrinking figures below legibility, so neither was done.
 - **Conversion check:** every number in the Markdown body (1,637 tokens) appears in `body.tex`.
 - Version label → v1.5. Nothing pushed.
+
+# v1.6 addendum (2026-12-14): third external review (of an older draft)
+
+The review quoted the pre-v1 title and section numbers, so it was of an older draft. Its main concern, that the
+analysis is not on Sandmann et al.'s network, is resolved by §0 above: their analysed network is `lc0-original`.
+Most other points were already handled in v1.1–v1.4. Changes below use saved results files only; no new runs.
+- **"Breaks no solved puzzle" now has a bound.** 0 broken of the 1,891 held-out group-C puzzles
+  (`d1/results/exp2_topk.csv`, `by_A`, k = 30, `C_break` = 0). Group C has 3,781 puzzles, and the evaluation half
+  is 3,781 − 1,890 (`run_exp2.py:39`). The one-sided 95% exact upper bound is 1 − 0.05^(1/1891) = 0.16%. Changed
+  in the abstract ("breaks none of 1,891 held-out solved puzzles") and in §4.
+- **Table 4: value-head 95% CIs added, and rounding corrected.** All cells now come from the unrounded CSVs
+  (`d6/results/d6_1_strata.csv`, set p>=5%; `d6/results/d6_3_strata.csv`, p_off_min 0.05). Four cells had been
+  rounded twice, via the 3-decimal values in `d6/RESULTS.md`:
+
+  | cell | was | now | raw value |
+  |---|---|---|---|
+  | t82-swa brake, J 1–2 | 0.84 | 0.83 | 0.83497 |
+  | t82-swa brake, games all | 0.71 [0.67, 0.74] | 0.70 [0.66, 0.74] | 0.70458 [0.66499, 0.74136] |
+  | main brake, hard puzzles all, upper CI | 0.52 | 0.53 | 0.52532 |
+  | main value, puzzle strata | 0.85–0.99 | 0.84–0.99 | deep stratum 0.84457 |
+
+  §6's "(0.85–0.99)" became "(0.84–0.99)". §6 now notes that brake and value intervals overlap at J 3–6 on the
+  main network. No conclusion changes.
+- **Table 7: McNemar reporting.** "p below floating-point precision" was inaccurate: only a few p values underflow
+  to zero. It now gives the largest p (1.0×10⁻⁸⁹, BT3 on the 10k set). A notes line lists gained / lost puzzles
+  per network and set (`d6/results/d6_2_mcnemar.csv`, `d6_3_mcnemar.csv`, kind = full, against P). Check: P +
+  (gained − lost)/n reproduces every gate rate exactly.
+- **Wording:**
+  - Conclusion: "The training distribution sets it" → "shapes it".
+  - §10: "The training run fits the same picture. The veto is learned before…" → "The one from-scratch run we
+    have fits the same picture. In it, the veto is learned before…".
+- **§9:** a new bullet, "What the brake computes": how a move looks vs what it leads to, untested; controlled
+  positions are the next test.
+- **Markdown render fix.** A line in Appendix D started with "#900000" and rendered as a heading in the HTML and
+  PDF built from the Markdown (the LaTeX build was unaffected). The line is reflowed.
+  - `build_pdf.py` takes an optional file stem (`build_pdf.py PAPER_v1`), replacing the deleted scratch builder.
+- **Out of scope:** the reviewer's new experiments, the 8–9 page cut and the title suggestion are recorded in
+  `FUTURE_WORK.md`.
+- **Checks:**
+  - Number fidelity: all 1,697 Markdown body tokens are present in `body.tex`.
+  - Both LaTeX builds: no overfull boxes or undefined references.
+  - TMLR PDF anonymity grep is clean.
+  - Both PDFs are 19 pages, with References starting on p15.
+- Version label → v1.6. Nothing pushed.
