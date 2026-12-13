@@ -1,0 +1,266 @@
+ net  src      part                           stratum     ref    n  n_fail  auc_brake  lo_brake  hi_brake  auc_value  lo_value  hi_value  auc_policy_off  auc_policy_clean
+main game       all                               all stratum 1005     454      0.833     0.808     0.857      0.630     0.593     0.666           0.733             0.800
+main game       all                             J 1-2 stratum  321     217      0.963     0.943     0.979      0.734     0.678     0.789           0.836             0.923
+main game       all                             J 1-2  common  768     217      0.898     0.874     0.920      0.681     0.637     0.724           0.784             0.871
+main game       all                             J 3-6 stratum  102      29      0.846     0.765     0.913      0.772     0.644     0.886           0.786             0.838
+main game       all                             J 3-6  common  580      29      0.822     0.759     0.878      0.724     0.608     0.823           0.762             0.805
+main game       all                            J 7-16 stratum  484     165      0.770     0.727     0.813      0.599     0.545     0.653           0.697             0.743
+main game       all                            J 7-16  common  716     165      0.795     0.758     0.830      0.595     0.538     0.648           0.690             0.747
+main game       all failures still >= 0 cp after move   share  454     100        NaN       NaN       NaN        NaN       NaN       NaN             NaN               NaN
+main pool       all                               all stratum 3107     573      0.497     0.468     0.524      0.931     0.918     0.943           0.887             0.809
+main pool       all                             J 1-2 stratum 1572     357      0.481     0.445     0.517      0.989     0.985     0.992           0.949             0.854
+main pool       all                             J 1-2  common 2891     357      0.516     0.481     0.550      0.974     0.968     0.979           0.952             0.875
+main pool       all                             J 3-6 stratum  333      85      0.444     0.372     0.516      0.974     0.960     0.987           0.889             0.792
+main pool       all                             J 3-6  common 2619      85      0.448     0.384     0.508      0.974     0.965     0.981           0.910             0.801
+main pool       all                            J 7-16 stratum 1073      63      0.443     0.359     0.525      0.845     0.784     0.896           0.804             0.732
+main pool       all                            J 7-16  common 2597      63      0.399     0.327     0.473      0.893     0.846     0.934           0.790             0.695
+main pool    solved                               all stratum 2032     349      0.570     0.526     0.613      0.939     0.922     0.955           0.949             0.942
+main pool    solved                             J 1-2 stratum 1014     244      0.588     0.533     0.640      0.990     0.985     0.994           1.000             1.000
+main pool    solved                             J 1-2  common 1927     244      0.604     0.552     0.656      0.982     0.976     0.986           1.000             1.000
+main pool    solved                             J 3-6 stratum  208      44      0.538     0.420     0.657      0.988     0.975     0.997           1.000             1.000
+main pool    solved                             J 3-6  common 1727      44      0.545     0.431     0.664      0.984     0.975     0.991           1.000             1.000
+main pool    solved                            J 7-16 stratum  737      26      0.483     0.338     0.629      0.816     0.705     0.911           0.878             0.879
+main pool    solved                            J 7-16  common 1709      26      0.452     0.309     0.603      0.864     0.776     0.937           0.884             0.873
+main pool forgotten                               all stratum 1075     224      0.287     0.244     0.333      0.910     0.890     0.930           0.652             0.481
+main pool forgotten                             J 1-2 stratum  558     113      0.312     0.252     0.376      0.987     0.980     0.993           0.767             0.595
+main pool forgotten                             J 1-2  common  964     113      0.355     0.292     0.422      0.962     0.948     0.974           0.762             0.613
+main pool forgotten                             J 3-6 stratum  125      41      0.157     0.082     0.247      0.946     0.906     0.976           0.569             0.337
+main pool forgotten                             J 3-6  common  892      41      0.151     0.076     0.231      0.953     0.933     0.971           0.618             0.347
+main pool forgotten                            J 7-16 stratum  336      37      0.148     0.075     0.231      0.818     0.744     0.879           0.459             0.278
+main pool forgotten                            J 7-16  common  888      37      0.114     0.057     0.181      0.895     0.847     0.931           0.465             0.251
+main pool       all failures still >= 0 cp after move   share  573     183        NaN       NaN       NaN        NaN       NaN       NaN             NaN               NaN
+main  ten       all                               all stratum 1316     555      0.684     0.654     0.714      0.919     0.904     0.934           0.921             0.891
+main  ten       all                             J 1-2 stratum  632     369      0.697     0.654     0.740      0.974     0.963     0.983           0.969             0.929
+main  ten       all                             J 1-2  common 1130     369      0.718     0.685     0.751      0.958     0.948     0.968           0.975             0.947
+main  ten       all                             J 3-6 stratum  127      60      0.652     0.553     0.752      0.958     0.925     0.985           0.939             0.906
+main  ten       all                             J 3-6  common  821      60      0.656     0.579     0.724      0.943     0.920     0.964           0.937             0.900
+main  ten       all                            J 7-16 stratum  448      77      0.712     0.646     0.775      0.868     0.820     0.912           0.895             0.864
+main  ten       all                            J 7-16  common  838      77      0.698     0.636     0.757      0.885     0.844     0.923           0.893             0.855
+main  ten    solved                               all stratum 1286     547      0.697     0.667     0.726      0.917     0.901     0.931           0.926             0.899
+main  ten    solved                             J 1-2 stratum  614     362      0.718     0.675     0.760      0.972     0.961     0.982           0.977             0.945
+main  ten    solved                             J 1-2  common 1101     362      0.731     0.696     0.763      0.957     0.946     0.966           0.979             0.955
+main  ten    solved                             J 3-6 stratum  125      59      0.654     0.557     0.746      0.957     0.924     0.984           0.939             0.905
+main  ten    solved                             J 3-6  common  798      59      0.666     0.588     0.740      0.941     0.919     0.962           0.941             0.908
+main  ten    solved                            J 7-16 stratum  440      77      0.723     0.659     0.784      0.866     0.817     0.910           0.900             0.872
+main  ten    solved                            J 7-16  common  816      77      0.714     0.652     0.772      0.883     0.836     0.920           0.901             0.867
+main  ten forgotten                               all stratum   30       8      0.472     0.173     0.756      1.000     1.000     1.000           0.875             0.818
+main  ten forgotten                             J 1-2  common   29       7      0.435     0.117     0.770      1.000     1.000     1.000           0.864             0.799
+main  ten       all failures still >= 0 cp after move   share  555     138        NaN       NaN       NaN        NaN       NaN       NaN             NaN               NaN
+ t82 game       all                               all stratum  782     276      0.705     0.662     0.740      0.614     0.568     0.657           0.735             0.756
+ t82 game       all                             J 1-2 stratum  215     111      0.835     0.781     0.886      0.699     0.621     0.771           0.838             0.871
+ t82 game       all                             J 1-2  common  617     111      0.790     0.740     0.837      0.659     0.600     0.722           0.811             0.842
+ t82 game       all                             J 3-6 stratum   87      17      0.748     0.558     0.896      0.748     0.578     0.896           0.774             0.808
+ t82 game       all                             J 3-6  common  523      17      0.711     0.537     0.855      0.708     0.555     0.841           0.746             0.767
+ t82 game       all                            J 7-16 stratum  401     113      0.658     0.598     0.718      0.623     0.558     0.691           0.704             0.718
+ t82 game       all                            J 7-16  common  619     113      0.681     0.625     0.735      0.621     0.560     0.683           0.695             0.712
+ t82 game       all failures still >= 0 cp after move   share  276      69        NaN       NaN       NaN        NaN       NaN       NaN             NaN               NaN
+ t82 pool       all                               all stratum 2995     494      0.555     0.531     0.580      0.929     0.916     0.941           0.823             0.784
+ t82 pool       all                             J 1-2 stratum 1486     287      0.543     0.509     0.575      0.986     0.981     0.990           0.885             0.830
+ t82 pool       all                             J 1-2  common 2788     287      0.596     0.566     0.629      0.970     0.963     0.976           0.895             0.856
+ t82 pool       all                             J 3-6 stratum  324      81      0.507     0.440     0.575      0.975     0.959     0.987           0.820             0.769
+ t82 pool       all                             J 3-6  common 2582      81      0.503     0.448     0.556      0.973     0.964     0.980           0.832             0.780
+ t82 pool       all                            J 7-16 stratum 1059      62      0.536     0.469     0.601      0.849     0.791     0.899           0.756             0.729
+ t82 pool       all                            J 7-16  common 2563      62      0.476     0.413     0.542      0.897     0.856     0.932           0.725             0.684
+ t82 pool    solved                               all stratum 2000     319      0.696     0.660     0.730      0.941     0.925     0.955           0.927             0.917
+ t82 pool    solved                             J 1-2 stratum  982     213      0.712     0.673     0.753      0.989     0.984     0.994           0.985             0.973
+ t82 pool    solved                             J 1-2  common 1894     213      0.746     0.706     0.780      0.979     0.972     0.985           0.987             0.978
+ t82 pool    solved                             J 3-6 stratum  209      45      0.693     0.593     0.787      0.983     0.967     0.995           0.969             0.956
+ t82 pool    solved                             J 3-6  common 1726      45      0.684     0.591     0.770      0.983     0.974     0.990           0.973             0.961
+ t82 pool    solved                            J 7-16 stratum  736      26      0.596     0.453     0.735      0.831     0.735     0.915           0.843             0.823
+ t82 pool    solved                            J 7-16  common 1707      26      0.563     0.426     0.690      0.878     0.807     0.941           0.834             0.810
+ t82 pool forgotten                               all stratum  995     175      0.264     0.222     0.314      0.901     0.878     0.923           0.540             0.461
+ t82 pool forgotten                             J 1-2 stratum  504      74      0.265     0.194     0.335      0.982     0.972     0.990           0.649             0.551
+ t82 pool forgotten                             J 1-2  common  894      74      0.312     0.241     0.389      0.954     0.937     0.969           0.656             0.580
+ t82 pool forgotten                             J 3-6 stratum  115      36      0.154     0.081     0.233      0.956     0.919     0.984           0.475             0.371
+ t82 pool forgotten                             J 3-6  common  856      36      0.168     0.106     0.238      0.952     0.931     0.971           0.506             0.391
+ t82 pool forgotten                            J 7-16 stratum  323      36      0.242     0.156     0.333      0.824     0.749     0.891           0.419             0.371
+ t82 pool forgotten                            J 7-16  common  856      36      0.185     0.117     0.261      0.895     0.844     0.936           0.400             0.327
+ t82 pool       all failures still >= 0 cp after move   share  494     173        NaN       NaN       NaN        NaN       NaN       NaN             NaN               NaN
+ t82  ten       all                               all stratum 1198     443      0.711     0.681     0.740      0.903     0.885     0.920           0.886             0.873
+ t82  ten       all                             J 1-2 stratum  537     277      0.750     0.704     0.793      0.963     0.949     0.975           0.942             0.923
+ t82  ten       all                             J 1-2  common 1032     277      0.767     0.734     0.799      0.946     0.932     0.959           0.954             0.941
+ t82  ten       all                             J 3-6 stratum  121      54      0.660     0.561     0.761      0.967     0.934     0.989           0.894             0.873
+ t82  ten       all                             J 3-6  common  809      54      0.648     0.566     0.725      0.926     0.901     0.948           0.914             0.891
+ t82  ten       all                            J 7-16 stratum  432      64      0.669     0.597     0.734      0.862     0.815     0.904           0.871             0.859
+ t82  ten       all                            J 7-16  common  819      64      0.657     0.590     0.719      0.882     0.842     0.917           0.855             0.841
+ t82  ten    solved                               all stratum 1175     440      0.725     0.693     0.755      0.901     0.883     0.918           0.892             0.882
+ t82  ten    solved                             J 1-2 stratum  524     274      0.773     0.733     0.818      0.961     0.946     0.974           0.948             0.936
+ t82  ten    solved                             J 1-2  common 1009     274      0.782     0.749     0.813      0.945     0.930     0.957           0.959             0.949
+ t82  ten    solved                             J 3-6 stratum  120      54      0.665     0.560     0.762      0.966     0.931     0.989           0.901             0.880
+ t82  ten    solved                             J 3-6  common  789      54      0.663     0.576     0.739      0.925     0.897     0.947           0.922             0.903
+ t82  ten    solved                            J 7-16 stratum  425      64      0.680     0.613     0.748      0.862     0.811     0.905           0.878             0.867
+ t82  ten    solved                            J 7-16  common  799      64      0.672     0.606     0.738      0.881     0.840     0.916           0.864             0.852
+ t82  ten       all failures still >= 0 cp after move   share  443     130        NaN       NaN       NaN        NaN       NaN       NaN             NaN               NaN
+ net  src      part stratum     ref    n         comparison   diff     lo     hi  p_le0
+main game       all     all stratum 1005      brake - value  0.203  0.163  0.246  0.000
+main game       all     all stratum 1005 brake - policy_off  0.100  0.070  0.129  0.000
+main game       all   J 1-2 stratum  321      brake - value  0.229  0.171  0.286  0.000
+main game       all   J 1-2 stratum  321 brake - policy_off  0.127  0.083  0.174  0.000
+main game       all   J 1-2  common  768      brake - value  0.217  0.166  0.267  0.000
+main game       all   J 1-2  common  768 brake - policy_off  0.114  0.078  0.151  0.000
+main game       all   J 3-6 stratum  102      brake - value  0.073 -0.062  0.213  0.152
+main game       all   J 3-6 stratum  102 brake - policy_off  0.060 -0.029  0.148  0.093
+main game       all   J 3-6  common  580      brake - value  0.098 -0.023  0.221  0.060
+main game       all   J 3-6  common  580 brake - policy_off  0.059 -0.014  0.132  0.052
+main game       all  J 7-16 stratum  484      brake - value  0.171  0.103  0.240  0.000
+main game       all  J 7-16 stratum  484 brake - policy_off  0.074  0.029  0.120  0.000
+main game       all  J 7-16  common  716      brake - value  0.200  0.137  0.264  0.000
+main game       all  J 7-16  common  716 brake - policy_off  0.105  0.064  0.144  0.000
+main pool       all     all stratum 3107      brake - value -0.434 -0.465 -0.405  1.000
+main pool       all     all stratum 3107 brake - policy_off -0.390 -0.417 -0.363  1.000
+main pool       all   J 1-2 stratum 1572      brake - value -0.507 -0.543 -0.472  1.000
+main pool       all   J 1-2 stratum 1572 brake - policy_off -0.467 -0.503 -0.433  1.000
+main pool       all   J 1-2  common 2891      brake - value -0.457 -0.493 -0.424  1.000
+main pool       all   J 1-2  common 2891 brake - policy_off -0.436 -0.471 -0.401  1.000
+main pool       all   J 3-6 stratum  333      brake - value -0.531 -0.600 -0.461  1.000
+main pool       all   J 3-6 stratum  333 brake - policy_off -0.445 -0.517 -0.376  1.000
+main pool       all   J 3-6  common 2619      brake - value -0.525 -0.590 -0.466  1.000
+main pool       all   J 3-6  common 2619 brake - policy_off -0.462 -0.527 -0.399  1.000
+main pool       all  J 7-16 stratum 1073      brake - value -0.402 -0.506 -0.294  1.000
+main pool       all  J 7-16 stratum 1073 brake - policy_off -0.362 -0.450 -0.273  1.000
+main pool       all  J 7-16  common 2597      brake - value -0.494 -0.583 -0.405  1.000
+main pool       all  J 7-16  common 2597 brake - policy_off -0.391 -0.474 -0.309  1.000
+main pool    solved     all stratum 2032      brake - value -0.369 -0.414 -0.326  1.000
+main pool    solved     all stratum 2032 brake - policy_off -0.379 -0.422 -0.335  1.000
+main pool    solved   J 1-2 stratum 1014      brake - value -0.402 -0.456 -0.350  1.000
+main pool    solved   J 1-2 stratum 1014 brake - policy_off -0.412 -0.467 -0.360  1.000
+main pool    solved   J 1-2  common 1927      brake - value -0.378 -0.430 -0.327  1.000
+main pool    solved   J 1-2  common 1927 brake - policy_off -0.396 -0.448 -0.344  1.000
+main pool    solved   J 3-6 stratum  208      brake - value -0.450 -0.567 -0.331  1.000
+main pool    solved   J 3-6 stratum  208 brake - policy_off -0.462 -0.580 -0.343  1.000
+main pool    solved   J 3-6  common 1727      brake - value -0.439 -0.553 -0.321  1.000
+main pool    solved   J 3-6  common 1727 brake - policy_off -0.455 -0.569 -0.336  1.000
+main pool    solved  J 7-16 stratum  737      brake - value -0.333 -0.531 -0.137  0.998
+main pool    solved  J 7-16 stratum  737 brake - policy_off -0.395 -0.572 -0.212  1.000
+main pool    solved  J 7-16  common 1709      brake - value -0.413 -0.591 -0.236  1.000
+main pool    solved  J 7-16  common 1709 brake - policy_off -0.433 -0.605 -0.252  1.000
+main pool forgotten     all stratum 1075      brake - value -0.623 -0.672 -0.573  1.000
+main pool forgotten     all stratum 1075 brake - policy_off -0.364 -0.409 -0.319  1.000
+main pool forgotten   J 1-2 stratum  558      brake - value -0.676 -0.736 -0.612  1.000
+main pool forgotten   J 1-2 stratum  558 brake - policy_off -0.456 -0.517 -0.397  1.000
+main pool forgotten   J 1-2  common  964      brake - value -0.607 -0.674 -0.538  1.000
+main pool forgotten   J 1-2  common  964 brake - policy_off -0.407 -0.469 -0.348  1.000
+main pool forgotten   J 3-6 stratum  125      brake - value -0.789 -0.872 -0.695  1.000
+main pool forgotten   J 3-6 stratum  125 brake - policy_off -0.412 -0.519 -0.301  1.000
+main pool forgotten   J 3-6  common  892      brake - value -0.802 -0.874 -0.721  1.000
+main pool forgotten   J 3-6  common  892 brake - policy_off -0.468 -0.560 -0.366  1.000
+main pool forgotten  J 7-16 stratum  336      brake - value -0.670 -0.777 -0.555  1.000
+main pool forgotten  J 7-16 stratum  336 brake - policy_off -0.311 -0.412 -0.212  1.000
+main pool forgotten  J 7-16  common  888      brake - value -0.781 -0.854 -0.691  1.000
+main pool forgotten  J 7-16  common  888 brake - policy_off -0.351 -0.452 -0.257  1.000
+main  ten       all     all stratum 1316      brake - value -0.235 -0.265 -0.205  1.000
+main  ten       all     all stratum 1316 brake - policy_off -0.237 -0.264 -0.212  1.000
+main  ten       all   J 1-2 stratum  632      brake - value -0.276 -0.320 -0.233  1.000
+main  ten       all   J 1-2 stratum  632 brake - policy_off -0.272 -0.310 -0.232  1.000
+main  ten       all   J 1-2  common 1130      brake - value -0.241 -0.274 -0.207  1.000
+main  ten       all   J 1-2  common 1130 brake - policy_off -0.258 -0.289 -0.225  1.000
+main  ten       all   J 3-6 stratum  127      brake - value -0.306 -0.404 -0.208  1.000
+main  ten       all   J 3-6 stratum  127 brake - policy_off -0.287 -0.373 -0.199  1.000
+main  ten       all   J 3-6  common  821      brake - value -0.287 -0.363 -0.221  1.000
+main  ten       all   J 3-6  common  821 brake - policy_off -0.280 -0.357 -0.217  1.000
+main  ten       all  J 7-16 stratum  448      brake - value -0.156 -0.226 -0.089  1.000
+main  ten       all  J 7-16 stratum  448 brake - policy_off -0.183 -0.234 -0.134  1.000
+main  ten       all  J 7-16  common  838      brake - value -0.187 -0.250 -0.126  1.000
+main  ten       all  J 7-16  common  838 brake - policy_off -0.195 -0.243 -0.150  1.000
+main  ten    solved     all stratum 1286      brake - value -0.220 -0.250 -0.191  1.000
+main  ten    solved     all stratum 1286 brake - policy_off -0.229 -0.255 -0.203  1.000
+main  ten    solved   J 1-2 stratum  614      brake - value -0.254 -0.297 -0.212  1.000
+main  ten    solved   J 1-2 stratum  614 brake - policy_off -0.258 -0.297 -0.219  1.000
+main  ten    solved   J 1-2  common 1101      brake - value -0.226 -0.261 -0.194  1.000
+main  ten    solved   J 1-2  common 1101 brake - policy_off -0.248 -0.282 -0.217  1.000
+main  ten    solved   J 3-6 stratum  125      brake - value -0.303 -0.402 -0.210  1.000
+main  ten    solved   J 3-6 stratum  125 brake - policy_off -0.285 -0.372 -0.203  1.000
+main  ten    solved   J 3-6  common  798      brake - value -0.274 -0.352 -0.204  1.000
+main  ten    solved   J 3-6  common  798 brake - policy_off -0.275 -0.348 -0.207  1.000
+main  ten    solved  J 7-16 stratum  440      brake - value -0.143 -0.210 -0.080  1.000
+main  ten    solved  J 7-16 stratum  440 brake - policy_off -0.177 -0.224 -0.134  1.000
+main  ten    solved  J 7-16  common  816      brake - value -0.169 -0.233 -0.110  1.000
+main  ten    solved  J 7-16  common  816 brake - policy_off -0.187 -0.234 -0.144  1.000
+main  ten forgotten     all stratum   30      brake - value -0.528 -0.827 -0.244  1.000
+main  ten forgotten     all stratum   30 brake - policy_off -0.403 -0.691 -0.149  0.999
+main  ten forgotten   J 1-2  common   29      brake - value -0.565 -0.883 -0.230  1.000
+main  ten forgotten   J 1-2  common   29 brake - policy_off -0.429 -0.720 -0.142  0.998
+ t82 game       all     all stratum  782      brake - value  0.091  0.033  0.145  0.000
+ t82 game       all     all stratum  782 brake - policy_off -0.031 -0.079  0.016  0.898
+ t82 game       all   J 1-2 stratum  215      brake - value  0.136  0.051  0.220  0.000
+ t82 game       all   J 1-2 stratum  215 brake - policy_off -0.003 -0.076  0.072  0.529
+ t82 game       all   J 1-2  common  617      brake - value  0.131  0.056  0.203  0.000
+ t82 game       all   J 1-2  common  617 brake - policy_off -0.021 -0.082  0.041  0.750
+ t82 game       all   J 3-6 stratum   87      brake - value  0.000 -0.219  0.201  0.505
+ t82 game       all   J 3-6 stratum   87 brake - policy_off -0.026 -0.248  0.179  0.586
+ t82 game       all   J 3-6  common  523      brake - value  0.003 -0.217  0.202  0.484
+ t82 game       all   J 3-6  common  523 brake - policy_off -0.035 -0.247  0.156  0.644
+ t82 game       all  J 7-16 stratum  401      brake - value  0.035 -0.047  0.115  0.200
+ t82 game       all  J 7-16 stratum  401 brake - policy_off -0.045 -0.116  0.024  0.902
+ t82 game       all  J 7-16  common  619      brake - value  0.061 -0.014  0.133  0.053
+ t82 game       all  J 7-16  common  619 brake - policy_off -0.013 -0.082  0.053  0.663
+ t82 pool       all     all stratum 2995      brake - value -0.374 -0.400 -0.348  1.000
+ t82 pool       all     all stratum 2995 brake - policy_off -0.268 -0.293 -0.243  1.000
+ t82 pool       all   J 1-2 stratum 1486      brake - value -0.443 -0.478 -0.411  1.000
+ t82 pool       all   J 1-2 stratum 1486 brake - policy_off -0.342 -0.376 -0.310  1.000
+ t82 pool       all   J 1-2  common 2788      brake - value -0.374 -0.405 -0.342  1.000
+ t82 pool       all   J 1-2  common 2788 brake - policy_off -0.299 -0.328 -0.268  1.000
+ t82 pool       all   J 3-6 stratum  324      brake - value -0.467 -0.535 -0.399  1.000
+ t82 pool       all   J 3-6 stratum  324 brake - policy_off -0.313 -0.374 -0.252  1.000
+ t82 pool       all   J 3-6  common 2582      brake - value -0.470 -0.525 -0.415  1.000
+ t82 pool       all   J 3-6  common 2582 brake - policy_off -0.329 -0.383 -0.277  1.000
+ t82 pool       all  J 7-16 stratum 1059      brake - value -0.313 -0.386 -0.235  1.000
+ t82 pool       all  J 7-16 stratum 1059 brake - policy_off -0.220 -0.286 -0.156  1.000
+ t82 pool       all  J 7-16  common 2563      brake - value -0.421 -0.490 -0.350  1.000
+ t82 pool       all  J 7-16  common 2563 brake - policy_off -0.250 -0.316 -0.189  1.000
+ t82 pool    solved     all stratum 2000      brake - value -0.245 -0.278 -0.211  1.000
+ t82 pool    solved     all stratum 2000 brake - policy_off -0.231 -0.263 -0.198  1.000
+ t82 pool    solved   J 1-2 stratum  982      brake - value -0.277 -0.317 -0.236  1.000
+ t82 pool    solved   J 1-2 stratum  982 brake - policy_off -0.273 -0.312 -0.234  1.000
+ t82 pool    solved   J 1-2  common 1894      brake - value -0.233 -0.273 -0.199  1.000
+ t82 pool    solved   J 1-2  common 1894 brake - policy_off -0.241 -0.280 -0.206  1.000
+ t82 pool    solved   J 3-6 stratum  209      brake - value -0.290 -0.393 -0.192  1.000
+ t82 pool    solved   J 3-6 stratum  209 brake - policy_off -0.276 -0.377 -0.183  1.000
+ t82 pool    solved   J 3-6  common 1726      brake - value -0.299 -0.394 -0.211  1.000
+ t82 pool    solved   J 3-6  common 1726 brake - policy_off -0.289 -0.384 -0.203  1.000
+ t82 pool    solved  J 7-16 stratum  736      brake - value -0.235 -0.369 -0.105  1.000
+ t82 pool    solved  J 7-16 stratum  736 brake - policy_off -0.247 -0.370 -0.132  1.000
+ t82 pool    solved  J 7-16  common 1707      brake - value -0.316 -0.440 -0.206  1.000
+ t82 pool    solved  J 7-16  common 1707 brake - policy_off -0.272 -0.394 -0.168  1.000
+ t82 pool forgotten     all stratum  995      brake - value -0.636 -0.689 -0.581  1.000
+ t82 pool forgotten     all stratum  995 brake - policy_off -0.276 -0.333 -0.221  1.000
+ t82 pool forgotten   J 1-2 stratum  504      brake - value -0.717 -0.787 -0.644  1.000
+ t82 pool forgotten   J 1-2 stratum  504 brake - policy_off -0.384 -0.464 -0.306  1.000
+ t82 pool forgotten   J 1-2  common  894      brake - value -0.642 -0.716 -0.566  1.000
+ t82 pool forgotten   J 1-2  common  894 brake - policy_off -0.343 -0.421 -0.265  1.000
+ t82 pool forgotten   J 3-6 stratum  115      brake - value -0.802 -0.881 -0.714  1.000
+ t82 pool forgotten   J 3-6 stratum  115 brake - policy_off -0.321 -0.434 -0.212  1.000
+ t82 pool forgotten   J 3-6  common  856      brake - value -0.784 -0.846 -0.715  1.000
+ t82 pool forgotten   J 3-6  common  856 brake - policy_off -0.338 -0.437 -0.242  1.000
+ t82 pool forgotten  J 7-16 stratum  323      brake - value -0.581 -0.707 -0.444  1.000
+ t82 pool forgotten  J 7-16 stratum  323 brake - policy_off -0.176 -0.306 -0.053  0.996
+ t82 pool forgotten  J 7-16  common  856      brake - value -0.710 -0.801 -0.604  1.000
+ t82 pool forgotten  J 7-16  common  856 brake - policy_off -0.215 -0.339 -0.105  1.000
+ t82  ten       all     all stratum 1198      brake - value -0.192 -0.224 -0.161  1.000
+ t82  ten       all     all stratum 1198 brake - policy_off -0.175 -0.205 -0.148  1.000
+ t82  ten       all   J 1-2 stratum  537      brake - value -0.213 -0.259 -0.169  1.000
+ t82  ten       all   J 1-2 stratum  537 brake - policy_off -0.192 -0.232 -0.153  1.000
+ t82  ten       all   J 1-2  common 1032      brake - value -0.179 -0.213 -0.148  1.000
+ t82  ten       all   J 1-2  common 1032 brake - policy_off -0.187 -0.218 -0.156  1.000
+ t82  ten       all   J 3-6 stratum  121      brake - value -0.307 -0.408 -0.197  1.000
+ t82  ten       all   J 3-6 stratum  121 brake - policy_off -0.235 -0.323 -0.149  1.000
+ t82  ten       all   J 3-6  common  809      brake - value -0.278 -0.367 -0.193  1.000
+ t82  ten       all   J 3-6  common  809 brake - policy_off -0.266 -0.350 -0.193  1.000
+ t82  ten       all  J 7-16 stratum  432      brake - value -0.194 -0.267 -0.125  1.000
+ t82  ten       all  J 7-16 stratum  432 brake - policy_off -0.202 -0.274 -0.134  1.000
+ t82  ten       all  J 7-16  common  819      brake - value -0.225 -0.293 -0.159  1.000
+ t82  ten       all  J 7-16  common  819 brake - policy_off -0.198 -0.268 -0.131  1.000
+ t82  ten    solved     all stratum 1175      brake - value -0.176 -0.208 -0.145  1.000
+ t82  ten    solved     all stratum 1175 brake - policy_off -0.167 -0.194 -0.139  1.000
+ t82  ten    solved   J 1-2 stratum  524      brake - value -0.188 -0.230 -0.143  1.000
+ t82  ten    solved   J 1-2 stratum  524 brake - policy_off -0.175 -0.210 -0.135  1.000
+ t82  ten    solved   J 1-2  common 1009      brake - value -0.163 -0.197 -0.131  1.000
+ t82  ten    solved   J 1-2  common 1009 brake - policy_off -0.177 -0.207 -0.147  1.000
+ t82  ten    solved   J 3-6 stratum  120      brake - value -0.301 -0.411 -0.199  1.000
+ t82  ten    solved   J 3-6 stratum  120 brake - policy_off -0.236 -0.332 -0.149  1.000
+ t82  ten    solved   J 3-6  common  789      brake - value -0.262 -0.350 -0.177  1.000
+ t82  ten    solved   J 3-6  common  789 brake - policy_off -0.259 -0.344 -0.184  1.000
+ t82  ten    solved  J 7-16 stratum  425      brake - value -0.182 -0.256 -0.109  1.000
+ t82  ten    solved  J 7-16 stratum  425 brake - policy_off -0.198 -0.268 -0.129  1.000
+ t82  ten    solved  J 7-16  common  799      brake - value -0.208 -0.276 -0.144  1.000
+ t82  ten    solved  J 7-16  common  799 brake - policy_off -0.192 -0.262 -0.126  1.000

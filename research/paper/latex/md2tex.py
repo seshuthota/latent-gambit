@@ -17,7 +17,8 @@ CITE = {("Cruz", "2025"): "cruz2025", ("Gurnee", "2024"): "gurnee2024", ("Jenner
         ("Jiao", "2026"): "jiao2026", ("Karvonen", "2024"): "karvonen2024", ("Lad", "2025"): "lad2025",
         ("Lin", "2026"): "lin2026", ("Litman", "2026"): "litman2026", ("McGrath", "2022"): "mcgrath2022",
         ("McIlroy-Young", "2020"): "mcilroyyoung2020", ("Monroe", "2024"): "monroe2024",
-        ("Poupart", "2024"): "poupart2024", ("Ruoss", "2024"): "ruoss2024", ("Sandmann", "2025"): "sandmann2025"}
+        ("Poupart", "2024"): "poupart2024", ("Ruoss", "2024"): "ruoss2024", ("Sandmann", "2025"): "sandmann2025",
+        ("McDougall", "2023"): "mcdougall2023", ("Stolfo", "2024"): "stolfo2024"}
 NAME = r"([A-Z][\w-]+)(?: et al\.| & [A-Z]\w+)?"
 
 
@@ -122,7 +123,7 @@ def split_row(line):
 RL = ">{\\raggedright\\arraybackslash}"
 LAYOUT = {
     "1": ("\\footnotesize", "3pt", "@{}" + RL + "p{2.5cm}" + "c" * 6 + "@{}"),
-    "4": ("\\footnotesize", "4pt", "@{}" + RL + "p{3.3cm}" + "c" * 5 + "@{}"),
+    "4": ("\\footnotesize", "2pt", "@{}l" + "c" * 6 + "@{}"),
     "6": ("\\footnotesize", "5pt", "@{}l" + "c" * 5 + "@{}"),
     "7": ("\\footnotesize", "6pt", "@{}lcccc@{}"),
     "9": ("\\footnotesize", "3.5pt", "@{}l" + "c" * 7 + "@{}"),

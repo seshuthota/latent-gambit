@@ -1,0 +1,165 @@
+01:31:26 D8.1 lc0-original default: 1500 puzzles at [1, 2, 3, 4, 6, 8, 16]
+<UciProtocol (pid=2481009)>: stderr >> [1m[31m       _
+<UciProtocol (pid=2481009)>: stderr >> |   _ | |
+<UciProtocol (pid=2481009)>: stderr >> |_ |_ |_|[0m v0.33.0-dev+git.d8ce482 built Dec 10 2026
+<UciProtocol (pid=2481009)>: stderr >> Search algorithm: classic
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+<UciProtocol (pid=2481009)>: stderr >> Loading weights file from: /home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/lc0-original.pb
+<UciProtocol (pid=2481009)>: stderr >> CUDA Runtime version: 13.2.0
+<UciProtocol (pid=2481009)>: stderr >> Latest version of CUDA supported by the driver: 13.2.0
+<UciProtocol (pid=2481009)>: stderr >> Compiled with CUTLASS enabled
+<UciProtocol (pid=2481009)>: stderr >> GPU: NVIDIA GeForce RTX 5060 Laptop GPU
+<UciProtocol (pid=2481009)>: stderr >> GPU memory: 7.52704 Gb
+<UciProtocol (pid=2481009)>: stderr >> GPU clock frequency: 1785 MHz
+<UciProtocol (pid=2481009)>: stderr >> GPU compute capability: 12.0
+<UciProtocol (pid=2481009)>: stderr >> L2 cache capacity: 33554432
+01:31:37   d8_1_lc0-original_default.csv: 100 puzzles, 11s
+01:31:47   d8_1_lc0-original_default.csv: 200 puzzles, 21s
+01:31:57   d8_1_lc0-original_default.csv: 300 puzzles, 31s
+01:32:07   d8_1_lc0-original_default.csv: 400 puzzles, 41s
+01:32:18   d8_1_lc0-original_default.csv: 500 puzzles, 52s
+01:32:28   d8_1_lc0-original_default.csv: 600 puzzles, 62s
+01:32:38   d8_1_lc0-original_default.csv: 700 puzzles, 72s
+01:32:49   d8_1_lc0-original_default.csv: 800 puzzles, 83s
+01:33:00   d8_1_lc0-original_default.csv: 900 puzzles, 94s
+01:33:09   d8_1_lc0-original_default.csv: 1000 puzzles, 103s
+01:33:19   d8_1_lc0-original_default.csv: 1100 puzzles, 113s
+01:33:30   d8_1_lc0-original_default.csv: 1200 puzzles, 124s
+01:33:40   d8_1_lc0-original_default.csv: 1300 puzzles, 134s
+01:34:02   d8_1_lc0-original_default.csv: 1400 puzzles, 156s
+01:34:27   d8_1_lc0-original_default.csv: 1500 puzzles, 181s
+01:34:27 D8.1 lc0-original strict: 1500 puzzles at [1, 2, 3, 4, 6, 8, 16]
+<UciProtocol (pid=2657118)>: stderr >> [1m[31m       _
+<UciProtocol (pid=2657118)>: stderr >> |   _ | |
+<UciProtocol (pid=2657118)>: stderr >> |_ |_ |_|[0m v0.33.0-dev+git.d8ce482 built Dec 10 2026
+<UciProtocol (pid=2657118)>: stderr >> Search algorithm: classic
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+<UciProtocol (pid=2657118)>: stderr >> Loading weights file from: /home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/lc0-original.pb
+<UciProtocol (pid=2657118)>: stderr >> CUDA Runtime version: 13.2.0
+<UciProtocol (pid=2657118)>: stderr >> Latest version of CUDA supported by the driver: 13.2.0
+<UciProtocol (pid=2657118)>: stderr >> Compiled with CUTLASS enabled
+<UciProtocol (pid=2657118)>: stderr >> GPU: NVIDIA GeForce RTX 5060 Laptop GPU
+<UciProtocol (pid=2657118)>: stderr >> GPU memory: 7.52704 Gb
+<UciProtocol (pid=2657118)>: stderr >> GPU clock frequency: 1785 MHz
+<UciProtocol (pid=2657118)>: stderr >> GPU compute capability: 12.0
+<UciProtocol (pid=2657118)>: stderr >> L2 cache capacity: 33554432
+01:34:50   d8_1_lc0-original_strict.csv: 100 puzzles, 23s
+01:35:09   d8_1_lc0-original_strict.csv: 200 puzzles, 42s
+01:35:23   d8_1_lc0-original_strict.csv: 300 puzzles, 56s
+01:35:37   d8_1_lc0-original_strict.csv: 400 puzzles, 70s
+01:35:53   d8_1_lc0-original_strict.csv: 500 puzzles, 86s
+01:36:09   d8_1_lc0-original_strict.csv: 600 puzzles, 102s
+01:36:27   d8_1_lc0-original_strict.csv: 700 puzzles, 120s
+01:36:46   d8_1_lc0-original_strict.csv: 800 puzzles, 139s
+01:37:03   d8_1_lc0-original_strict.csv: 900 puzzles, 156s
+01:37:18   d8_1_lc0-original_strict.csv: 1000 puzzles, 171s
+01:37:34   d8_1_lc0-original_strict.csv: 1100 puzzles, 187s
+01:37:50   d8_1_lc0-original_strict.csv: 1200 puzzles, 203s
+01:38:05   d8_1_lc0-original_strict.csv: 1300 puzzles, 218s
+01:38:31   d8_1_lc0-original_strict.csv: 1400 puzzles, 244s
+01:38:47   d8_1_lc0-original_strict.csv: 1500 puzzles, 260s
+01:38:47 D8.1 t82-swa-7464000 default: 1500 puzzles at [1, 2, 3, 4, 6, 8, 16]
+<UciProtocol (pid=2837227)>: stderr >> [1m[31m       _
+<UciProtocol (pid=2837227)>: stderr >> |   _ | |
+<UciProtocol (pid=2837227)>: stderr >> |_ |_ |_|[0m v0.33.0-dev+git.d8ce482 built Dec 10 2026
+<UciProtocol (pid=2837227)>: stderr >> Search algorithm: classic
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+<UciProtocol (pid=2837227)>: stderr >> Loading weights file from: /home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/768x15x24h-t82-swa-7464000.pb.gz
+<UciProtocol (pid=2837227)>: stderr >> CUDA Runtime version: 13.2.0
+<UciProtocol (pid=2837227)>: stderr >> Latest version of CUDA supported by the driver: 13.2.0
+<UciProtocol (pid=2837227)>: stderr >> Compiled with CUTLASS enabled
+<UciProtocol (pid=2837227)>: stderr >> GPU: NVIDIA GeForce RTX 5060 Laptop GPU
+<UciProtocol (pid=2837227)>: stderr >> GPU memory: 7.52704 Gb
+<UciProtocol (pid=2837227)>: stderr >> GPU clock frequency: 1785 MHz
+<UciProtocol (pid=2837227)>: stderr >> GPU compute capability: 12.0
+<UciProtocol (pid=2837227)>: stderr >> L2 cache capacity: 33554432
+01:39:06   d8_1_t82-swa-7464000_default.csv: 100 puzzles, 19s
+01:39:23   d8_1_t82-swa-7464000_default.csv: 200 puzzles, 36s
+01:39:40   d8_1_t82-swa-7464000_default.csv: 300 puzzles, 53s
+01:39:57   d8_1_t82-swa-7464000_default.csv: 400 puzzles, 69s
+01:40:14   d8_1_t82-swa-7464000_default.csv: 500 puzzles, 86s
+01:40:31   d8_1_t82-swa-7464000_default.csv: 600 puzzles, 103s
+01:40:47   d8_1_t82-swa-7464000_default.csv: 700 puzzles, 119s
+01:41:04   d8_1_t82-swa-7464000_default.csv: 800 puzzles, 136s
+01:41:20   d8_1_t82-swa-7464000_default.csv: 900 puzzles, 153s
+01:41:36   d8_1_t82-swa-7464000_default.csv: 1000 puzzles, 168s
+01:41:51   d8_1_t82-swa-7464000_default.csv: 1100 puzzles, 183s
+01:42:08   d8_1_t82-swa-7464000_default.csv: 1200 puzzles, 200s
+01:42:22   d8_1_t82-swa-7464000_default.csv: 1300 puzzles, 215s
+01:42:39   d8_1_t82-swa-7464000_default.csv: 1400 puzzles, 231s
+01:42:55   d8_1_t82-swa-7464000_default.csv: 1500 puzzles, 247s
+01:42:55 D8.1 t82-swa-7464000 strict: 1500 puzzles at [1, 2, 3, 4, 6, 8, 16]
+<UciProtocol (pid=3016410)>: stderr >> [1m[31m       _
+<UciProtocol (pid=3016410)>: stderr >> |   _ | |
+<UciProtocol (pid=3016410)>: stderr >> |_ |_ |_|[0m v0.33.0-dev+git.d8ce482 built Dec 10 2026
+<UciProtocol (pid=3016410)>: stderr >> Search algorithm: classic
+Exception parsing option min
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'g'
+Exception parsing option max
+Traceback (most recent call last):
+  File "/home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/.venv/lib/python3.12/site-packages/chess/engine.py", line 1347, in parse_min_max_value
+    return int(number) if number else None
+           ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '_batch=64'
+<UciProtocol (pid=3016410)>: stderr >> Loading weights file from: /home/curious/Documents/hermes-projects/latent-gambit/leela-logit-lens/768x15x24h-t82-swa-7464000.pb.gz
+<UciProtocol (pid=3016410)>: stderr >> CUDA Runtime version: 13.2.0
+<UciProtocol (pid=3016410)>: stderr >> Latest version of CUDA supported by the driver: 13.2.0
+<UciProtocol (pid=3016410)>: stderr >> Compiled with CUTLASS enabled
+<UciProtocol (pid=3016410)>: stderr >> GPU: NVIDIA GeForce RTX 5060 Laptop GPU
+<UciProtocol (pid=3016410)>: stderr >> GPU memory: 7.52704 Gb
+<UciProtocol (pid=3016410)>: stderr >> GPU clock frequency: 1785 MHz
+<UciProtocol (pid=3016410)>: stderr >> GPU compute capability: 12.0
+<UciProtocol (pid=3016410)>: stderr >> L2 cache capacity: 33554432
+01:43:14   d8_1_t82-swa-7464000_strict.csv: 100 puzzles, 19s
+01:43:30   d8_1_t82-swa-7464000_strict.csv: 200 puzzles, 34s
+01:43:45   d8_1_t82-swa-7464000_strict.csv: 300 puzzles, 50s
+01:44:00   d8_1_t82-swa-7464000_strict.csv: 400 puzzles, 65s
+01:44:16   d8_1_t82-swa-7464000_strict.csv: 500 puzzles, 81s
+01:44:31   d8_1_t82-swa-7464000_strict.csv: 600 puzzles, 96s
+01:44:46   d8_1_t82-swa-7464000_strict.csv: 700 puzzles, 111s
+01:45:03   d8_1_t82-swa-7464000_strict.csv: 800 puzzles, 128s
+01:45:19   d8_1_t82-swa-7464000_strict.csv: 900 puzzles, 144s
+01:45:34   d8_1_t82-swa-7464000_strict.csv: 1000 puzzles, 158s
+01:45:49   d8_1_t82-swa-7464000_strict.csv: 1100 puzzles, 174s
+01:46:06   d8_1_t82-swa-7464000_strict.csv: 1200 puzzles, 191s
+01:46:21   d8_1_t82-swa-7464000_strict.csv: 1300 puzzles, 206s
+01:46:38   d8_1_t82-swa-7464000_strict.csv: 1400 puzzles, 223s
+01:46:54   d8_1_t82-swa-7464000_strict.csv: 1500 puzzles, 239s
+01:46:55 done

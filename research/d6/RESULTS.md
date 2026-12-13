@@ -120,6 +120,10 @@ squeeze out the small fresh deficit against V_5 on the t1 nets, but the point of
 
 ## D6.3 — D6.1 and D6.2 on Sandmann et al.'s exact network, `768x15x24h-t82-swa-7464000` (2026-12-09)
 
+> **Correction (2026-12-15).** Sandmann et al. analysed `lc0-original` (their §2.1 and released code; see
+> `paper/AUDIT_LOG.md` §0). `t82-swa-7464000` is their Elo anchor. The results below are unchanged; only the
+> description of the network is wrong.
+
 **Why.** All of D1 ran on `lc0-original`, not on the network Sandmann et al. used. This section repeats the depth
 split and the gate on their network.
 - Script `run_d6_3.py`, log `logs/d6_3.log`.

@@ -74,5 +74,16 @@ Sandmann et al.'s subtitle.
 
 ## Housekeeping
 
-- `d6/RESULTS.md:121` (the D6.3 heading) still calls t82-swa "Sandmann et al.'s exact network", left over from
-  v0.4. The paper is correct (AUDIT_LOG §0). The results note could get a one-line correction.
+- Done in v1.8: `d6/RESULTS.md` (the D6.3 heading) now carries a correction note.
+
+## Done in v1.8 (freeze lifted for these two runs only)
+
+- MCTS accounting rerun with exact node counts (D8.1). Gate vs 6-node MCTS in full games remains open.
+- A puzzle set not selected by the network: the existing 10k set (D8.2/D8.3). A fresh rating-stratified Lichess
+  sample is still open, if the 10k set's origin is questioned.
+
+## Still open from the v1.7 internal reviews (`REVIEW_SYNTHESIS_v1.7.md`)
+
+- Fine-tuning with unit weights (no 2× sacrifice weighting), and a non-puzzle tactical-data control.
+- Mean or resample ablation on Mish networks (zeroing is not a rest state there).
+- Q-based final-move selection in MCTS.

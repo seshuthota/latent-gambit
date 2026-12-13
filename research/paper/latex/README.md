@@ -20,5 +20,5 @@ rebuild; do not edit `body.tex` by hand.
   (`LICENSE-tmlr-style`).
 - Figures are read from `../figs/` (built by `../make_figs.py`).
 
-Conversion check: every number in the Markdown body (1,697 tokens, excluding cross-reference numbers) appears in
+Conversion check: every number in the Markdown body (553 unique tokens; DOI and arXiv identifiers are in `references.bib`) appears in
 `body.tex`, and the PDFs contain no unresolved references.

@@ -1,6 +1,6 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Submission draft v1.7, 2026-12-14. Not for distribution."
+date: "Submission draft v1.8, 2026-12-15. Not for distribution."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
@@ -13,16 +13,18 @@ Leela Chess Zero's transformer policy networks often rank the correct tactical m
 and drop it at the output; Sandmann et al. attribute these forgotten puzzles to learned safety priors, without
 locating them or measuring when they help. In the network Sandmann et al. analysed, 30 of 1,024
 last-layer feed-forward units, holding 40% of the positive attribution, implement most of the override: zeroing
-them recovers 75% of held-out forgotten moves and breaks none of 1,891 held-out solved puzzles; these units act almost entirely on the
-target square of the network's own forcing move. Five other Lc0 networks have a functionally equivalent brake, built
+them recovers 75% of held-out forgotten moves, against 2% for 30 random units, and these units act almost entirely
+on the target square of the network's own forcing move. Five other Lc0 networks have a functionally similar brake, built
 from different units (64–77% recovered). The brake is a game-statistics prior. On engine-game sacrifices it
-flags failures at AUC 0.96 when 1–2 plies refute them and 0.77 when deep search is needed (value head:
-0.73 and 0.60), but it is at chance on hard puzzles, which are selected for sacrifices that look unsound yet work.
+flags failures at AUC 0.96 when Stockfish settles them at depth 1–2 and 0.77 when deep search is needed (value
+head: 0.73 and 0.60). On puzzles it is much weaker than the value head (0.68 vs 0.92 on a puzzle set no network
+selected) and points the wrong way on the puzzles the network itself forgets (0.29).
 The moves it suppresses are moves humans rarely play; fine-tuning with 10% puzzle data raises the brake units'
 puzzle AUC from 0.52 to 0.93; and in a from-scratch run a diffuse veto forms before any look-ahead is detectable.
-A 1-ply confidence-gated value check (at most 6 forward passes) uses the value head where the brake is blind.
+A 1-ply confidence-gated value check (at most 6 forward passes) uses the value head where the brake is weak.
 Without retuning it raises full-solution accuracy by 5–11 points on a 10k-puzzle benchmark and 12–31 points on
-fresh hard puzzles across six networks, solves 95.6% of fresh hard puzzles against 86.7% for 6-node MCTS (main network), and
+fresh hard puzzles enriched for the main network's own failures across six networks, solves 95.6% of them against
+83.6% for Lc0's MCTS with the same six network evaluations (main network), and
 beats the plain policy by +97 Elo (main network) and +70 Elo (t82-swa) over 400 games each.
 
 ---
@@ -43,25 +45,27 @@ one network, and where it comes from.
 We answer these questions with causal interventions on six Lc0 networks, engine-labelled sacrifices from games
 and puzzles, fine-tuning, a from-scratch training run, and games played with and without search. The override
 turns out to be a small set of last-layer units, which we call the *brake*. It encodes how sacrifices fail in
-real games, it is useful there, and it is blind on puzzles, which are selected precisely for the sacrifices it
-vetoes. The value head is accurate exactly where the brake is blind, and a gate that consults it only when it is
+real games and is useful there. On puzzles it is weak, and on the puzzles the network forgets, which were
+selected by its own failures, it points the wrong way. The value head is accurate where the brake is weak, and a gate that consults it only when it is
 confident fixes most forgotten puzzles.
 
 We make five contributions. Contributions 1–3 establish the mechanism.
-Contribution 4 explains where it comes from, with fine-tuning as the main evidence. Contribution 5 shows that the
+Contribution 4 asks where it comes from: fine-tuning shows that the training distribution sets its calibration,
+and one from-scratch run adds exploratory evidence. Contribution 5 shows that the
 failure can be fixed without removing the prior.
 
 1. **Localisation (Section 4).** In the main network, the one Sandmann et al. analysed, 30 last-layer feed-forward units implement most of the
    override. They fire on the target square of the network's own forcing move, push down that move almost
    exclusively, and write to the same token as the look-ahead signal while barely interacting with the two
    look-ahead heads we tested.
-2. **Functional equivalence across networks (Section 5).** Five other Lc0 networks have a brake with the same
+2. **Functional similarity across networks (Section 5).** Five other Lc0 networks have a brake with a similar
    causal signature, built from different units and varying in strength and concentration. The drivers, and the
    brake's near-independence from the network's own two look-ahead relay heads, replicate on a second network
    under an identical protocol.
-3. **What the prior encodes (Section 6).** The brake is a game-statistics prior, not a soundness oracle. It is
-   highly accurate on game sacrifices that fail quickly, weaker on those that need deep search, and at chance on
-   puzzles at every search depth.
+3. **What the prior encodes (Section 6).** The brake is a game-statistics prior, not a soundness oracle. On
+   engine-game sacrifices it flags failures well, best when they fail quickly, and on the main network better
+   than the value head and the rest of the policy. On puzzles it is much weaker than the value head, even on a set
+   no network selected, and on the puzzles the network itself forgets it points the wrong way.
 4. **Where it comes from (Section 7).** A little puzzle data in fine-tuning recalibrates the brake's output, and
    the moves it suppresses are moves humans rarely play. In a from-scratch run (one run; exploratory) a diffuse
    veto forms before look-ahead, and the brake localises as look-ahead appears.
@@ -92,7 +96,10 @@ the location explains why that works here. The last feed-forward layer writes al
 
 **Suppression neurons.** Gurnee et al. (2024) describe late-layer suppression neurons in GPT-2 and neurons that
 recur across training seeds. Lad et al. (2025) describe a final "residual sharpening" stage of inference in which
-irrelevant features are suppressed to finalise the output. The brake is a suppression-like unit set whose *function*, not its units, recurs across networks.
+irrelevant features are suppressed to finalise the output. McDougall et al. (2023) describe an attention head that
+suppresses tokens earlier layers predict, and Stolfo et al. (2024) find token-frequency neurons that push the
+output toward or away from the unigram distribution, a frequency prior written in the last layers. The brake is a
+suppression-like unit set of this kind in a chess policy, whose *function*, not its units, recurs across networks.
 
 **Training dynamics.** McGrath et al. (2022) probed when human chess concepts appear during AlphaZero's
 training. Our fine-tuning experiment is a causal complement for one circuit, and our checkpoint study orders that
@@ -109,7 +116,8 @@ output can understate what a network computes.
 Stockfish action values, state values and behavioural cloning, and showed that strong play is possible without
 explicit search. Our gate is narrower. It consults the value head only over
 the policy's top five moves and acts only when the value margin is large, which keeps most ordinary moves
-unchanged. We know of no prior work on such a margin-gated 1-ply check as a fix for forgotten tactics.
+unchanged. A one-step look-ahead with a value function is a classical policy-improvement step; what we add is a
+margin over the policy's top five as a targeted fix for forgotten tactics.
 
 ## 3. Setup and definitions
 
@@ -151,6 +159,12 @@ outputs. For a puzzle with correct first move T:
 - **Fresh**: 5,000 puzzles drawn from the hard pool (seed 5), excluding the 10k set and the 10,000 hard-pool
   puzzles of the disagreement analysis on which the gate threshold was chosen (Section 8); median rating 1,527.
   Fresh is disjoint from the 10k set but not from the 12k sample: 1,800 Fresh puzzles are also in the 12k sample.
+
+Sandmann et al.'s forgotten and solved sets were labelled by the main network's own output. The hard pool, and
+with it Fresh, therefore over-represents the main network's failures: 1,332 Fresh puzzles (27%) come from the
+forgotten set, and the main network's plain policy solves none of them and all 3,668 of the rest. The 10k set,
+which no Lc0 network selected (53 of its puzzles are in the forgotten set), is the unselected benchmark, and we
+report both.
 - **Fresh-1,500**: 1,500 Fresh puzzles drawn at random (seed 0), used where Lc0's engine is run (Sections 5
   and 8). The engine runs of Section 8 also cover the whole 10k set at one node and, with search, every 10k
   puzzle that the original, brake-off or random-control variant of the network fails at one node.
@@ -164,7 +178,8 @@ Puzzles are always presented with their real game history, as Lc0 expects.
 size. The gate's cost is measured on 3,000 positions. Section 6 also uses Lichess human-game positions.
 
 **Brake and value scores.** For a candidate move, the *brake score* is log p(move | brake off) − log p(move |
-brake on): how much the brake suppresses it. The value head outputs win, draw and loss probabilities for the side
+brake on): how much the brake suppresses it. In Sections 6 and 7 the brake is released only at the move's target
+square, so the score isolates its effect on that move. The value head outputs win, draw and loss probabilities for the side
 to move. For a move m, let q_after(m) = W − L of the position after m, which is from the opponent's side. We write
 q(m) = −q_after(m) for the mover's expected outcome after m; the gate (Section 8) compares q across moves. For
 AUCs, the *value failure score* of a move is −q(m) = q_after(m), so a higher score means a worse move for the
@@ -189,14 +204,16 @@ Intervals are 95% bootstrap intervals. Paired solve rates use exact McNemar test
 logit(T) − logit(Q) on group A's selection half. Attribution patching predicts real single-unit ablations almost
 exactly (r = 0.998). The top 30 units hold 40% of the positive attribution. Zeroing them recovers 75% of held-out
 group A and 45% of group B, which was never used for selection. Thirty random units recover about 2%. The top 30
-break none of the 1,891 held-out solved puzzles in group C (one-sided 95% upper bound 0.16%) and change the top move in 6% of 1,500 held-out CCRL positions. The
+break none of the 1,891 held-out solved puzzles in group C (one-sided 95% upper bound 0.16%) and change the top move
+in 6% of 1,500 held-out CCRL positions. Group C is a weak control, since T is already the network's top move there
+and removing a suppressor can only help it. The
 effect is graded rather than all-or-nothing: 53% of group A is recovered with the top 10 units and 89% with the
 top 100 (Fig. 1). A first-order decomposition of Sandmann et al.'s steering vector concentrates on the same
 units: seven of its ten largest mediating units are among the top ten brake units, and the steering mostly
 silences them.
 
 The brake is usually right in normal play. Switching it off raises full-solution solving on the 10k set from
-88.6% to 91.4% (top 30). But on 6,000 CCRL positions the moves that change are on average 44 cp worse by
+88.6% to 91.4% (top 30: 334 puzzles gained, 53 lost; 30 random units: 34 gained, 61 lost). But on 6,000 CCRL positions the moves that change are on average 44 cp worse by
 Stockfish, and worse by at least 100 cp about five times as often as they are better (17.4% vs 3.2%).
 
 ![Fig. 1. Switching off the top-k brake units of the main network vs k random units. Left: share of forgotten puzzles recovered, on the held-out half of group A (solid) and on group B, which was never used for selection (dashed); grey, random units, group A. Right: share of normal-play top moves changed. The dotted line marks Sandmann et al.'s steering vector.](figs/f1_topk.png)
@@ -214,14 +231,15 @@ threats.
 logit gain for T. The effect is move-specific: T gains +1.10, other moves to the same square +0.32, and all other
 moves +0.04.
 
-**Its input is a sacrifice detector.** About ten FFN13 units at the target square drive the brake. Zeroing them
-flips 26.5% of group A and 0.1% of group C. They respond to a rook or queen landing with a capture or check on a
+**Its input is a sacrifice detector.** About ten FFN13 units at the target square drive the brake. Replacing them by
+their mean activation at the target square makes T outscore Q in 26.5% of held-out group A (30 random units: 6.4%)
+and reverses the gap in 0.1% of group C. They respond to a rook or queen landing with a capture or check on a
 square the opponent controls and the mover does not defend.
 
 **Look-ahead writes to the same token, largely independently of the brake in the two heads we tested.** Two attention heads (L12H12 and L13H3) carry
 information from the third move's target square to the first, the look-ahead relay of Jenner et al. Cutting that
-attention entry in both heads lowers the logit gap by 1.04 (a control cut of another key: 0.14) but changes brake
-activation at t1 by only −2.4%. Holding the brake fixed removes only about 8% of the look-ahead effect. Choosing
+attention entry in both heads lowers the logit gap by 1.04 (a control cut of another key: 0.14) but holding the brake fixed removes only about 8% of
+the look-ahead effect. The cut also changes summed brake activation at t1 by only −2.4%, a rougher measure. Choosing
 relay heads afresh on a selection half picks the same two heads and reproduces the 8%. Look-ahead and the brake
 thus act on the same token through largely separate pathways. We did not test other look-ahead pathways, so the
 independence claim covers these two heads only. Appendix B gives further mechanism: why particular puzzles are
@@ -239,17 +257,19 @@ results on the held-out half; normal play on 2,000 CCRL positions.*
 | | lc0-original | BT3 | T3 | T1-512 | T1-256 | t82-swa |
 |---|---|---|---|---|---|---|
 | FFN activation | sq. ReLU | Mish | Mish | sq. ReLU | sq. ReLU | Mish |
+| penultimate-readout first-move solve (12k) | 67% | 79% | 79% | 69% | 24% | 19% |
 | A1 held-out n | 699 | 107 | 207 | 455 | 218 | 89 |
 | top-30 off: A1 recovered | 72% | 72% | 77% | 75% | 71% | 64% |
-| random 30 off (mean of 3 seeds) | 9% | 10% | 8% | 2% | 9% | 1–3% |
+| random 30 off (mean of 3 seeds) | 9% | 10% | 8% | 2% | 9% | 2% |
 | solved C1 broken by top 30 | 0.0% | 0.0% | 0.1% | 0.3% | 3.3% | 0.25% |
-| normal moves changed: top 30 (random 30) | 6.0% (5.2%) | 2.9% (3.2%) | 4.0% (2.8%) | 8.3% (4.0%) | 11.3% (5.9%) | 5.8% (3–5%) |
+| normal moves changed: top 30 (random 30) | 6.0% (5.2%) | 2.9% (3.2%) | 4.0% (2.8%) | 8.3% (4.0%) | 11.3% (5.9%) | 5.8% (4.1%) |
 | share of effect at t1 | 91% | 77% | 88% | 95% | 82% | 87% |
-| logit gain: T / same square / other moves | 1.08 / 0.32 / 0.03 | 0.65 / 0.56 / 0.01 | 0.78 / 0.30 / 0.14 | 1.32 / 0.89 / 0.16 | 1.07 / 0.55 / 0.05 | 0.54 / 0.05 / 0.007 |
+| logit gain: T / same square / other moves | 1.08 / 0.32 / 0.03 | 0.65 / 0.55 / 0.01 | 0.78 / 0.30 / 0.14 | 1.32 / 0.89 / 0.16 | 1.07 / 0.55 / 0.05 | 0.54 / 0.05 / 0.007 |
 | activation z: capture / quiet targets | 0.79 / 0.04 | 0.21 / −0.03 | 0.31 / 0.03 | 1.00 / 0.09 | 1.31 / 0.04 | 0.35 / 0.00 |
 
 *Notes.* T1-256 has 10 blocks. The A1 held-out sets for BT3 and t82-swa are small, so their recovery rates are
-approximate. The random-30 baseline for lc0-original (9%) is higher than the 2% of Section 4 because the
+approximate. The penultimate readout is much weaker on T1-256 and t82-swa, so their A1 sets are smaller and
+selected differently, and recovery rates are not strictly comparable across networks. The random-30 baseline for lc0-original (9%) is higher than the 2% of Section 4 because the
 population differs (first-move A1 on the 12k sample vs Sandmann et al.'s full-solution group A) and because the
 A1 baseline varies strongly across random draws (4–18% over three seeds).
 
@@ -286,8 +306,11 @@ peaked activations that favour concentration in few units, while the smooth Mish
 function across more of them. Table 1 does not settle this. The Mish networks BT3 and T3 recover
 72% and 77% with 30 units, as many as the squared-ReLU networks, though their top-30 attribution shares (0.37)
 lie at the low end of the squared-ReLU range (0.37–0.45). The networks also differ in lineage and training
-length, so we offer the activation function as a hypothesis only. Random units never help, and at k = 200 they
-break 150 (main) and 117 (t82-swa) solved puzzles.
+length, so we offer the activation function as a hypothesis only. Zeroing is also not the same intervention in
+both families: zero is a squared-ReLU unit's rest state but not a Mish unit's. On t82-swa, zeroing all 1,024 units
+recovers fewer A1 moves (44%) than zeroing the top 30 (64%). Random units ranked below 200 never help here, and at
+k = 200 they break 150 (main) and 117 (t82-swa) solved puzzles. Random units drawn from a wider pool can help a
+little (Section 8).
 
 Because Fresh overlaps the 12k sample (Section 3), 30 Fresh-1,500 puzzles were in the main network's A1 selection
 half, and 22 of them are among the 239 fixed at k = 30. Excluding them, the top-30 gain is +14.8 points (217
@@ -320,8 +343,10 @@ t82-swa are small (89 forgotten moves, 83 with a usable third move).
 10k puzzles. The two definitions overlap heavily: 81% (main) and 70% (t82-swa) of full-solution forgotten puzzles
 are also first-move forgotten. Zeroing the brake restores the whole solution line in 49% of full-solution
 forgotten puzzles on the main network (n = 306; random 30 units 4–5%) and 28% on t82-swa (n = 53; random 4–9%).
-It breaks 0.6% of solved puzzles. These rates are lower than on the 12k sample because full-solution recovery
-also requires every later move to survive the edit.
+It breaks 0.6% of solved puzzles (random units 0.3–0.5%). These rates are lower than on the 12k sample mainly
+because the population differs: on the 10k set the brake restores the first move of only 52% of first-move
+forgotten puzzles on the main network (42% on t82-swa), and requiring the rest of the line costs only about 2
+points more (49%).
 
 ## 6. What the prior knows: game statistics, mostly fast refutations
 
@@ -330,45 +355,68 @@ every sacrifice candidate with Stockfish at depths 1 to 20. The *judgement depth
 shallowest depth from which Stockfish's works/fails verdict stays fixed through depth 16. Depth bins were fixed
 before looking at results. The labels are stable: our depth-16 labels agree with the reference labels on 94.7%
 of candidates (the rest is multi-threaded search nondeterminism), and the 6.1% of labels that flip at depth 20
-leave the AUCs nearly unchanged. Table 4 reports how well brake and value scores flag the sacrifices that fail.
+leave the AUCs nearly unchanged. Sacrifice candidates come from three sources: CCRL engine games; the 10k set,
+which no Lc0 network selected; and the hard pool, whose split into solved and forgotten puzzles was defined by the
+main network's own output (Section 3). On the 1,584 10k candidates the depth-16 labels agree with the reference
+labels on 93.1% and 6.3% flip at depth 20. Table 4 reports how well the brake score, the value score and the
+brake-free policy's own probability flag the sacrifices that fail.
 
 *Table 4. AUC for flagging sacrifices that fail (> 50 cp loss), among those the network takes seriously
-(p ≥ 5% with the brake off), with 95% bootstrap CIs. The n column gives candidates (failing) for the main network /
-t82-swa.*
+(p ≥ 5% with the brake off), with 95% bootstrap CIs, by judgement depth J (J 1–2: decided at depth 1–2; J 7–16: needs
+deep search). The n column gives candidates (failing) for the main network.
+The policy column scores a move by −log p(move | brake off), the brake-free policy.*
 
-| | n (fail) | main: brake | main: value | t82-swa: brake | t82-swa: value |
-|---|---|---|---|---|---|
-| games, J 1–2 (decided at depth 1–2) | 321 (217) / 215 (111) | **0.96** [0.94, 0.98] | 0.73 [0.67, 0.79] | **0.83** [0.78, 0.89] | 0.70 [0.62, 0.77] |
-| games, J 3–6 | 102 (29) / 87 (17) | 0.85 [0.76, 0.91] | 0.77 [0.65, 0.89] | 0.75 [0.57, 0.90] | 0.75 [0.57, 0.90] |
-| games, J 7–16 (needs deep search) | 484 (165) / 401 (113) | 0.77 [0.72, 0.81] | 0.60 [0.54, 0.65] | 0.66 [0.60, 0.72] | 0.62 [0.56, 0.69] |
-| games, all | 1,005 (454) / 782 (276) | 0.83 [0.81, 0.86] | 0.63 [0.59, 0.67] | 0.70 [0.66, 0.74] | 0.61 [0.57, 0.66] |
-| hard puzzles, all | 3,107 (573) / 2,995 (494) | 0.50 [0.47, 0.53] | **0.93** [0.92, 0.94] | 0.56 [0.53, 0.58] | **0.93** [0.92, 0.94] |
-| hard puzzles, by stratum | | 0.44–0.48 | 0.84–0.99 | 0.51–0.54 | 0.85–0.99 |
+| | n (fail) | main: brake | main: value | main: policy | t82-swa: brake | t82-swa: value |
+|---|---|---|---|---|---|---|
+| games, J 1–2 | 321 (217) | **0.96** [0.94, 0.98] | 0.73 [0.68, 0.79] | 0.84 | **0.83** [0.78, 0.89] | 0.70 |
+| games, J 3–6 | 102 (29) | 0.85 [0.77, 0.91] | 0.77 [0.64, 0.89] | 0.79 | 0.75 [0.56, 0.90] | 0.75 |
+| games, J 7–16 | 484 (165) | 0.77 [0.73, 0.81] | 0.60 [0.55, 0.65] | 0.70 | 0.66 [0.60, 0.72] | 0.62 |
+| games, all | 1,005 (454) | 0.83 [0.81, 0.86] | 0.63 [0.59, 0.67] | 0.73 | 0.70 [0.66, 0.74] | 0.61 |
+| 10k, J 1–2 | 632 (369) | 0.70 [0.65, 0.74] | 0.97 [0.96, 0.98] | 0.97 | 0.75 [0.70, 0.79] | 0.96 |
+| 10k, J 3–6 | 127 (60) | 0.65 [0.55, 0.75] | 0.96 [0.93, 0.99] | 0.94 | 0.66 [0.56, 0.76] | 0.97 |
+| 10k, J 7–16 | 448 (77) | 0.71 [0.65, 0.77] | 0.87 [0.82, 0.91] | 0.89 | 0.67 [0.60, 0.73] | 0.86 |
+| 10k, all | 1,316 (555) | 0.68 [0.65, 0.71] | **0.92** [0.90, 0.93] | 0.92 | 0.71 [0.68, 0.74] | **0.90** |
+| hard pool, all | 3,107 (573) | 0.50 [0.47, 0.52] | **0.93** [0.92, 0.94] | 0.89 | 0.56 [0.53, 0.58] | **0.93** |
+| pool, solved set | 2,032 (349) | 0.57 [0.53, 0.61] | 0.94 [0.92, 0.96] | 0.95 | 0.70 [0.66, 0.73] | 0.94 |
+| pool, forgotten set | 1,075 (224) | 0.29 [0.24, 0.33] | 0.91 [0.89, 0.93] | 0.65 | 0.26 [0.22, 0.31] | 0.90 |
 
-*Notes.* The depth strata exclude candidates whose depth-16 verdict disagrees with the reference label (J = 17 by
-our definition, so no verdict stabilises before depth 17). On the main network that is 98 game candidates (43
-failing) and 129 puzzle candidates (68 failing); on t82-swa, 79 (35) and 126 (64). The "all" rows include them.
-Every puzzle stratum lies below the pooled puzzle AUC because of composition. Shallow puzzles carry both higher
-brake scores and a four times higher failure rate than deep ones (23% vs 6% on the main network), so pooling
-pairs high-scoring shallow failures with low-scoring deep sound moves. The excluded J = 17 candidates (AUC 0.57)
-raise the pooled figure further.
+*Notes.* Candidates for t82-swa, in row order: games 215 (111) / 87 (17) / 401 (113) / 782 (276); 10k 537 (277) / 121 (54) / 432 (64) / 1,198 (443); hard pool 2,995 (494) / 2,000 (319) / 995 (175). The depth strata exclude candidates whose
+depth-16 verdict disagrees with the reference label (J = 17 by our definition, so no verdict stabilises before
+depth 17): on the main network 98 game candidates (43 failing) and 109 10k candidates (49); on t82-swa 79 (35) and
+108 (48). The "all" rows include them. The hard-pool rows split candidates by whether their puzzle comes from
+Sandmann et al.'s solved or forgotten set, both defined by the main network's own output. Fig. 3's intervals come
+from an earlier run with 1,000 resamples and differ from these in the second decimal.
 
-![Fig. 3. Brake (blue, with 95% bootstrap CI) and value-head (orange) AUC for flagging sacrifices that fail, by Stockfish judgement depth, main network. Left: sacrifices from engine games. Right: sacrifices from hard puzzles. 0.5 is chance; n gives candidates (failing) per stratum.](figs/f3_depth.png)
+![Fig. 3. Brake (blue, with 95% bootstrap CI) and value-head (orange) AUC for flagging sacrifices that fail, by Stockfish judgement depth, main network. Left: sacrifices from engine games. Right: sacrifices from the hard pool, which mixes puzzles the network solves and puzzles it forgets (Table 4 splits them). 0.5 is chance; n gives candidates (failing) per stratum.](figs/f3_depth.png)
 
 The brake encodes how game sacrifices fail, most of all how they fail quickly (Fig. 3). It is near-perfect on
-sacrifices refuted within one or two plies, and weaker but clearly above chance on those whose refutation needs
-depth 7 or more. Among sound game sacrifices it fires harder on those whose soundness only deep search reveals
+sacrifices that Stockfish settles at depth 1–2, and weaker but clearly above chance on those that need depth 7
+or more. Part of this gradient is composition, since shallow strata hold far more failures. Measured against a
+common reference, all sound game candidates, the three strata give 0.90, 0.82 and 0.80: the gradient persists
+but flattens. Among sound game sacrifices it fires harder on those whose soundness only deep search reveals
 (Spearman ρ = +0.27), which are exactly the ones a shallow look would condemn. It is not a soundness oracle.
 
-On games the brake is more informative than the value head in every depth stratum on the main network, although
-the two intervals overlap at J 3–6. On t82-swa
-it leads in the shallow and deep strata and ties in the middle one, with wide intervals. With t82-swa's looser
-candidate filter (p ≥ 2%), brake and value tie overall (0.66 vs 0.66). The advantage over the value head is
-therefore a main-network result, and a filter-dependent one on t82-swa.
+On the main network a paired bootstrap puts the brake above the value head on games by +0.20 [0.16, 0.25] AUC
+and above the brake-free policy by +0.10 [0.07, 0.13]. Both differences are significant at J 1–2 and J 7–16 but
+not at J 3–6 (102 candidates, 29 failing). On t82-swa the brake beats the value head (+0.09 [0.03, 0.15]) but not
+the brake-free policy (−0.03 [−0.08, 0.02]). With t82-swa's looser candidate filter (p ≥ 2%), brake and value tie
+overall (0.66 vs 0.66). The brake's advantage over the rest of the policy is therefore a main-network result.
 
-On puzzles the brake is at chance at every depth. Reweighting the puzzles to the games' mix of depth and label
-leaves it at 0.49, so its blindness on puzzles is not explained by how deep their refutations are. The value
-head, which evaluates the position after the move, is right in this regime (0.84–0.99).
+Puzzles look different. On the 10k set, which no Lc0 network selected, the brake flags failing sacrifices at
+0.68 [0.65, 0.71] on the main network and 0.71 on t82-swa, with no depth gradient, while the value head reaches
+0.92 and 0.90 and the brake-free policy 0.92 and 0.89. The paired gap to the value head is −0.24 [−0.26, −0.20]
+on the main network. On the hard pool the main network's brake is at 0.50, but that figure mixes two populations
+that the network itself defined. On puzzles from Sandmann et al.'s solved set the brake reaches 0.57 [0.53, 0.61].
+On puzzles from their forgotten set it reaches 0.29 [0.24, 0.33], below chance: there it presses harder on the
+sacrifices that work. t82-swa, which did not define these sets, shows the same split (0.70 and 0.26). The
+forgotten set was selected for puzzles whose sound sacrifice the network suppresses, so part of its below-chance
+AUC is selection. The 10k figure is the unbiased one, and it is weak rather than null. The value head, which
+evaluates the position after the move, is accurate on every puzzle set (0.87–0.97 by stratum on the 10k set, 0.91
+on the forgotten-set puzzles).
+
+A failing sacrifice is not necessarily a losing one. On the main network 22% of failing game candidates, 25% on
+the 10k set and 32% in the hard pool still leave the mover at 0 cp or better after the move. The label measures
+the cost against the best move, which is what a policy should minimise.
 
 The game result is robust on the main network:
 - **Thresholds and labels.** It holds at 100 and 200 cp thresholds (0.84, 0.82) and on the depth-20 label (0.82).
@@ -376,11 +424,14 @@ The game result is robust on the main network:
 - **Human games.** On 1,204 sacrifice candidates from Lichess human games it reaches 0.85 [0.83, 0.87]. There,
   however, the brake-free policy reaches the same AUC, so in human play the brake is accurate but not uniquely
   informative.
-- **Other networks.** It replicates in T3 (games 0.78 vs value 0.70; puzzles 0.55 vs 0.94) and BT3 (0.75 vs 0.72;
-  0.43 vs 0.93).
+- **Other networks.** The game-versus-puzzle pattern replicates in T3 (games 0.78 vs value 0.69; hard pool 0.55
+  vs 0.94) and BT3 (0.75 vs 0.72; 0.43 vs 0.93). In both, however, the brake-free policy flags game failures about as
+  well as the brake (0.75 and 0.75), so outside the main network the brake largely duplicates information the rest
+  of the policy already carries, as on t82-swa.
 
-Puzzles are selected for sacrifices that resemble failing ones yet work, so a prior fitted to game statistics
-carries no information on them. Forgotten puzzles are what this prior produces outside its training distribution
+Puzzles are selected for sacrifices that work although they resemble ones that fail, so a prior fitted to game
+statistics carries little information on them, and on puzzles selected by the network's own failures it points
+the wrong way by construction. Forgotten puzzles are what this prior produces outside its training distribution
 when nothing arbitrates between it and the value head.
 
 ## 7. Where the prior comes from
@@ -405,8 +456,8 @@ likely the network finds the move without the brake, and Maia at ratings 1100, 1
 picture. Brake-forgotten moves are game-unusual rather than merely hard. On the main network, Maia-1500 plays
 them as its top choice 11% of the time. That is less often than it plays the solutions of puzzles the network
 fails for other reasons (16%), although those puzzles are rated about 250 points harder. Puzzle difficulty for
-solvers, who know a tactic exists, is only weakly tied to the brake: the raw correlation with rating disappears
-under the controls.
+solvers, who know a tactic exists, is only weakly tied to the brake: the raw correlation with rating largely disappears
+under the controls (−0.01 [−0.03, 0.01] on the main network, −0.04 [−0.06, −0.03] on t82-swa).
 
 The puzzle themes tell the same story. Themes were selected on one half of the puzzles, with odds ratios measured
 on the other. Brake-forgotten puzzles are enriched in sacrifices (6.3× main, 5.7× t82-swa), attraction (5.5×,
@@ -414,19 +465,26 @@ on the other. Brake-forgotten puzzles are enriched in sacrifices (6.3× main, 5.
 tactics (0.48×). Maia learned from human games and Lc0 from self-play, so "human-like" here means that both
 reflect the same statistics of which sacrifices work, not that Lc0 learned from people.
 
-**Fine-tuning recalibrates the brake's output.** We fine-tuned the main network for 2,000 steps (policy loss
-only, three seeds) on 20,000 positions of which a fraction f were puzzles and the rest CCRL positions (f = 1 uses
+**Fine-tuning recalibrates the brake's output.** We fine-tuned the main network for 2,000 steps (policy
+cross-entropy only, three seeds; puzzle targets that are sacrifice candidates by the Section 3 definition were
+weighted 2×) on 20,000 positions of which a fraction f were puzzles and the rest CCRL positions (f = 1 uses
 all 14,000 training puzzles). We track the 30 brake units of the A1 ranking (Section 3) through every fine-tune.
 With f = 0.1 their output is recalibrated. Their AUC for unsound puzzle sacrifices rises from 0.52 to 0.93, and
 held-out puzzle solving from 0.70 to 0.91 (Fig. 4). These AUCs use all 3,383 puzzle and 1,424 game candidates,
-without Table 4's p ≥ 5% filter. Table 4's puzzle AUC of 0.50 uses that filter and the group-A ranking. Across
-both unit sets and both filters the base network's puzzle AUC lies between 0.48 and 0.54, at chance either way.
+without Table 4's p ≥ 5% filter. Table 4's hard-pool AUC of 0.50 uses that filter and the group-A ranking. Across
+both unit sets and both filters the base network's hard-pool AUC lies between 0.48 and 0.54. As in Table 4 this
+is a mixture: for the A1 units without the filter it is 0.63 on solved-set and 0.29 on forgotten-set puzzles.
 On 2,000 CCRL evaluation positions, f = 0.3 costs 6.5 cp per position against 4.5 cp for CCRL-only fine-tuning.
 Dropping normal data entirely (f = 1) costs 33 cp. Every fine-tune, the CCRL-only control included, changes
-29–36% of CCRL top moves and lowers the brake's game AUC from 0.83 to 0.69–0.76. Some of the game-side change is
-therefore the generic drift of fine-tuning rather than the puzzle data. Seeds agree within 0.02, and every
-solve-rate comparison is significant (exact McNemar, largest p = 4.9×10⁻⁶). The brake encodes "sacrifices like
-this usually fail" because that is true of the training data, and a small change in the data shifts it.
+29–37% of CCRL top moves and lowers the brake's game AUC from 0.83 to 0.68–0.76. Some of the game-side change is
+therefore the generic drift of fine-tuning rather than the puzzle data. With puzzle data, seeds agree within 0.02 (CCRL-only:
+within 0.04), and every solve-rate comparison is significant (exact McNemar, largest p = 4.9×10⁻⁶).
+
+The change is not confined to the brake. CCRL-only fine-tuning already raises the brake units' puzzle AUC to
+0.63–0.67, and with f = 0.1 the clean policy's puzzle AUC rises too (0.86 → 0.96). On puzzles from Sandmann et
+al.'s forgotten set the brake units move from 0.29 to 0.86. Fine-tuning therefore shows that the brake's
+calibration is set, and quickly reset, by the training distribution, together with the rest of the policy. It does
+not show where the prior first came from.
 
 ![Fig. 4. Fine-tuning the main network with a fraction f of puzzle positions (three seeds; line = mean). Panels: brake AUC for unsound sacrifices in engine games and in hard puzzles; first-move solve rate on 6,000 held-out puzzles; normal-play cost in centipawns per CCRL position against the unfine-tuned network (dashed line = unfine-tuned value).](figs/f4_dose.png)
 
@@ -437,17 +495,20 @@ look-ahead along its 14 checkpoints, using two puzzle samples from Sandmann et a
 brake, and an emergence set for look-ahead. The emergence set holds 4,000 puzzles with a solution of at least
 four plies and distinct first and third target squares. The brake measurements, on the 12k sample, show three
 stages:
-- **No brake** at initialisation (#900015–#900105).
-- **A diffuse veto** (#900135–#900200). A top-30 unit set suppresses lens-correct moves (A1 recovery 0.24–0.44
+- **Weak or no brake** early in training (#900015–#900105, after 0.3–3.4M self-play games). The top 30 recover
+  0.04–0.15 of A1, above random from #900060 on (p < 0.001).
+- **A diffuse veto** (#900135–#900200). A top-30 unit set suppresses lens-correct moves (A1 recovery 0.12–0.44
   vs 0.01–0.04 random) and already separates unsound from sound game sacrifices from #900150 on (game AUC 0.64–0.72, after 0.49 at
   #900135), but its
   effect is not concentrated on the target square (enrichment 1.0–1.1).
 - **A localised, sacrifice-selective brake.** Localisation begins at #900225 (enrichment 1.5) and jumps to 3.3 at
-  #900255, together with a dip in solving, the over-braking dip.
+  #900255, together with a dip in solving, the over-braking dip. The localised brake is causally weaker than the
+  diffuse veto: the top 30 recover only 0.11–0.21 of A1, against 64–77% in mature networks.
 
 Look-ahead was measured on the emergence set in two ways at every checkpoint (Table 6). The first is a linear probe for the
 third move's target square, in the style of Jenner et al., trained and tested on disjoint halves; we report the
-best layer against a 0.06 majority baseline. The second is the relay-head intervention of Section 5: cutting
+best layer, chosen on the test half, against a 0.06 majority baseline; the random-initialisation checkpoint
+already reaches 0.17, which is the practical floor. The second is the relay-head intervention of Section 5: cutting
 t1→t3 attention in each checkpoint's own relay heads, against cutting another key.
 
 *Table 6. Brake stage and look-ahead along the from-scratch run. Solve is first-move on the emergence set. Δgap is
@@ -455,7 +516,7 @@ the change in logit(T) − logit(Q) on solved test-half puzzles (more negative =
 
 | checkpoint | brake stage | solve | look-ahead probe | relay cut Δgap | control cut Δgap |
 |---|---|---|---|---|---|
-| #900015–#900105 | none | 0.09–0.14 | 0.17–0.20 | 0.00 | 0.00 to 0.02 |
+| #900015–#900105 | weak or none | 0.09–0.14 | 0.17–0.20 | 0.00 | 0.00 to 0.02 |
 | #900135–#900200 | diffuse veto | 0.16–0.35 | 0.18–0.23 | 0.00 | −0.01 to 0.04 |
 | #900225 | localisation begins | 0.135 | 0.225 | 0.00 | 0.03 |
 | #900255 | localised; over-braking dip | 0.118 | **0.459** | −0.01 | 0.01 |
@@ -484,14 +545,15 @@ propose forcing lines for it to veto. The run also shows that localisation does 
 the localised brake's game AUC falls to 0.49–0.57, below the diffuse veto's. All three trained references show
 both a strong probe and a strong relay effect.
 
-These conclusions rest on a single seed with checkpoints 15–50k steps apart, ending at a weak network (solve 0.37
+These conclusions rest on a single seed with checkpoints 15–64 network numbers apart (0.3–3.2M self-play games
+between consecutive checkpoints), ending at a weak network (solve 0.37
 on the emergence set, 0.40 on the 12k sample). Lc0 has published no second from-scratch run, and training one is
 beyond our compute. In a run started from a pretrained network (`test80`, Appendix D) the brake is present at
 every checkpoint.
 
 ## 8. A fix: a confidence-gated value check
 
-**Complementary blind spots.** In 50,000 positions (20,000 CCRL, 20,000 human-game and 10,000 hard-puzzle), the
+**Complementary strengths.** In 50,000 positions (20,000 CCRL, 20,000 human-game and 10,000 hard-puzzle), the
 policy's top move P and the value head's choice V among the policy's top five disagree in 25–37% of positions. In
 decided disagreements, V is right 49% of the time in engine games, 55% in human games and 97% in puzzles. V wins
 mainly when its move is a sacrifice (97% of decided cases) or a check (84%). Residual-stream probes for a
@@ -500,7 +562,8 @@ such internal signal (Appendix E).
 
 **The gate.** Play V instead of P only when q(V) − q(P) > 0.05. This is a 1-ply check: one policy pass plus up to
 five value evaluations of the positions after the policy's top five moves, at most six forward passes, with no
-tree. Here q is the mover's expected outcome defined in Section 3. The threshold was chosen on the main
+tree. Here q is the mover's expected outcome defined in Section 3. Positions after a mating or stalemating move are
+scored by the value head like any other; terminal positions are not special-cased. The threshold was chosen on the main
 network's selection half and applied unchanged to the other five networks (Table 7).
 Puzzles are scored on the full solution, so every move of the line must be right.
 
@@ -518,12 +581,19 @@ Puzzles are scored on the full solution, so every move of the line must be right
 
 *Notes.* Puzzles gained / lost by the gate relative to the policy (10k; fresh): lc0-original 813 / 81 and
 1,139 / 16; BT3 606 / 99 and 601 / 17; T3 740 / 85 and 807 / 13; T1-512 856 / 119 and 1,024 / 11; T1-256
-1,313 / 188 and 1,575 / 23; t82-swa 833 / 84 and 1,050 / 16.
+1,313 / 188 and 1,575 / 23; t82-swa 833 / 84 and 1,050 / 16. Fresh mixes 1,332 puzzles from Sandmann et al.'s
+forgotten set, on which the main network goes from 0% to 85.5%, with 3,668 from their solved set (100% → 99.6%);
+on the other five networks the gate gains 41–65 points on the forgotten part and 1.0–24.6 points on the solved
+part. On the 10k set the main network goes from 0% to 84.9% on the 53 forgotten-set puzzles and from 89.0% to 95.9%
+on the other 9,947.
 
-Every gain over the policy is significant (exact McNemar; largest p = 1.0×10⁻⁸⁹, BT3 on the 10k set). Full-solution and
-first-move gains agree within 0.3 points, so the policy's failure is a first-move failure. No network shows a
+Every gain over the policy is significant (exact McNemar; largest p = 1.0×10⁻⁸⁹, BT3 on the 10k set). On the fresh puzzles full-solution and
+first-move gains agree within 0.3 points, but that holds by construction: Sandmann et al.'s sets require the
+network to play every later move correctly. On the 10k set the full-solution gain exceeds the first-move gain by
+1.2–2.3 points, so the gate also repairs later moves. No network shows a
 statistically significant centipawn change in normal play: all six 95% intervals include zero. Always playing V
-gives the same puzzle gains but changes 35–40% of normal moves, at +0.7 to +4.5 cp. For reference, Sandmann et
+gives puzzle gains within 0.4 points of the gate's but changes 35–40% of normal moves, at +0.7 to +4.5 cp, a
+significant cost on three of the six networks. For reference, Sandmann et
 al.'s steering reaches 92.5% on the 10k set on the main network in our reproduction (519 puzzles gained and 129
 lost, as they report; 92.4 ± 0.2% in their cross-validated protocol) (Fig. 6).
 
@@ -546,19 +616,27 @@ move against one, so the fair comparison is with search at the same budget.
 
 **The gate against search at a matched budget.** We ran Lc0's own MCTS on Fresh-1,500, scoring the full solution (Table 9).
 On this subset the main network's policy solves 72.7%, against 73.4% on all 5,000 fresh puzzles. As in Section 5,
-a move counts as correct if it is the solution move or delivers mate.
+a move counts as correct if it is the solution move or delivers mate. Lc0's default batching (minibatches of
+32, prefetching, out-of-order evaluation) overshoots small node limits: a search limited to 6 nodes evaluated
+about 31 nodes on average (at most 84 on the main network and 230 on t82-swa). We therefore ran search with a
+minibatch of one, no prefetching and no out-of-order evaluation, which evaluates exactly the requested number of
+nodes.
 
-*Table 9. Full-solution solve rate on Fresh-1,500 (n = 1,500): plain policy, Lc0 MCTS at 2–16 nodes, and the gate,
-with 95% bootstrap CIs for MCTS 6 and the gate.*
+*Table 9. Full-solution solve rate on Fresh-1,500 (n = 1,500): plain policy, Lc0 MCTS at exactly 3–16 nodes, and
+the gate, with 95% bootstrap CIs for MCTS 6 and the gate.*
 
-| network | policy | MCTS 2 | MCTS 4 | MCTS 6 | MCTS 8 | MCTS 16 | gate (≤ 6 passes) |
+| network | policy | MCTS 3 | MCTS 4 | MCTS 6 | MCTS 8 | MCTS 16 | gate (≤ 6 passes) |
 |---|---|---|---|---|---|---|---|
-| lc0-original | 72.7% | 85.9% | 86.5% | 86.7% [84.9, 88.5] | 87.3% | 91.9% | **95.6%** [94.5, 96.6] |
-| t82-swa | 74.8% | 85.9% | 85.9% | 86.0% [84.1, 87.7] | 87.2% | 91.8% | **96.1%** [95.1, 97.0] |
+| lc0-original | 72.7% | 79.5% | 79.9% | 83.6% [81.7, 85.4] | 86.3% | 91.9% | **95.6%** [94.5, 96.6] |
+| t82-swa | 74.8% | 79.5% | 79.7% | 83.7% [81.7, 85.5] | 86.5% | 91.9% | **96.1%** [95.1, 97.0] |
 
-Against 6-node MCTS, the gate solves 145 puzzles that search misses and misses 11 that search solves on the main
-network (McNemar p ≈ 5×10⁻³¹), and 159 vs 8 on t82-swa (p ≈ 1×10⁻³⁷). It also beats 16-node MCTS: 71 vs 15 (p ≈
-7×10⁻¹⁰) and 78 vs 14 (p ≈ 6×10⁻¹²). Search spends its first nodes below the policy's favourite, the move the
+*Notes.* Search with one or two nodes plays the policy's top move and equals the policy column. With Lc0's default
+batching, nominal 2-, 6- and 16-node searches solve 85.9%, 86.7% and 91.9% on the main network (85.9%, 86.0% and
+91.8% on t82-swa), because they evaluate far more nodes than their limit.
+
+Against 6-node MCTS, the gate solves 188 puzzles that search misses and misses 8 that search solves on the main
+network (McNemar p ≈ 1×10⁻⁴⁵), and 193 vs 7 on t82-swa (p ≈ 3×10⁻⁴⁸). It also beats 16-node MCTS: 71 vs 15 (p ≈
+7×10⁻¹⁰) and 76 vs 13 (p ≈ 5×10⁻¹²). Search spends its first nodes below the policy's favourite, the move the
 brake left on top. The gate spends its passes on the value head's verdict for the moves the brake pushed down.
 
 **What search does with the brake.** Sandmann et al. show that, given enough search, the engine recovers
@@ -568,7 +646,8 @@ second FFN matrix. The edited network matches the hooked model to within 1.7×10
 We then ran the original and edited networks in Lc0 on Fresh-1,500 (Table 10).
 
 *Table 10. Full-solution solve rate on Fresh-1,500 of the original and brake-off networks in Lc0 (puzzles fixed /
-broken at one node; exact McNemar p at 256 nodes).*
+broken at one node; exact McNemar p at 256 nodes). Searches above one node use Lc0's default batching, so their
+node counts are nominal (Table 9).*
 
 | nodes | main: original → brake off | t82-swa: original → brake off |
 |---|---|---|
@@ -577,14 +656,15 @@ broken at one node; exact McNemar p at 256 nodes).*
 | 64 | 97.1 → 98.8% (+1.7) | 97.1 → 98.3% (+1.2) |
 | 256 | 99.1 → 99.5% (+0.4, p = 0.07) | 99.1 → 99.4% (+0.3, p = 0.22) |
 
-Search repairs the brake's damage quickly. The original networks solve every brake-forgotten puzzle of
+Zeroing 30 random units ranked below 100 changes the one-node solve rate by +3.1 points on the main network (51
+fixed, 5 broken) and −0.3 on t82-swa (5 / 9). Search repairs the brake's damage quickly. The original networks solve every brake-forgotten puzzle of
 Fresh-1,500 by 64 nodes (239 of 239 on the main network, 98 of 98 on t82-swa), and on the full 10k set 98.8%
 (334 of 338) and 99.5% (191 of 192). Brake-forgotten puzzles are easier for search than the networks' other
 failures. We also played brake-off against original networks (400 games, 200 colour-swapped starts; 200 games
 for the random control at 256 nodes; Table 11):
 
-*Table 11. Elo of the brake-off network against the original network [95% CI] at 1, 32 and 256 nodes, with a
-control that zeroes 30 random units.*
+*Table 11. Elo of the brake-off network against the original network [95% CI] at 1, 32 and 256 nodes (nominal,
+default batching), with a control that zeroes 30 random units.*
 
 | network | 1 node | 32 nodes | 256 nodes | random-30 control: 1 / 256 nodes |
 |---|---|---|---|---|
@@ -592,7 +672,7 @@ control that zeroes 30 random units.*
 | t82-swa | −10 [−32, +13] | +5 [−13, +23] | +9 [−4, +22] | +5 [−10, +21] / +3 [−10, +19] |
 
 At one node the point estimates are negative on both networks, consistent with the 44 cp cost of the moves the
-brake's removal changes (Section 4), though 400 games are too few to confirm an effect of about 15 Elo. No search
+brake's removal changes (Section 4; measured with the group-A units, which share 29 of 30 with these), though 400 games are too few to confirm an effect of about 15 Elo. Up to 7 games per setting reached the 200-ply limit and were adjudicated by Stockfish. No search
 setting shows a significant difference, and at 256 nodes the intervals span −16 to +22 Elo. The brake is thus
 mainly a property of the raw policy. Without search it may earn a little in play and it costs puzzles; with
 search it hardly matters. The gate is a fix for the policy, not for the engine.
@@ -604,6 +684,9 @@ search it hardly matters. The gate is a fix for the policy, not for the engine.
   puzzles are forgotten (Appendix B) on the main network only.
 - **Definitions.** Cross-network forgotten sets use first-move definitions. The full-solution check was run on two
   networks.
+- **Puzzle selection.** Sandmann et al.'s forgotten and solved sets, and so the hard pool and Fresh, were
+  labelled by the main network's own output. Results on Fresh and the hard pool are therefore enriched for that
+  network's failures; the 10k set is the unselected benchmark, and we report both.
 - **Engine labels.** "Works" is relative to Stockfish at depth 16 and 50 cp. Section 6 varies depth (1–20) and
   threshold (100, 200 cp), but the labels remain engine-relative.
 - **Small sets.** The held-out forgotten sets for BT3 and t82-swa have 107 and 89 moves.
@@ -613,7 +696,7 @@ search it hardly matters. The gate is a fix for the policy, not for the engine.
   over MCTS at a matched budget is measured on puzzles only: we did not play the gate against 6-node MCTS in full
   games, and we did not integrate the gate inside MCTS, for example as a correction to the search prior.
   Brake-removal matches go up to 256 nodes with 400 games per setting, which resolves only differences of about
-  ±15–20 Elo.
+  ±13–28 Elo. Tables 10 and 11 use Lc0's default batching, so their node counts above one are nominal.
 - **What the brake computes.** We locate the brake and measure when it is right, but we have not separated its
   response to how a move looks (a capture or check, an undefended destination square) from its response to what
   the move leads to. Controlled positions that vary these features independently are the natural next test.
@@ -624,8 +707,8 @@ search it hardly matters. The gate is a fix for the policy, not for the engine.
 
 **Capability present but unused.** On a forgotten puzzle the network already holds everything needed to solve
 it. The middle layers rank the solution first. Look-ahead representations of the line are present and causal.
-The value head prefers the solution in 97% of decided policy–value disagreements on puzzles. Two nodes of search
-add 13 points (72.7% → 85.9% on the main network). What fails is arbitration. The last layer applies a prior
+The value head prefers the solution in 97% of decided policy–value disagreements on puzzles. Six nodes of search
+add 11 points (72.7% → 83.6% on the main network). What fails is arbitration. The last layer applies a prior
 about which moves work in games, and nothing in a single forward pass asks whether this position is an exception.
 This sharpens Sandmann et al.'s observation that models may possess capabilities their outputs do not reflect
 (see also Jiao et al., 2026): we can name the component that overrules the computed tactic and measure when it is
@@ -638,8 +721,8 @@ at.
 **Conclusion.** The safety prior behind forgotten puzzles is a small, identifiable last-layer circuit. It is fired
 by the network's own sacrifice-like forcing moves, acts on that move's target square, and shares the token with
 look-ahead. Six Lc0 networks implement it, each with its own units. It encodes how sacrifices fail in real games,
-especially how they fail quickly, which makes it useful in games and blind on puzzles selected against it. The
-training distribution shapes it, and the value head covers its blind spot. "Learned priors override look-ahead" is less a
+especially how they fail quickly, which makes it useful in games, weak on puzzles and wrong on the puzzles the network
+forgets. The training distribution shapes it, and the value head covers where it fails. "Learned priors override look-ahead" is less a
 failure of the algorithm than a specialist working outside its domain without a referee. A one-line confidence
 gate supplies the referee, with no significant cost on engine-game positions and a clear gain in games.
 
@@ -655,18 +738,21 @@ gate supplies the referee, with no significant cost on engine-game positions and
 - Lad, V., Lee, J. H., Gurnee, W., and Tegmark, M. The remarkable robustness of LLMs: Stages of inference? In *Advances in Neural Information Processing Systems*, 2025. arXiv:2406.19384.
 - Lin, R., Jin, Z., Zhou, G., Ge, X., Shu, W., Wu, J., Wang, J., He, Z., Zhang, J., and Qiu, X. Tracing the thought of a grandmaster-level chess-playing transformer. arXiv:2604.10158, 2026.
 - Litman, D. Increasing skill level recruits deeper attention layers in a frozen chess transformer. arXiv:2609.23917, 2026.
+- McDougall, C., Conmy, A., Rushing, C., McGrath, T., and Nanda, N. Copy suppression: Comprehensively understanding an attention head. arXiv:2310.04625, 2023.
 - McGrath, T., Kapishnikov, A., Tomašev, N., Pearce, A., Wattenberg, M., Hassabis, D., Kim, B., Paquet, U., and Kramnik, V. Acquisition of chess knowledge in AlphaZero. *Proceedings of the National Academy of Sciences*, 119(47), 2022. doi:10.1073/pnas.2206625119.
 - McIlroy-Young, R., Sen, S., Kleinberg, J., and Anderson, A. Aligning superhuman AI with human behavior: Chess as a model system. In *Proceedings of the 26th ACM SIGKDD Conference on Knowledge Discovery and Data Mining*, 2020. doi:10.1145/3394486.3403219.
 - Monroe, D., and Chalmers, P. A. Mastering chess with a transformer model. arXiv:2409.12272, 2024.
 - Poupart, Y. Contrastive sparse autoencoders for interpreting planning of chess-playing agents. arXiv:2406.04028, 2024.
 - Ruoss, A., Delétang, G., Medapati, S., Grau-Moya, J., Wenliang, L. K., Catt, E., Reid, J., Lewis, C. A., Veness, J., and Genewein, T. Amortized planning with large-scale transformers: A case study on chess. In *Advances in Neural Information Processing Systems*, 2024. arXiv:2402.04494.
 - Sandmann, E., Lapuschkin, S., and Samek, W. The algorithm is not the behavior: Learned priors override look-ahead in a chess-playing neural network. arXiv:2508.21380 (v5), 2025.
+- Stolfo, A., Wu, B., Gurnee, W., Belinkov, Y., Song, X., Sachan, M., and Nanda, N. Confidence regulation neurons in language models. arXiv:2406.16254, 2024.
 
 ---
 
 ## Appendix A. Reproducibility map
 
-All code and results are under `research/` in the accompanying repository (Table A1).
+All code and results are under `research/` in the accompanying repository (Table A1). Some early results files
+(D1, D3) label the main network "T82"; this is `lc0-original`, not t82-swa.
 
 *Table A1. Map from paper sections to experiment ids, code and results files.*
 
@@ -678,13 +764,15 @@ All code and results are under `research/` in the accompanying repository (Table
 | 5 (Table 2) | D7.3 part K; any-mate rescoring | `d7/run_d7_3_batch.py`, `d7/brake_net.py`, `d7/analyze_d7_3_mate.py` | `d7/results/d7_3_ksweep_mate.csv` |
 | 5 (Table 3, definitions) | D6.5, D6.6 | `d6/run_d6_5_mech.py`, `d6/run_d6_6_fullpv.py` | `d6/RESULTS.md`, `d6/results/d6_5_*`, `d6_6_fullpv.csv` |
 | 5, App. C (universality) | D3 | `d3/` | `d3/RESULTS.md` |
-| 6 (Table 4, Fig. 3) | D1 Exp 31, D2.3, D6.1, D6.3a | `d1/run_exp31*.py`, `d2/`, `d6/run_d6_1.py`, `d6/analyze_d6_1.py`, `d6/run_d6_3.py` | `d6/results/d6_1_*`, `d6_3_strata.csv` |
+| 6 (Fig. 3) | D1 Exp 31, D2.3, D6.1, D6.3a | `d1/run_exp31*.py`, `d2/`, `d6/run_d6_1.py`, `d6/analyze_d6_1.py`, `d6/run_d6_3.py` | `d6/results/d6_1_*`, `d6_3_strata.csv` |
+| 6 (Table 4), 7 (mixture) | D8.2, D8.3, D8.5 | `d8/run_d8_2_ten.py`, `d8/analyze_d8_3.py`, `d8/analyze_d8_5_finetune.py` | `d8/results/d8_2_*`, `d8_3_auc.csv`, `d8_3_paired.csv`, `d8_5_finetune.csv` |
 | 7 (Table 5) | D7.2 | `d7/run_d7_2_human.py`, `d7/analyze_d7_2.py` | `d7/RESULTS.md` |
 | 7 (fine-tuning, Fig. 4) | D4.5, D4.5b | `d4/run_d4_5.py`, `d4/run_d4_5b.py`, `d4/analyze_d4_5b.py` | `d4/results/d4_5b_*` |
 | 7 (Table 6, Fig. 5), App. D | D4.6, D7.3 part E | `d4/run_d4_6.py`, `d4/run_d4_6_gate.py`, `d7/run_d7_3_batch.py` | `d4/results/d4_6_table.csv`, `d7/results/d7_3_emerge.csv` |
-| 8 (blind spots, Table 7, Fig. 6) | D5, D6.2, D6.3b | `d5/`, `d6/run_d6_2.py`, `d6/analyze_d6_2.py`, `d6/run_d6_3.py` | `d5/RESULTS.md`, `d6/results/d6_2_*`, `d6_3_*` |
+| 8 (complementary strengths, Table 7, Fig. 6) | D5, D6.2, D6.3b | `d5/`, `d6/run_d6_2.py`, `d6/analyze_d6_2.py`, `d6/run_d6_3.py` | `d5/RESULTS.md`, `d6/results/d6_2_*`, `d6_3_*` |
 | 8 (Table 8) | D6.4 | `d6/run_d6_4_match.py` | `d6/results/d6_4_elo.csv` |
-| 8 (Table 9) | D7.3 part S; any-mate rescoring | `d7/run_d7_3_batch.py`, `d7/analyze_d7_3_mate.py` | `d7/results/d7_3_six_mate.csv` |
+| 8 (Table 9) | D8.1 (strict and default batching); gate from D7.3 | `d8/run_d8_1_mcts.py`, `d8/analyze_d8_1.py` | `d8/results/d8_1_*` |
+| 3, 8 (Fresh split) | D8.4 | `d8/analyze_d8_4_split.py` | `d8/results/d8_4_split.csv` |
 | 8 (Tables 10–11) | D7.1 | `d7/brake_net.py`, `d7/run_d7_1_search.py`, `d7/analyze_d7_1.py` | `d7/results/d7_1_*` |
 | App. B | D1 Exps 13–29 | `d1/run_exp13.py` … `d1/run_exp29b.py` | `d1/RESULTS.md` |
 | App. E | D2.2, D5.3, D4.3, D1 Exps 16–26 | `d2/`, `d5/`, `d4/`, `d1/` | respective `RESULTS.md` |

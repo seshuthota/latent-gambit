@@ -603,3 +603,90 @@ evidence of different maturity. Wording only.
   - Both PDFs are 19 pages, with References on p15.
   - TMLR anonymity grep is clean.
 - Version label → v1.7. Nothing pushed.
+
+# v1.8 addendum (2026-12-15): recalibration after two internal reviews, plus two approved runs
+
+Source: `REVIEW_SYNTHESIS_v1.7.md` (two independent Opus reviews, merged and checked against the files). The user
+lifted the experiment freeze for exactly two cheap runs, D8.1 and D8.2. Everything else comes from saved results;
+the new analyses are scripts under `research/d8/`.
+
+**New runs and analyses (`research/d8/`, logs in `d8/logs/`):**
+- **D8.1** `run_d8_1_mcts.py`, `analyze_d8_1.py` → `results/d8_1_*`. This is Lc0 MCTS on Fresh-1,500 for lc0-original
+  and t82-swa at 1–16 nodes, with node counts logged, run in two configurations.
+  - Default batching reproduces v1.7 Table 9 exactly, but nominal 6-node searches evaluated 30.9 / 31.7 nodes on
+    average (max 84 / 230).
+  - Strict settings (`--minibatch-size=1 --max-prefetch=0 --no-out-of-order-eval`) evaluate exactly N nodes.
+  - Strict MCTS 6 solves 83.6% [81.7, 85.4] (main) and 83.7% [81.7, 85.5] (t82). Gate vs strict MCTS 6:
+    188/8 (p 9.7e-46) and 193/7 (p 2.9e-48). Gate vs MCTS 16: 71/15 and 76/13.
+- **D8.2** `run_d8_2_ten.py`. Sacrifice candidates from the whole 10k set: 1,584 on 1,428 puzzles.
+  - Stockfish labels at depth 16 and the depth-1–20 sweep: d16 agreement 93.06%, d20 flips 6.31%.
+  - Scored on lc0-original (group-A units) and on t82-swa (its own A1 units).
+- **D8.3** `analyze_d8_3.py` → `d8_3_auc.csv`, `d8_3_paired.csv`. Inputs: games, 10k set, and the hard pool split
+  into solved and forgotten parts.
+  - AUCs with bootstrap CIs (2,000 resamples, rng 0) for brake, value, brake-free policy and clean policy.
+  - Paired bootstrap of brake − value and brake − policy.
+  - A common-reference variant, and the share of failures still ≥ 0 cp.
+  - AUC is rank-based Mann–Whitney, checked identical to sklearn.
+- **D8.4** `analyze_d8_4_split.py` → `d8_4_split.csv`: the gate by set × forgotten/solved part for six networks.
+- **D8.5** `analyze_d8_5_finetune.py` → `d8_5_finetune.csv`: fine-tune AUCs split by part, and for the clean
+  policy.
+
+**Puzzle story (abstract, §1, contribution 3, §6, §7, §10).**
+- "At chance / blind on puzzles" is replaced by: weak on the unselected 10k set (main 0.68 [0.65, 0.71], t82 0.71,
+  against value 0.92 / 0.90). On the hard pool the overall 0.50 mixes two parts:
+  - solved-set puzzles: 0.57 (t82 0.70);
+  - forgotten-set puzzles: 0.29 (t82 0.26), below chance.
+- The reweighting sentence (pooled 0.49) is dropped, because the pool is a mixture.
+- **Table 4 rebuilt programmatically from `d8_3_auc.csv`.**
+  - New column: the brake-free policy.
+  - New rows: the 10k set and the pool split.
+  - The pool-by-stratum row is dropped.
+  - t82 n's are in the notes.
+  - Game cells change in the second decimal of some CIs only (different bootstrap seed/count); the point
+    estimates are identical. Fig. 3 (D6.1, 1,000 resamples) is unchanged, and its caption is noted.
+- **§6 additions:**
+  - the paired test (J 3–6 not significant);
+  - the common reference (0.90 / 0.82 / 0.80);
+  - t82 brake vs brake-free policy −0.03 [−0.08, 0.02];
+  - fail ≠ losing (22% / 25% / 32% still ≥ 0 cp).
+- **§3:** Fresh is described as labelled by the main network (1,332 forgotten-set puzzles, solved 0%; 3,668
+  solved-set puzzles, 100%), and the 10k set as the unselected benchmark.
+- **§9:** new "Puzzle selection" bullet.
+
+**MCTS accounting (§8, abstract, §10, §9).**
+- Table 9 now uses strict search; its notes give the default numbers and explain 1–2 nodes = policy.
+- Abstract: 83.6% (Lc0 MCTS with the same six network evaluations), replacing "86.7% for 6-node MCTS".
+- §10: "Six nodes of search add 11 points (72.7% → 83.6%)".
+- Tables 10–11 and §9 are marked as nominal node counts under default batching.
+
+**Other fixes:**
+- **Abstract:** "breaks none of 1,891" is replaced by "against 2% for 30 random units".
+- **§4:**
+  - group C is called a weak control;
+  - 10k gained/lost: 334/53, random 30: 34/61 (`d1/RESULTS.md` Exp 3a);
+  - the look-ahead sentence leads with the hold-fixed 8%, and summed activation is labelled rougher.
+- **Table 7 notes:** the Fresh and 10k split by part (D8.4).
+- **Table 10 notes:** the D7.1 random-30 control at one node (+3.1, 51/5; t82 −0.3, 5/9; rank[100:], seed 0).
+- **§7:**
+  - the base hard-pool AUC is described as a mixture (0.63 solved / 0.29 forgotten, A1 units, D8.5);
+  - the human-rating coefficient with CIs (t82's excludes zero).
+- **Part A (earlier in v1.8):** see `v18_a` items. They are functionally similar; §3 target-square release; §4
+  drivers wording and baseline; Table 1 rounding and penultimate solve row; Mish caveat; §5 population
+  explanation; fine-tune 2× weighting and ranges; test90 corrections; §8 full vs first, always-V, 44 cp units,
+  adjudication, terminal scoring; Elo resolution; related work (McDougall 2023, Stolfo 2024) with a softened
+  novelty claim.
+- **Not done, from the synthesis:**
+  - items 23 (relay heads in the emergence protocol), 25 (look-ahead modulation in solved puzzles) and 26
+    (both patching directions);
+  - 29 (Elo CI method);
+  - 30 (D5.2 stratification);
+  - 34 (Table 2 and Fig. 6 layout);
+  - 35.
+  These are clarity items, left for a later pass.
+
+**Checks:**
+- Numbers: 553 unique numeric tokens in the Markdown body. All are present in `body.tex` except 18 DOI/arXiv
+  identifiers, which are in `references.bib`.
+- Both LaTeX builds: no overfull boxes or undefined references. Table 4 and Table 9 checked visually.
+- TMLR anonymity grep is clean.
+- Version label → v1.8. Nothing pushed.
