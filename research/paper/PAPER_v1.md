@@ -239,9 +239,7 @@ square the opponent controls and the mover does not defend.
 **Look-ahead writes to the same token, largely independently of the brake in the two heads we tested.** Two attention heads (L12H12 and L13H3) carry
 information from the third move's target square to the first, the look-ahead relay of Jenner et al. Cutting that
 attention entry in both heads lowers the logit gap by 1.04 (a control cut of another key: 0.14) but holding the brake fixed removes only about 8% of
-the look-ahead effect. The cut also changes summed brake activation at t1 by only −2.4%, a rougher measure. Choosing
-relay heads afresh on a selection half picks the same two heads and reproduces the 8%. Look-ahead and the brake
-thus act on the same token through largely separate pathways. We did not test other look-ahead pathways, so the
+the look-ahead effect. The cut also changes summed brake activation at t1 by only −2.4%, a rougher measure. Choosing relay heads afresh on a selection half picks the same two heads and reproduces the 8%. On solved puzzles the coupling is larger: cutting both heads raises the brake's activation by 15%, against 6% for the control cut, and holding the brake fixed removes 18% of the look-ahead effect (1,457 solved evaluation puzzles). There, look-ahead slightly suppresses the brake. Look-ahead and the brake thus act on the same token through largely separate pathways: the brake carries 8% of the look-ahead effect on forgotten puzzles and 18% on solved ones. We did not test other look-ahead pathways, so the
 independence claim covers these two heads only. Appendix B gives further mechanism: why particular puzzles are
 forgotten, and where the extra brake on them comes from.
 
@@ -257,15 +255,15 @@ results on the held-out half; normal play on 2,000 CCRL positions.*
 | | lc0-original | BT3 | T3 | T1-512 | T1-256 | t82-swa |
 |---|---|---|---|---|---|---|
 | FFN activation | sq. ReLU | Mish | Mish | sq. ReLU | sq. ReLU | Mish |
-| penultimate-readout first-move solve (12k) | 67% | 79% | 79% | 69% | 24% | 19% |
+| penultimate first-move solve (12k) | 67% | 79% | 79% | 69% | 24% | 19% |
 | A1 held-out n | 699 | 107 | 207 | 455 | 218 | 89 |
 | top-30 off: A1 recovered | 72% | 72% | 77% | 75% | 71% | 64% |
-| random 30 off (mean of 3 seeds) | 9% | 10% | 8% | 2% | 9% | 2% |
+| random 30 off (3-seed mean) | 9% | 10% | 8% | 2% | 9% | 2% |
 | solved C1 broken by top 30 | 0.0% | 0.0% | 0.1% | 0.3% | 3.3% | 0.25% |
-| normal moves changed: top 30 (random 30) | 6.0% (5.2%) | 2.9% (3.2%) | 4.0% (2.8%) | 8.3% (4.0%) | 11.3% (5.9%) | 5.8% (4.1%) |
+| normal moves: top 30 (random 30) | 6.0% (5.2%) | 2.9% (3.2%) | 4.0% (2.8%) | 8.3% (4.0%) | 11.3% (5.9%) | 5.8% (4.1%) |
 | share of effect at t1 | 91% | 77% | 88% | 95% | 82% | 87% |
-| logit gain: T / same square / other moves | 1.08 / 0.32 / 0.03 | 0.65 / 0.55 / 0.01 | 0.78 / 0.30 / 0.14 | 1.32 / 0.89 / 0.16 | 1.07 / 0.55 / 0.05 | 0.54 / 0.05 / 0.007 |
-| activation z: capture / quiet targets | 0.79 / 0.04 | 0.21 / −0.03 | 0.31 / 0.03 | 1.00 / 0.09 | 1.31 / 0.04 | 0.35 / 0.00 |
+| logit: T / square / other | 1.08 / 0.32 / 0.03 | 0.65 / 0.55 / 0.01 | 0.78 / 0.30 / 0.14 | 1.32 / 0.89 / 0.16 | 1.07 / 0.55 / 0.05 | 0.54 / 0.05 / 0.007 |
+| activation: capture / quiet | 0.79 / 0.04 | 0.21 / −0.03 | 0.31 / 0.03 | 1.00 / 0.09 | 1.31 / 0.04 | 0.35 / 0.00 |
 
 *Notes.* T1-256 has 10 blocks. The A1 held-out sets for BT3 and t82-swa are small, so their recovery rates are
 approximate. The penultimate readout is much weaker on T1-256 and t82-swa, so their A1 sets are smaller and
@@ -295,7 +293,7 @@ as correct if it is the solution move or delivers mate.
 | 60 | +19.9 (301 / 2) | 13.1% | +10.5 (163 / 5) | 9.8% |
 | 100 | +21.4 (324 / 3) | 20.6% | +11.3 (191 / 21) | 12.5% |
 | 200 | +22.5 (343 / 5) | 28.2% | +14.5 (233 / 15) | 16.0% |
-| random 30 / random 200 | +0.1 / −9.9 | 4.2% / 16.9% | −0.7 / −7.8 | 2.7% / 10.4% |
+| random 30 / 200 | +0.1 / −9.9 | 4.2% / 16.9% | −0.7 / −7.8 | 2.7% / 10.4% |
 
 On the main network the brake is concentrated. Most of the gain comes from the top 30 units, and it levels off
 by k = 60–100. On t82-swa the gain keeps rising with k, yet even 200 units (+14.5 points) fall short of the main
@@ -512,7 +510,7 @@ already reaches 0.17, which is the practical floor. The second is the relay-head
 t1→t3 attention in each checkpoint's own relay heads, against cutting another key.
 
 *Table 6. Brake stage and look-ahead along the from-scratch run. Solve is first-move on the emergence set. Δgap is
-the change in logit(T) − logit(Q) on solved test-half puzzles (more negative = the heads matter more).*
+the change in logit(T) − logit(Q) on solved test-half puzzles (more negative = the heads matter more). Reference rows use the relay heads this protocol selects on solved puzzles: L12H12 and L13H12 for lc0-original (Section 4 uses L13H3, chosen on forgotten puzzles) and L14H16 and L12H9 for t82-swa.*
 
 | checkpoint | brake stage | solve | look-ahead probe | relay cut Δgap | control cut Δgap |
 |---|---|---|---|---|---|
@@ -555,8 +553,7 @@ every checkpoint.
 
 **Complementary strengths.** In 50,000 positions (20,000 CCRL, 20,000 human-game and 10,000 hard-puzzle), the
 policy's top move P and the value head's choice V among the policy's top five disagree in 25–37% of positions. In
-decided disagreements, V is right 49% of the time in engine games, 55% in human games and 97% in puzzles. V wins
-mainly when its move is a sacrifice (97% of decided cases) or a check (84%). Residual-stream probes for a
+decided disagreements, V is right 49% of the time in engine games, 55% in human games and 97% in puzzles. V wins mainly when its move is a sacrifice (97% of decided cases) or a check (84%). Those pooled shares are almost all puzzles: 1,225 of the 1,287 decided sacrifice disagreements and 799 of the 1,112 decided check disagreements. On engine games V wins 38% of 39 decided sacrifice cases and 42% of 210 checks; on human games 61% of 23 and 49% of 103. Residual-stream probes for a
 "trust the value head" signal mostly detect the position's source, so beyond the value margin itself we found no
 such internal signal (Appendix E).
 
@@ -597,14 +594,14 @@ significant cost on three of the six networks. For reference, Sandmann et
 al.'s steering reaches 92.5% on the 10k set on the main network in our reproduction (519 puzzles gained and 129
 lost, as they report; 92.4 ± 0.2% in their cross-validated protocol) (Fig. 6).
 
-![Fig. 6. The gate on all six networks. Left: full-solution solve rate of the plain policy and the gate on the 10k set and on the 5,000 fresh puzzles. Right: normal-play cost per CCRL position (Stockfish depth 16, 95% CI) of always playing the value-best of the top five vs the gate.](figs/f6_gate.png)
+![Fig. 6. The gate on all six networks (main = lc0-original). Left: full-solution solve rate of the plain policy and the gate on the 10k set and on the 5,000 fresh puzzles. Right: normal-play cost per CCRL position (Stockfish depth 16, 95% CI) of always playing the value-best of the top five vs the gate.](figs/f6_gate.png)
 
 **Playing strength.** The gate player played the plain policy of the same network from 200 balanced CCRL starts
 with colours swapped, 400 games per network (Table 8). Neither side used tree search: the gate makes its 1-ply check, the
 policy plays its top move. All games ended by rule.
 
 *Table 8. The gate against the plain policy of the same network, 400 games per network from 200 colour-swapped
-CCRL starts, no tree search.*
+CCRL starts, no tree search. Elo is −400·log10(1/s − 1) for the mean score s. Its interval is a percentile bootstrap over the 200 starts (each start's two games averaged; 2,000 resamples, fixed seed), passed through the same formula. A pentanomial model of the paired games may give different intervals; we did not compute one.*
 
 | network | W / D / L for the gate | score [95% CI] | Elo [95% CI] | gate moves changed |
 |---|---|---|---|---|
@@ -664,7 +661,7 @@ failures. We also played brake-off against original networks (400 games, 200 col
 for the random control at 256 nodes; Table 11):
 
 *Table 11. Elo of the brake-off network against the original network [95% CI] at 1, 32 and 256 nodes (nominal,
-default batching), with a control that zeroes 30 random units.*
+default batching), with a control that zeroes 30 random units. Same Elo method as Table 8.*
 
 | network | 1 node | 32 nodes | 256 nodes | random-30 control: 1 / 256 nodes |
 |---|---|---|---|---|
@@ -782,10 +779,7 @@ All code and results are under `research/` in the accompanying repository (Table
 **Two causes of forgetting, in roughly equal shares.** Forgotten puzzles have a 1.6× stronger brake at the target
 square than solved ones, and they also have weaker direct support for T from earlier layers.
 
-**Where the extra brake comes from.** In 1,077 matched forgotten/solved puzzle pairs, patching the solved
-partner's residual stream at the target square closes 55% of the brake difference at encoder12 and 82% at
-encoder13. The input planes alone close 36%, so part of the difference is board content, mainly the captured
-piece. Last-block heads L14H1 and L14H3 add about 20% each.
+**Where the extra brake comes from.** In 1,077 matched forgotten/solved puzzle pairs, patching the solved partner's residual stream at the target square into the forgotten puzzle closes 55% of the brake difference at encoder12 and 83% at encoder13. Patching the other way, the forgotten partner's stream into the solved puzzle, closes 55% at encoder12 and 54% at encoder13, so encoder12 carries about half the difference in both directions. On 539 evaluation pairs, the input planes at t1 close 36% in the first direction and −9% in the second, so part of the forgotten puzzles' extra brake is set by board content, mainly the captured piece. Last-block heads are uneven: L14H1 closes 22–24% in either direction, while L14H3 closes 21% in the first direction and nothing in the second.
 
 **An answer-free check.** We counted demotions: cases where the last block (attention and FFN together) changes
 the top move relative to the penultimate readout. Stockfish at depth 16 then compares the final move (the

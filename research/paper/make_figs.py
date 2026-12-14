@@ -167,7 +167,7 @@ def f5_scratch():
 def f6_gate():
     C = pd.read_csv(R / "d6/results/d6_2_ci.csv"); t82 = pd.read_csv(R / "d6/results/d6_3_rules.csv").set_index("rule")
     nets = ["lc0-original", "BT3-768x15x24h", "t3-512x15x16h", "t1-512x15x8h", "t1-256x10"]
-    labels = ["main (lc0-original)", "BT3-768x15x24h", "T3-512x15x16h", "T1-512x15x8h", "T1-256x10", "t82-swa"]
+    labels = ["lc0-original", "BT3", "T3-512", "T1-512", "T1-256", "t82-swa"]
     rows = []
     for n in nets:
         g = C[C.net == n]

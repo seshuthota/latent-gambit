@@ -690,3 +690,56 @@ the new analyses are scripts under `research/d8/`.
 - Both LaTeX builds: no overfull boxes or undefined references. Table 4 and Table 9 checked visually.
 - TMLR anonymity grep is clean.
 - Version label → v1.8. Nothing pushed.
+
+---
+
+# v1.8.1 follow-up (2026-12-14): synthesis clarity items 23, 25, 26, 29, 30, 34
+
+Branch `v1.8-clarity-fixes` (local, not pushed). No new inference, training or Stockfish runs. Every number was read
+or recomputed from saved CSVs or pickles, as listed below.
+
+- **Item 25 (look-ahead in solved puzzles).** Added to §4. Source: `d1/results/exp7_lookahead_cuts.csv`.
+  - Group A (n = 1,680): both heads cut, gap −1.038; brake held at clean values, −0.952. Brake share 8.3%.
+  - Group C (n = 1,457): both cut, brake activation +15.0% (control +6.0%); gap −1.050; brake held, −0.862. Brake share 17.9%.
+  - "Largely separate pathways" now gives both shares (8% and 18%).
+- **Item 26 (Appendix B, both directions).** Sources: `d1/results/exp15c_patch.csv` (1,077 pairs),
+  `exp21a_x13_parts.csv`, `exp19a_heads.csv`, `exp27*.csv` (539 evaluation pairs; the set is the one `exp23a` used).
+  - encoder12: A→C 0.549, C→A 0.548 → "55% in both directions".
+  - encoder13: A→C 0.831, C→A 0.539 → **83% and 54%**.
+  - L14H1: A→C 0.235, C→A 0.221. L14H3: A→C 0.206, C→A −0.003.
+  - Input planes (539 evaluation pairs, exp27): A→C 0.362, C→A −0.093.
+  - **Corrections.** v1.8 said "82% at encoder13": that is the 539-pair value (0.815 in `exp23a_sweep.csv`), while the
+    1,077-pair value is 83%. The synthesis said 52% for C→A at encoder13; the saved 1,077-pair value is 54%.
+  - The v1.8 claim that L14H1 and L14H3 "add about 20% each" held only in the forgotten→solved direction for L14H3.
+    The text now states that.
+- **Item 23 (relay heads).** The emergence protocol (`d7/run_d7_3_batch.py`, Part E; `d7/results/d7_3_emerge.csv`,
+  solved-puzzle even half) selects **L12H12 and L13H12** for lc0-original and L14H16 and L12H9 for t82-swa. §4 and
+  Table 3 use L13H3 and L12H12 for lc0-original, chosen on the forgotten-set selection half. The Table 6 caption
+  now says which heads the reference rows use. The reference Δgap (−1.01) is unchanged.
+- **Item 29 (Elo CI method).** Stated in the Table 8 and Table 11 captions. Formula: −400·log10(1/s − 1)
+  (`d6/run_d6_4_match.py` lines 99–101; `d7/run_d7_1_search.py` lines 236–245, same formula). Interval: percentile
+  bootstrap over the 200 starts (each start's two colour-swapped games averaged), 2,000 resamples, `default_rng(0)`,
+  mapped through the formula. A pentanomial model was not computed, and the caption says so.
+- **Item 30 (D5.2 pooled shares).** The §8 figures (97% of decided sacrifices, 84% of checks) are pooled over sources.
+  Recomputed from `d5/results/d5_2_tags.pkl` (`disagree` flag; decided = winner ≠ tie):
+  - sacrifices: 1,287 decided. CCRL 15/39 (38%), human 14/23 (61%), puzzles 1,218/1,225 (99%). Pooled 96.9%.
+  - checks: 1,112 decided. CCRL 89/210 (42%), human 50/103 (49%), puzzles 792/799 (99%). Pooled 83.7%.
+  - The decided totals agree with `d5/results/d5_2_table.csv` (n_disagree 1,361 × value_share_of_decided 0.969 → 1,287).
+  - Sandmann et al.'s "97.0%" in the Introduction is their figure and was not changed.
+- **Item 34 (layout).**
+  - Table 1: label column widened to 3.0 cm with 1.5 pt column gaps. Row labels shortened (wording only):
+    "penultimate first-move solve (12k)", "random 30 off (3-seed mean)", "normal moves: top 30 (random 30)",
+    "logit: T / square / other", "activation: capture / quiet".
+  - Table 2: row "random 30 / random 200" → "random 30 / 200". The first column now has a fixed width, where
+    before the longest label set the k column's width (`md2tex.py` LAYOUT "2").
+  - Fig. 6: labels now match Table 1 headers (lc0-original, BT3, T3-512, T1-512, T1-256, t82-swa). Caption says
+    main = lc0-original. Regenerated with `make_figs.f6_gate()` only; no other figure was touched.
+- **Item 35 (clustering).** No change, as the synthesis said.
+- **Not touched:** anything outside the synthesis items above.
+
+**Checks (v1.8.1):**
+- `build_pdf.py PAPER_v1` (explainer venv): HTML and PDF rebuilt.
+- `latex/build.sh`: both LaTeX builds. Overfull boxes: 0 in both logs. Undefined references: 0.
+- Table 1 and Table 2 rendered (page 7) and checked by eye. Fig. 6 checked by eye.
+- TMLR anonymity grep (body.tex, main_tmlr.tex, main_tmlr.bbl, and pdftotext of main_tmlr.pdf): no hits.
+- `tmlr.sty` not modified.

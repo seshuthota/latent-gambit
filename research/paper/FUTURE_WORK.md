@@ -82,6 +82,8 @@ Sandmann et al.'s subtitle.
 - A puzzle set not selected by the network: the existing 10k set (D8.2/D8.3). A fresh rating-stratified Lichess
   sample is still open, if the 10k set's origin is questioned.
 
+## v1.8.1: synthesis items 23, 25, 26, 29, 30, 34 done (see AUDIT_LOG v1.8.1); 35 needed no change
+
 ## Still open from the v1.7 internal reviews (`REVIEW_SYNTHESIS_v1.7.md`)
 
 - Fine-tuning with unit weights (no 2× sacrifice weighting), and a non-puzzle tactical-data control.

@@ -122,7 +122,8 @@ def split_row(line):
 # num -> (size, \tabcolsep, column spec). Data columns are plain 'c', so no estimate or CI breaks across lines.
 RL = ">{\\raggedright\\arraybackslash}"
 LAYOUT = {
-    "1": ("\\footnotesize", "3pt", "@{}" + RL + "p{2.5cm}" + "c" * 6 + "@{}"),
+    "1": ("\\footnotesize", "1.5pt", "@{}" + RL + "p{3.0cm}" + "c" * 6 + "@{}"),
+    "2": ("\\footnotesize", "3pt", "@{}" + RL + "p{2.0cm}" + (">{\\centering\\arraybackslash}p{2.3cm}") * 4 + "@{}"),
     "4": ("\\footnotesize", "2pt", "@{}l" + "c" * 6 + "@{}"),
     "6": ("\\footnotesize", "5pt", "@{}l" + "c" * 5 + "@{}"),
     "7": ("\\footnotesize", "6pt", "@{}lcccc@{}"),
