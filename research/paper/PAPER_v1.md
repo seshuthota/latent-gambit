@@ -1,6 +1,6 @@
 ---
 title: "A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics"
-date: "Submission draft v1.8, 2026-12-15. Not for distribution."
+date: "Submission draft v1.8.1, 2026-12-14."
 ---
 
 # A Brake in the Last Layer: The Game-Statistics Prior Behind a Chess Network's Forgotten Tactics
@@ -728,10 +728,10 @@ gate supplies the referee, with no significant cost on engine-game positions and
 ## References
 
 - Cruz, D. Understanding the learned look-ahead behavior of chess neural networks. *Transactions on Machine Learning Research*, 2025. arXiv:2505.21552.
-- Gurnee, W., Horsley, T., Guo, Z. C., Kheirkhah, T. R., Sun, Q., Hathaway, W., Nanda, N., and Bertsimas, D. Universal neurons in GPT2 language models. arXiv:2401.12181, 2024.
+- Gurnee, W., Horsley, T., Guo, Z. C., Kheirkhah, T. R., Sun, Q., Hathaway, W., Nanda, N., and Bertsimas, D. Universal neurons in GPT2 language models. Transactions on Machine Learning Research, 2024 (arXiv:2401.12181).
 - Jenner, E., Kapur, S., Georgiev, V., Allen, C., Emmons, S., and Russell, S. Evidence of learned look-ahead in a chess-playing neural network. In *Advances in Neural Information Processing Systems*, 2024. arXiv:2406.00877.
 - Jiao, D., Eilender, G., Tang, Z., and Anderson, A. Playing dumb: How a chess transformer simulates users across skill levels. arXiv:2611.03439, 2026.
-- Karvonen, A., Wright, B., Rager, C., Angell, R., Brinkmann, J., Smith, L., Verdun, C. M., Bau, D., and Marks, S. Measuring progress in dictionary learning for language model interpretability with board game models. arXiv:2408.00113, 2024.
+- Karvonen, A., Wright, B., Rager, C., Angell, R., Brinkmann, J., Smith, L., Verdun, C. M., Bau, D., and Marks, S. Measuring progress in dictionary learning for language model interpretability with board game models. Advances in Neural Information Processing Systems, 2024 (arXiv:2408.00113).
 - Lad, V., Lee, J. H., Gurnee, W., and Tegmark, M. The remarkable robustness of LLMs: Stages of inference? In *Advances in Neural Information Processing Systems*, 2025. arXiv:2406.19384.
 - Lin, R., Jin, Z., Zhou, G., Ge, X., Shu, W., Wu, J., Wang, J., He, Z., Zhang, J., and Qiu, X. Tracing the thought of a grandmaster-level chess-playing transformer. arXiv:2604.10158, 2026.
 - Litman, D. Increasing skill level recruits deeper attention layers in a frozen chess transformer. arXiv:2609.23917, 2026.

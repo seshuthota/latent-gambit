@@ -743,3 +743,14 @@ or recomputed from saved CSVs or pickles, as listed below.
 - Table 1 and Table 2 rendered (page 7) and checked by eye. Fig. 6 checked by eye.
 - TMLR anonymity grep (body.tex, main_tmlr.tex, main_tmlr.bbl, and pdftotext of main_tmlr.pdf): no hits.
 - `tmlr.sty` not modified.
+
+---
+
+# v1.8.1 front matter and reference check (2026-12-14)
+
+- Front matter: "Submission draft v1.8.1, 2026-12-14." The "Not for distribution" line was removed on the user's instruction.
+- Gurnee et al. (2024): venue updated to Transactions on Machine Learning Research (TMLR 2024); arXiv:2401.12181 kept as the note. Checked against the TMLR record (mlanthology).
+- Karvonen et al. (2024): venue updated to NeurIPS 2024 (Advances in Neural Information Processing Systems); arXiv:2408.00113 kept as the note. Checked against the NeurIPS 2024 poster page.
+- Lin et al. (2026): arXiv:2604.10158 (submitted 2026-04-11) read through §3. The §2 sentence is supported: the paper adapts Transcoders and Lorsas to LC0 BT4; the introduction says individual neurons are uninterpretable; the case study diagnoses over-evaluation of defensive constraints. §4 onward and the appendices were not read in full.
+- Chessformer (Monroe, Eilender, Chalmers, Tang, Anderson; arXiv:2605.19091; ICLR 2026): not cited in the paper. The main network remains cited to Monroe & Chalmers (arXiv:2409.12272). No change.
+- Both LaTeX PDFs rebuilt: 0 overfull boxes, 0 undefined references; TMLR anonymity grep clean.
